@@ -19,6 +19,7 @@
 }
 
 :root {
+  color-scheme: only light;
   --bg-ivory: #FCF9F2;
   --bg-pearl: #F4EFE6;
   --bg-velvet: #14110F;
@@ -64,6 +65,7 @@
 }
 
 html {
+  color-scheme: only light;
   background-color: var(--bg-ivory);
   color: var(--ink-graphite);
   font-family: var(--font-sans);
@@ -74,6 +76,7 @@ html {
 }
 
 body {
+  color-scheme: only light;
   margin: 0;
   background-color: var(--page-bg);
   color: var(--page-fg);
@@ -94,6 +97,8 @@ body {
 
 /* 5-Stop Metallic Foil Text */
 .text-liquid-gold {
+  color-scheme: only light;
+  forced-color-adjust: none;
   background-image: var(--foil-gradient);
   background-size: 200% auto;
   background-position: var(--foil-shift, 0%) 50%;
@@ -104,6 +109,8 @@ body {
 }
 
 .text-liquid-gold-bright {
+  color-scheme: only light;
+  forced-color-adjust: none;
   background-image: var(--foil-gradient-dark-safe);
   background-size: 200% auto;
   background-position: var(--foil-shift, 0%) 50%;
@@ -115,6 +122,8 @@ body {
 
 /* 5-Stop Metallic Foil Surface & Border */
 .bg-liquid-gold {
+  color-scheme: only light;
+  forced-color-adjust: none;
   background-image: var(--foil-gradient);
   background-size: 200% auto;
   background-position: var(--foil-shift, 0%) 50%;
@@ -218,5 +227,14 @@ body {
 
   * {
     scroll-behavior: auto !important;
+  }
+}
+
+/* Prevent mobile browsers / Android WebView from auto-darkening the invitation */
+@media (prefers-color-scheme: dark) {
+  :root,
+  html,
+  body {
+    color-scheme: only light;
   }
 }

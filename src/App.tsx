@@ -32,32 +32,29 @@ export function App() {
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const lenis = new Lenis({
+      lerp: reduced ? 1 : 0.075,
+      smoothWheel: !reduced,
+    });
+    lenisRef.current = lenis;
 
-    let lenis: Lenis | null = null;
-    let updateScroll: ((time: number) => void) | null = null;
-
-    if (!reduced && isFinePointer) {
-      lenis = new Lenis({
-        lerp: 0.09,
-        smoothWheel: true,
-      });
-      lenisRef.current = lenis;
-
-      // Lock desktop Lenis scrolling while Golden Mist Intro is covering screen
-      lenis.stop();
-      lenis.on('scroll', () => {
-        ScrollTrigger.update();
-      });
-
-      updateScroll = (time: number) => {
-        lenis?.raf(time * 1000);
-      };
-      gsap.ticker.add(updateScroll);
-      gsap.ticker.lagSmoothing(0);
-    }
-
+    // Lock scrolling while Golden Mist Intro is covering screen
+    lenis.stop();
     document.body.style.overflow = 'hidden';
+
+    const updateScroll = (time: number) => {
+      lenis.raf(time * 1000);
+    };
+
+    lenis.on('scroll', (e: { progress: number }) => {
+      ScrollTrigger.update();
+      // Subtle scroll-driven metallic foil sheen across headings & borders
+      const shift = Math.round(e.progress * 100 * 10) / 10;
+      document.documentElement.style.setProperty('--foil-shift', `${shift}%`);
+    });
+
+    gsap.ticker.add(updateScroll);
+    gsap.ticker.lagSmoothing(0);
 
     const handleFirstTap = () => {
       weddingAudio.unlockAndFadeIn();
@@ -66,10 +63,8 @@ export function App() {
 
     return () => {
       window.removeEventListener('pointerdown', handleFirstTap);
-      if (updateScroll) {
-        gsap.ticker.remove(updateScroll);
-      }
-      lenis?.destroy();
+      gsap.ticker.remove(updateScroll);
+      lenis.destroy();
       lenisRef.current = null;
       document.body.style.overflow = '';
     };
@@ -88,7 +83,7 @@ export function App() {
   };
 
   return (
-    <div className="relative min-h-screen w-full overflow-x-clip bg-[#FCF9F2] selection:bg-[#C59B27]/25">
+    <div className="relative min-h-screen w-full selection:bg-[#C59B27]/25">
       {/* Subtle archival paper grain across entire app */}
       <div className="paper-grain-overlay" aria-hidden="true" />
 
@@ -102,7 +97,7 @@ export function App() {
       )}
 
       {/* Main 6-Scene Editorial Wedding Experience */}
-      <main className="w-full overflow-x-clip">
+      <main>
         <HeroSection guestName={guestName} isRevealed={isRevealed} />
         <CoupleAndLoveStorySection />
         <DarkVelvetCountdownSection />

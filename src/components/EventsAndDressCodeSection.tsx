@@ -18,16 +18,16 @@ export const EventsAndDressCodeSection: React.FC = () => {
   return (
     <section
       aria-label="Lịch trình hôn lễ, bản đồ hai gia đình và quy định trang phục"
-      className="relative bg-[#FCF9F2] px-5 py-20 sm:px-8 sm:py-28"
+      className="relative bg-transparent px-5 py-20 sm:px-8 sm:py-28"
     >
       <div className="mx-auto max-w-5xl">
         {/* Section Heading */}
         <div className="mb-14 flex flex-col items-center text-center sm:mb-16">
-          <span className="mb-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#825C18]">
+          <span className="mb-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-[#8A6623]">
             Trân Trọng Kính Mời
           </span>
-          <h2 className="font-display text-3xl font-normal leading-[1.18] text-[#221E1B] sm:text-5xl">
-            Nghi Thức &amp; <span className="italic text-[#825C18]">Chung Vui</span>
+          <h2 className="font-display text-4xl font-normal text-[var(--page-fg)] sm:text-5xl">
+            Nghi Thức &amp; <span className="italic text-liquid-gold">Chung Vui</span>
           </h2>
           <div className="mt-5 h-px w-24 bg-gradient-to-r from-transparent via-[#C59B27]/60 to-transparent" />
         </div>
@@ -39,7 +39,7 @@ export const EventsAndDressCodeSection: React.FC = () => {
               key={ev.id}
               className="beveled-card bg-gradient-to-br from-[#8A6623]/60 via-[#D4AF37]/80 to-[#6E4F16]/55 p-[1px] shadow-[0_24px_60px_-20px_rgba(34,30,27,0.16)]"
             >
-              <article className="beveled-card flex h-full flex-col justify-between bg-[#FCF9F2] p-5 sm:p-9">
+              <article className="beveled-card flex h-full flex-col justify-between bg-[#FCF9F2] p-7 sm:p-10">
                 <div>
                   <div className="mb-5 flex items-center justify-between gap-2">
                     <span className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#8A6623]">
@@ -54,28 +54,28 @@ export const EventsAndDressCodeSection: React.FC = () => {
 
                   <div className="mb-5 space-y-3 border-y border-[#C59B27]/25 py-5 text-sm text-[#221E1B]">
                     <div className="flex items-start gap-3">
-                      <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#825C18]" aria-hidden="true" />
+                      <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#8A6623]" aria-hidden="true" />
                       <div>
                         <p className="font-medium text-[#221E1B]">{ev.time}</p>
-                        <p className="text-xs font-medium text-[#5C5045]">{ev.dateLabel}</p>
-                        <p className="mt-0.5 text-xs font-normal italic text-[#5C5045]">
+                        <p className="text-xs font-medium text-[#6B5E52]">{ev.dateLabel}</p>
+                        <p className="mt-0.5 text-xs font-light italic text-[#6B5E52]">
                           {ev.lunarDate}
                         </p>
                       </div>
                     </div>
 
                     <div className="flex items-start gap-3">
-                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#825C18]" aria-hidden="true" />
+                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#8A6623]" aria-hidden="true" />
                       <div>
                         <p className="font-medium text-[#221E1B]">{ev.venueName}</p>
-                        <p className="text-xs font-normal leading-relaxed text-[#5C5045]">
+                        <p className="text-xs font-light leading-relaxed text-[#6B5E52]">
                           {ev.address}
                         </p>
                       </div>
                     </div>
                   </div>
 
-                  <p className="mb-7 text-xs font-normal leading-relaxed text-[#5C5045]">
+                  <p className="mb-7 text-xs font-light leading-relaxed text-[#6B5E52]">
                     {ev.dressHint}
                   </p>
                 </div>
@@ -99,16 +99,16 @@ export const EventsAndDressCodeSection: React.FC = () => {
           {weddingData.familyLocations.map((loc) => (
             <div
               key={loc.id}
-              className="flex min-w-0 flex-col justify-between rounded-2xl border border-[#C59B27]/35 bg-[#F4EFE6]/75 p-5 sm:flex-row sm:items-center sm:gap-4 sm:p-6"
+              className="flex flex-col justify-between rounded-2xl border border-[#C59B27]/35 bg-[#F4EFE6]/75 p-6 sm:flex-row sm:items-center sm:gap-4"
             >
-              <div className="mb-4 min-w-0 sm:mb-0">
+              <div className="mb-4 sm:mb-0">
                 <div className="mb-1 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#8A6623]">
                   <Home className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{loc.label}</span>
                 </div>
                 <p className="font-display text-xl font-semibold text-[#221E1B]">{loc.person}</p>
-                <p className="mt-0.5 text-xs font-medium text-[#5C5045]">{loc.parents}</p>
-                <p className="mt-1 text-xs font-normal text-[#5C5045]">{loc.address}</p>
+                <p className="mt-0.5 text-xs font-medium text-[#6B5E52]">{loc.parents}</p>
+                <p className="mt-1 text-xs font-light text-[#6B5E52]">{loc.address}</p>
               </div>
               <a
                 href={loc.mapUrl}
@@ -124,22 +124,22 @@ export const EventsAndDressCodeSection: React.FC = () => {
         </div>
 
         {/* Interactive Dress Code Swatch Bar */}
-        <div className="mt-14 overflow-hidden rounded-3xl border border-[#C59B27]/35 bg-[#F4EFE6]/80 p-5 text-center shadow-[0_18px_50px_-20px_rgba(34,30,27,0.1)] sm:mt-16 sm:p-11">
-          <div className="mb-2 inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8A6623] sm:tracking-[0.28em]">
-            <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        <div className="mt-14 rounded-3xl border border-[#C59B27]/35 bg-[#F4EFE6]/80 p-7 text-center shadow-[0_18px_50px_-20px_rgba(34,30,27,0.1)] sm:mt-16 sm:p-11">
+          <div className="mb-2 inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#8A6623]">
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Trang Phục Dự Tiệc · Dress Code</span>
           </div>
-          <h3 className="mb-2 font-display text-2xl font-normal leading-[1.2] text-[#221E1B] sm:text-4xl">
+          <h3 className="mb-2 font-display text-3xl font-normal text-[#221E1B] sm:text-4xl">
             Bảng Màu <span className="italic text-liquid-gold">Champagne Couture</span>
           </h3>
-          <p className="mx-auto mb-7 max-w-md text-xs font-normal leading-relaxed text-[#5C5045] sm:mb-8 sm:text-sm">
+          <p className="mx-auto mb-8 max-w-md text-xs font-light leading-relaxed text-[#6B5E52] sm:text-sm">
             Chạm vào từng sắc màu để xem gợi ý chất liệu và phong cách đồng điệu cùng lễ cưới.
           </p>
 
           <div
             role="radiogroup"
             aria-label="Chọn bảng màu Dress Code để xem gợi ý"
-            className="mx-auto grid max-w-xs grid-cols-2 gap-4 sm:flex sm:max-w-none sm:flex-wrap sm:items-center sm:justify-center sm:gap-9"
+            className="mx-auto flex flex-wrap items-center justify-center gap-5 sm:gap-9"
           >
             {weddingData.dressCode.map((swatch) => {
               const isSelected = swatch.id === activeSwatch.id;

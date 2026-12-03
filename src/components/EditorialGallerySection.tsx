@@ -144,37 +144,37 @@ export const EditorialGallerySection: React.FC = () => {
   return (
     <section
       aria-label="Album ảnh nghệ thuật Haute Couture"
-      className="relative bg-[#FCF9F2] px-5 py-20 sm:px-8 sm:py-28"
+      className="relative bg-transparent px-5 py-24 sm:px-8 sm:py-32"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="mb-12 flex flex-col items-center text-center sm:mb-20">
-          <span className="mb-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#825C18] sm:tracking-[0.28em]">
+        <div className="mb-14 flex flex-col items-center text-center sm:mb-20">
+          <span className="mb-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-[#8A6623]">
             Bộ Sưu Tập Ảnh · Édition Limitée
           </span>
-          <h2 className="font-display text-3xl font-normal leading-[1.18] text-[#221E1B] sm:text-5xl">
-            Khung Hình <span className="italic text-[#825C18]">Vàng Son</span>
+          <h2 className="font-display text-4xl font-normal text-[var(--page-fg)] sm:text-5xl">
+            Khung Hình <span className="italic text-liquid-gold">Vàng Son</span>
           </h2>
-          <p className="mt-3 max-w-md text-sm font-normal leading-relaxed text-[#5C5045]">
+          <p className="mt-3 max-w-md text-sm font-light leading-relaxed text-[var(--page-muted)]">
             Chạm vào từng tác phẩm để chiêm ngưỡng toàn cảnh bộ ảnh cưới được thực hiện theo phong cách tạp chí cổ điển.
           </p>
         </div>
 
-        {/* Editorial Asymmetric Grid: Balanced 2-col on tablet (sm), editorial 12-col on desktop (lg) */}
-        <div className="grid grid-cols-1 items-start gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-12 lg:gap-7">
-          <div className="min-w-0 lg:col-span-4">
+        {/* Editorial Asymmetric Grid: Arches + Portraits + Wide Frames */}
+        <div className="grid grid-cols-1 items-start gap-6 sm:grid-cols-2 lg:grid-cols-12 lg:gap-7">
+          <div className="lg:col-span-4">
             <FoilTiltGalleryCard photo={g[0]} onSelect={handleOpen} />
           </div>
-          <div className="min-w-0 lg:col-span-4 lg:mt-10">
+          <div className="lg:col-span-4 lg:mt-10">
             <FoilTiltGalleryCard photo={g[1]} onSelect={handleOpen} />
           </div>
-          <div className="contents lg:col-span-4 lg:flex lg:flex-col lg:gap-7">
+          <div className="flex flex-col gap-6 lg:col-span-4">
             <FoilTiltGalleryCard photo={g[2]} onSelect={handleOpen} />
             <FoilTiltGalleryCard photo={g[3]} onSelect={handleOpen} />
           </div>
-          <div className="min-w-0 lg:col-span-6">
+          <div className="lg:col-span-6">
             <FoilTiltGalleryCard photo={g[4]} onSelect={handleOpen} />
           </div>
-          <div className="min-w-0 lg:col-span-6 lg:mt-8">
+          <div className="lg:col-span-6 lg:mt-8">
             <FoilTiltGalleryCard photo={g[5]} onSelect={handleOpen} />
           </div>
         </div>
@@ -230,12 +230,12 @@ export const EditorialGallerySection: React.FC = () => {
             <motion.div
               layoutId={`gallery-card-${selectedPhoto.id}`}
               onClick={(e) => e.stopPropagation()}
-              className="relative flex max-h-[88dvh] max-w-full flex-col overflow-hidden rounded-2xl border border-[#C59B27]/45 bg-[#1B1613] p-2 shadow-2xl sm:max-w-4xl"
+              className="relative flex max-h-[88dvh] max-w-4xl flex-col overflow-hidden rounded-2xl border border-[#C59B27]/45 bg-[#1B1613] p-2 shadow-2xl"
             >
               <img
                 src={selectedPhoto.src}
                 alt={selectedPhoto.title}
-                className="max-h-[70dvh] w-full rounded-xl object-contain sm:max-h-[75dvh]"
+                className="max-h-[75dvh] w-auto rounded-xl object-contain"
               />
               <div className="flex items-center justify-between px-4 py-3 text-[#FAF5EB]">
                 <div>

@@ -21,7 +21,7 @@ const FamilyHeraldCard: React.FC<{ side: FamilySide; index: number }> = ({ side,
         </span>
       </div>
 
-      <span className="mb-1 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#825C18]">
+      <span className="mb-1 text-[10px] font-semibold uppercase tracking-[0.3em] text-[#8A6623]">
         {side.sideLabel} · {side.role}
       </span>
 
@@ -30,19 +30,19 @@ const FamilyHeraldCard: React.FC<{ side: FamilySide; index: number }> = ({ side,
       </h3>
 
       <div className="mb-5 w-full max-w-xs space-y-1 border-y border-[#C59B27]/25 py-4 text-xs font-medium text-[#221E1B] sm:text-sm">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#825C18]">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8A6623]">
           Song Thân
         </p>
         <p>Bố: {side.fatherName.replace(/^Ông\s+/i, '')}</p>
         <p>Mẹ: {side.motherName.replace(/^Bà\s+/i, '')}</p>
       </div>
 
-      <p className="mb-4 max-w-xs text-sm font-normal leading-relaxed text-[#5C5045]">
+      <p className="mb-4 max-w-xs text-sm font-light leading-relaxed text-[#6B5E52]">
         {side.bio}
       </p>
 
-      <p className="mb-4 flex items-center justify-center gap-1.5 text-xs font-medium text-[#5C5045]">
-        <MapPin className="h-3.5 w-3.5 shrink-0 text-[#825C18]" aria-hidden="true" />
+      <p className="mb-4 flex items-center justify-center gap-1.5 text-xs font-medium text-[#6B5E52]">
+        <MapPin className="h-3.5 w-3.5 shrink-0 text-[#8A6623]" aria-hidden="true" />
         <span>{side.address}</span>
       </p>
 
@@ -50,16 +50,13 @@ const FamilyHeraldCard: React.FC<{ side: FamilySide; index: number }> = ({ side,
         href={side.mapUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="mb-5 inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-[#C59B27]/50 bg-[#FCF9F2] px-5 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#221E1B] transition-all duration-300 hover:border-[#825C18] hover:shadow-sm"
+        className="mb-5 inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-[#C59B27]/50 bg-[#FCF9F2] px-5 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#221E1B] transition-all duration-300 hover:border-[#8A6623] hover:shadow-sm"
       >
         <span>Bản Đồ {side.sideLabel}</span>
-        <ExternalLink className="h-3.5 w-3.5 text-[#825C18]" aria-hidden="true" />
+        <ExternalLink className="h-3.5 w-3.5 text-[#8A6623]" aria-hidden="true" />
       </a>
 
-      <p
-        className="font-display text-2xl font-semibold italic tracking-wide text-[#825C18] sm:text-3xl"
-        aria-label={`Chữ ký ${side.signature}`}
-      >
+      <p className="font-script text-3xl text-liquid-gold" aria-label={`Chữ ký ${side.signature}`}>
         {side.signature}
       </p>
     </article>
@@ -110,37 +107,54 @@ export const CoupleAndLoveStorySection: React.FC = () => {
 
       const milestones = gsap.utils.toArray<HTMLElement>('.story-milestone');
       milestones.forEach((card) => {
+        const curtain = card.querySelector<HTMLElement>('.story-curtain');
         const frame = card.querySelector<HTMLElement>('.story-frame');
         const copy = card.querySelector<HTMLElement>('.story-copy');
 
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: card,
-            start: 'top 82%',
-            once: true,
+            start: 'top 72%',
+            toggleActions: 'play none none reverse',
           },
         });
 
-        if (frame) {
+        if (curtain) {
           tl.fromTo(
-            frame,
-            { opacity: 0, y: 20 },
+            curtain,
+            { clipPath: 'inset(0% 0% 100% 0%)' },
             {
-              opacity: 1,
-              y: 0,
-              duration: 0.75,
+              clipPath: 'inset(0% 0% 0% 0%)',
+              duration: 1.1,
               ease: 'power3.out',
             },
             0
           );
         }
 
+        if (frame) {
+          tl.fromTo(
+            frame,
+            {
+              borderColor: 'rgba(197, 155, 39, 0.22)',
+              boxShadow: '0 10px 30px -15px rgba(34, 30, 27, 0.08)',
+            },
+            {
+              borderColor: 'rgba(197, 155, 39, 0.72)',
+              boxShadow: '0 24px 55px -16px rgba(197, 155, 39, 0.26)',
+              duration: 0.9,
+              ease: 'power2.out',
+            },
+            0.25
+          );
+        }
+
         if (copy) {
           tl.fromTo(
             copy,
-            { opacity: 0, y: 16 },
-            { opacity: 1, y: 0, duration: 0.75, ease: 'power3.out' },
-            0.12
+            { opacity: 0, y: 18 },
+            { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' },
+            0.2
           );
         }
       });
@@ -151,16 +165,16 @@ export const CoupleAndLoveStorySection: React.FC = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden bg-[#FCF9F2] px-5 py-20 sm:px-8 sm:py-28"
+      className="relative overflow-hidden bg-transparent px-5 py-20 sm:px-8 sm:py-28"
     >
       {/* Part A: Symmetric Two Families & Couple Pedigree */}
       <div id="couple-intro" className="mx-auto max-w-5xl scroll-mt-12">
         <div className="mb-14 flex flex-col items-center text-center sm:mb-16">
-          <span className="mb-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#825C18]">
+          <span className="mb-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-[#8A6623]">
             Gia Đình Hai Họ · Tân Lang &amp; Tân Nương
           </span>
-          <h2 className="font-display text-3xl font-normal leading-[1.18] text-[#221E1B] sm:text-5xl">
-            Duyên Lành <span className="italic text-[#825C18]">Trăm Năm</span>
+          <h2 className="font-display text-4xl font-normal text-[var(--page-fg)] sm:text-5xl">
+            Duyên Lành <span className="italic text-liquid-gold">Trăm Năm</span>
           </h2>
           <div className="mt-5 h-px w-24 bg-gradient-to-r from-transparent via-[#C59B27]/60 to-transparent" />
         </div>
@@ -172,15 +186,15 @@ export const CoupleAndLoveStorySection: React.FC = () => {
       </div>
 
       {/* Part B: Asymmetric Love Story with SVG Scrollytelling Golden Silk Ribbon */}
-      <div className="mx-auto mt-24 max-w-5xl sm:mt-32">
-        <div className="mb-14 flex flex-col items-center text-center sm:mb-20">
-          <span className="mb-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#825C18]">
+      <div className="mx-auto mt-28 max-w-5xl sm:mt-36">
+        <div className="mb-16 flex flex-col items-center text-center sm:mb-24">
+          <span className="mb-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-[#8A6623]">
             Sợi Chỉ Vàng Dẫn Chuyện
           </span>
-          <h2 className="font-display text-3xl font-normal leading-[1.18] text-[#221E1B] sm:text-5xl">
-            Hành Trình <span className="italic text-[#825C18]">Chuyện Tình</span>
+          <h2 className="font-display text-4xl font-normal text-[var(--page-fg)] sm:text-5xl">
+            Hành Trình <span className="italic text-liquid-gold">Chuyện Tình</span>
           </h2>
-          <p className="mt-4 max-w-lg text-sm font-normal leading-relaxed text-[#5C5045]">
+          <p className="mt-4 max-w-lg text-sm font-light leading-relaxed text-[var(--page-muted)]">
             Từng cột mốc được dệt thành dải lụa ánh kim nối liền hai gia đình Nguyễn – Phạm đến ngày chung đôi.
           </p>
         </div>
@@ -223,10 +237,10 @@ export const CoupleAndLoveStorySection: React.FC = () => {
               return (
                 <article
                   key={milestone.id}
-                  className="story-milestone grid grid-cols-1 items-center gap-7 md:grid-cols-12 md:gap-10"
+                  className="story-milestone grid grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-10"
                 >
                   <div
-                    className={`min-w-0 md:col-span-5 ${
+                    className={`md:col-span-5 ${
                       isRight ? 'md:col-start-8 md:order-2' : 'md:col-start-1'
                     }`}
                   >
@@ -239,7 +253,7 @@ export const CoupleAndLoveStorySection: React.FC = () => {
                           className={`h-full w-full object-cover ${milestone.focalPoint}`}
                         />
                       </div>
-                      <span className="absolute -top-3 left-3 max-w-[calc(100%-1.5rem)] truncate rounded-full border border-[#C59B27]/45 bg-[#FCF9F2] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8A6623] shadow-sm sm:-top-3.5 sm:left-5 sm:px-3.5 sm:tracking-[0.2em]">
+                      <span className="absolute -top-3.5 left-5 rounded-full border border-[#C59B27]/45 bg-[#FCF9F2] px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8A6623] shadow-sm">
                         {milestone.year}
                       </span>
                     </div>
@@ -255,21 +269,21 @@ export const CoupleAndLoveStorySection: React.FC = () => {
                   </div>
 
                   <div
-                    className={`story-copy min-w-0 md:col-span-5 ${
+                    className={`story-copy md:col-span-5 ${
                       isRight ? 'md:col-start-1 md:order-1 md:text-right' : 'md:col-start-8'
                     }`}
                   >
-                    <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.26em] text-[#825C18]">
+                    <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.26em] text-[#8A6623]">
                       {milestone.chapter}
                     </p>
-                    <h3 className="mb-3 font-display text-3xl font-semibold text-[#221E1B] sm:text-4xl">
+                    <h3 className="mb-3 font-display text-3xl font-semibold text-[var(--page-fg)] sm:text-4xl">
                       {milestone.title}
                     </h3>
-                    <p className="mb-4 text-sm font-normal leading-relaxed text-[#5C5045] sm:text-base">
+                    <p className="mb-4 text-sm font-light leading-relaxed text-[var(--page-muted)] sm:text-base">
                       {milestone.caption}
                     </p>
                     <div
-                      className={`inline-flex items-center gap-1.5 text-xs font-medium text-[#825C18] ${
+                      className={`inline-flex items-center gap-1.5 text-xs font-medium text-[#8A6623] ${
                         isRight ? 'md:flex-row-reverse' : ''
                       }`}
                     >

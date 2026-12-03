@@ -170,29 +170,29 @@ export const RsvpAndGiftSection: React.FC<RsvpAndGiftSectionProps> = ({ guestNam
   return (
     <section
       aria-label="Xác nhận tham dự, sổ lưu bút và quà mừng cưới"
-      className="relative bg-[#FCF9F2] px-5 pb-28 pt-20 sm:px-8 sm:pb-24 sm:pt-28"
+      className="relative bg-transparent px-5 pb-20 pt-20 sm:px-8 sm:pb-24 sm:pt-28"
     >
       <div className="mx-auto max-w-5xl">
         {/* Heading */}
         <div className="mb-14 flex flex-col items-center text-center sm:mb-16">
-          <span className="mb-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#825C18]">
+          <span className="mb-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-[#8A6623]">
             RSVP · Sổ Lưu Bút Vàng
           </span>
-          <h2 className="font-display text-3xl font-normal leading-[1.18] text-[#221E1B] sm:text-5xl">
-            Phản Hồi &amp; <span className="italic text-[#825C18]">Lời Chúc Phúc</span>
+          <h2 className="font-display text-4xl font-normal text-[#221E1B] sm:text-5xl">
+            Phản Hồi &amp; <span className="italic text-liquid-gold">Lời Chúc Phúc</span>
           </h2>
-          <p className="mt-3 max-w-md text-sm font-normal leading-relaxed text-[#5C5045]">
+          <p className="mt-3 max-w-md text-sm font-light leading-relaxed text-[#6B5E52]">
             Sự hiện diện của Quý Khách là niềm vinh hạnh trân quý nhất trong ngày trọng đại của chúng tôi.
           </p>
         </div>
 
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left: Minimalist Hairline RSVP Form */}
-          <div className="min-w-0 lg:col-span-6">
+          <div className="lg:col-span-6">
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="rounded-3xl border border-[#C59B27]/35 bg-[#F4EFE6]/75 p-5 shadow-[0_22px_55px_-20px_rgba(34,30,27,0.12)] sm:p-9"
+              className="rounded-3xl border border-[#C59B27]/35 bg-[#F4EFE6]/75 p-7 shadow-[0_22px_55px_-20px_rgba(34,30,27,0.12)] sm:p-9"
             >
               <div className="space-y-6">
                 <div>
@@ -220,14 +220,14 @@ export const RsvpAndGiftSection: React.FC<RsvpAndGiftSectionProps> = ({ guestNam
                   <span className="mb-2.5 block text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8A6623]">
                     Xác Nhận Tham Dự
                   </span>
-                  <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+                  <div className="grid grid-cols-2 gap-3">
                     <button
                       type="button"
                       onClick={() => setAttendance('attending')}
-                      className={`min-h-[44px] cursor-pointer rounded-full border px-3 py-2 text-[11px] font-medium transition-all sm:px-4 sm:text-xs ${
+                      className={`min-h-[44px] cursor-pointer rounded-full border px-4 py-2 text-xs font-medium transition-all ${
                         attendance === 'attending'
                           ? 'border-[#C59B27] bg-liquid-gold text-[#14110F] font-semibold shadow-sm'
-                          : 'border-[#C59B27]/35 bg-[#FCF9F2]/75 text-[#5C5045] hover:border-[#C59B27]'
+                          : 'border-[#C59B27]/35 bg-[#FCF9F2]/75 text-[#6B5E52] hover:border-[#C59B27]'
                       }`}
                     >
                       Sẽ Tham Dự
@@ -235,10 +235,10 @@ export const RsvpAndGiftSection: React.FC<RsvpAndGiftSectionProps> = ({ guestNam
                     <button
                       type="button"
                       onClick={() => setAttendance('unable')}
-                      className={`min-h-[44px] cursor-pointer rounded-full border px-3 py-2 text-[11px] font-medium transition-all sm:px-4 sm:text-xs ${
+                      className={`min-h-[44px] cursor-pointer rounded-full border px-4 py-2 text-xs font-medium transition-all ${
                         attendance === 'unable'
                           ? 'border-[#8A6623] bg-[#221E1B] text-[#FAF5EB]'
-                          : 'border-[#C59B27]/35 bg-[#FCF9F2]/75 text-[#5C5045] hover:border-[#C59B27]'
+                          : 'border-[#C59B27]/35 bg-[#FCF9F2]/75 text-[#6B5E52] hover:border-[#C59B27]'
                       }`}
                     >
                       Gửi Lời Chúc Từ Xa
@@ -326,7 +326,7 @@ export const RsvpAndGiftSection: React.FC<RsvpAndGiftSectionProps> = ({ guestNam
           </div>
 
           {/* Right: Smooth Gliding Wishes Stream */}
-          <div className="min-w-0 lg:col-span-6">
+          <div className="lg:col-span-6">
             <div className="mb-4 flex items-center justify-between px-1">
               <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#8A6623]">
                 Dải Lời Chúc ({wishes.length})
@@ -334,7 +334,7 @@ export const RsvpAndGiftSection: React.FC<RsvpAndGiftSectionProps> = ({ guestNam
               <Heart className="h-4 w-4 text-[#C59B27]" aria-hidden="true" />
             </div>
 
-            <div className="flex flex-col gap-4 lg:max-h-[460px] lg:overflow-y-auto lg:pr-1">
+            <div className="flex max-h-[460px] flex-col gap-4 overflow-y-auto pr-1">
               <AnimatePresence initial={false}>
                 {wishes.map((wish) => (
                   <motion.article
@@ -356,10 +356,10 @@ export const RsvpAndGiftSection: React.FC<RsvpAndGiftSectionProps> = ({ guestNam
                           : 'Chúc phúc từ xa'}
                       </span>
                     </div>
-                    <p className="text-sm font-normal leading-relaxed text-[#5C5045]">
+                    <p className="text-sm font-light leading-relaxed text-[#6B5E52]">
                       &ldquo;{wish.message}&rdquo;
                     </p>
-                    <p className="mt-2 text-[10px] font-medium uppercase tracking-[0.18em] text-[#5C5045]/80">
+                    <p className="mt-2 text-[10px] font-medium uppercase tracking-[0.18em] text-[#6B5E52]/65">
                       {wish.timestamp}
                     </p>
                   </motion.article>
@@ -370,20 +370,19 @@ export const RsvpAndGiftSection: React.FC<RsvpAndGiftSectionProps> = ({ guestNam
         </div>
 
         {/* Luxury Editorial Footer */}
-        <footer className="mt-20 border-t border-[#C59B27]/30 pt-12 text-center">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-[#C59B27]/45 bg-[#F4EFE6]">
-            <span className="font-display text-lg font-semibold tracking-[0.14em] text-[#825C18]">
+        <footer className="mt-24 border-t border-[#C59B27]/30 pt-12 text-center">
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-[#C59B27]/45 bg-[#F4EFE6]/80">
+            <span className="font-display text-lg font-semibold tracking-[0.14em] text-liquid-gold">
               {weddingData.monogram}
             </span>
           </div>
-          <p className="font-display text-3xl font-semibold italic tracking-wide text-[#221E1B] sm:text-4xl">
-            {weddingData.groom.shortName} <span className="font-script not-italic text-[#825C18]">&amp;</span>{' '}
-            {weddingData.bride.shortName}
+          <p className="font-script text-3xl text-liquid-gold sm:text-4xl">
+            {weddingData.groom.shortName} &amp; {weddingData.bride.shortName}
           </p>
-          <p className="mt-2 break-words text-xs font-medium uppercase tracking-[0.12em] text-[#5C5045] sm:tracking-[0.22em]">
+          <p className="mt-2 text-xs font-medium uppercase tracking-[0.24em] text-[#6B5E52]">
             {weddingData.hero.dateDisplay} · {weddingData.hashtag}
           </p>
-          <p className="mt-4 text-xs font-normal text-[#5C5045]">
+          <p className="mt-4 text-xs font-light text-[#6B5E52]/80">
             Cảm ơn Quý Khách đã trở thành một phần ký ức vàng son của chúng tôi.
           </p>
         </footer>
@@ -412,7 +411,7 @@ export const RsvpAndGiftSection: React.FC<RsvpAndGiftSectionProps> = ({ guestNam
               exit={{ opacity: 0, scale: 0.96, y: 8 }}
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-3xl border border-[#C59B27]/65 bg-gradient-to-b from-[#1D1815] via-[#14110F] to-[#1A1512] p-5 text-[#FAF5EB] shadow-[0_32px_90px_rgba(0,0,0,0.65)] sm:p-8"
+              className="relative w-full max-w-md overflow-hidden rounded-3xl border border-[#C59B27]/65 bg-gradient-to-b from-[#1D1815] via-[#14110F] to-[#1A1512] p-6 text-[#FAF5EB] shadow-[0_32px_90px_rgba(0,0,0,0.65)] sm:p-8"
             >
               {/* Inner VIP Foil Hairline */}
               <div
@@ -467,7 +466,7 @@ export const RsvpAndGiftSection: React.FC<RsvpAndGiftSectionProps> = ({ guestNam
 
                 {/* QR Frame & Bank Details */}
                 <div className="mt-5 rounded-2xl border border-[#C59B27]/35 bg-[#FCF9F2] p-4 text-[#221E1B]">
-                  <div className="mx-auto mb-3 flex h-40 w-40 items-center justify-center overflow-hidden rounded-xl border border-[#C59B27]/30 bg-white p-2 sm:h-48 sm:w-48">
+                  <div className="mx-auto mb-3 flex h-48 w-48 items-center justify-center overflow-hidden rounded-xl border border-[#C59B27]/30 bg-white p-2">
                     {!qrFailed[selectedBank.id] ? (
                       <img
                         src={selectedBank.qrPayload}
@@ -532,10 +531,10 @@ export const RsvpAndGiftSection: React.FC<RsvpAndGiftSectionProps> = ({ guestNam
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed bottom-6 left-1/2 z-50 flex max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-2.5 rounded-full border border-[#C59B27]/65 bg-[#14110F]/95 px-5 py-3 text-center text-xs font-medium text-[#FFF6D6] shadow-2xl backdrop-blur-md"
+            className="fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2.5 rounded-full border border-[#C59B27]/65 bg-[#14110F]/95 px-5 py-3 text-xs font-medium text-[#FFF6D6] shadow-2xl backdrop-blur-md"
           >
             <Check className="h-4 w-4 shrink-0 text-[#D4AF37]" aria-hidden="true" />
-            <span>{toastMessage}</span>
+            <span className="whitespace-nowrap">{toastMessage}</span>
           </motion.div>
         )}
       </AnimatePresence>

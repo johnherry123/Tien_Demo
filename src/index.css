@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Great Vibes", "Cormorant Garamond", cursive;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+
+  --color-ivory: #FCF9F2;
+  --color-pearl: #F4EFE6;
+  --color-graphite: #221E1B;
+  --color-taupe: #6B5E52;
+  --color-velvet: #14110F;
+  --color-velvet-soft: #1D1815;
+  --color-champagne: #D4AF37;
+  --color-gold-deep: #8A6623;
+  --color-gold-bright: #FFF6D6;
+  --color-gold-mid: #C59B27;
+  --color-gold-dark: #6E4F16;
+}
+
+:root {
+  --bg-ivory: #FCF9F2;
+  --bg-pearl: #F4EFE6;
+  --bg-velvet: #14110F;
+  --ink-graphite: #221E1B;
+  --ink-taupe: #6B5E52;
+  --ink-champagne-light: #FAF5EB;
+  --gold-hairline: rgba(197, 155, 39, 0.35);
+  --gold-hairline-strong: rgba(197, 155, 39, 0.6);
+  --foil-gradient: linear-gradient(
+    135deg,
+    #8A6623 0%,
+    #D4AF37 25%,
+    #FFF6D6 50%,
+    #C59B27 75%,
+    #6E4F16 100%
+  );
+  --foil-gradient-dark-safe: linear-gradient(
+    135deg,
+    #B08738 0%,
+    #E6C45A 25%,
+    #FFF8DE 50%,
+    #D4AF37 75%,
+    #8A6623 100%
+  );
+  --ease-silk: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 24px;
+  --space-lg: 32px;
+  --space-xl: 48px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+
+  --shadow-editorial: 0 24px 60px -15px rgba(34, 30, 27, 0.14);
+  --shadow-gold-glow: 0 12px 40px -10px rgba(197, 155, 39, 0.25);
+
+  --page-bg: #FCF9F2;
+  --page-fg: #221E1B;
+  --page-muted: #6B5E52;
+  --page-surface: #F4EFE6;
+  --foil-shift: 0%;
+}
+
+html {
+  background-color: var(--bg-ivory);
+  color: var(--ink-graphite);
+  font-family: var(--font-sans);
+  scroll-behavior: auto;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--page-bg);
+  color: var(--page-fg);
+  overflow-x: clip;
+  transition: background-color 800ms var(--ease-silk), color 700ms var(--ease-silk);
+}
+
+/* Archival Paper Grain Overlay (opacity 0.03) */
+.paper-grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+/* 5-Stop Metallic Foil Text */
+.text-liquid-gold {
+  background-image: var(--foil-gradient);
+  background-size: 200% auto;
+  background-position: var(--foil-shift, 0%) 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-liquid-gold-bright {
+  background-image: var(--foil-gradient-dark-safe);
+  background-size: 200% auto;
+  background-position: var(--foil-shift, 0%) 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* 5-Stop Metallic Foil Surface & Border */
+.bg-liquid-gold {
+  background-image: var(--foil-gradient);
+  background-size: 200% auto;
+  background-position: var(--foil-shift, 0%) 50%;
+}
+
+.border-hairline-gold {
+  border: 1px solid var(--gold-hairline);
+}
+
+/* Running metallic arch shimmer */
+@keyframes goldSweep {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.foil-animated {
+  animation: goldSweep 9s var(--ease-silk) infinite;
+}
+
+/* Beveled European invitation card corners */
+.beveled-card {
+  clip-path: polygon(
+    18px 0%,
+    calc(100% - 18px) 0%,
+    100% 18px,
+    100% calc(100% - 18px),
+    calc(100% - 18px) 100%,
+    18px 100%,
+    0% calc(100% - 18px),
+    0% 18px
+  );
+}
+
+/* Vinyl spin */
+@keyframes slowVinylSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vinyl-spinning {
+  animation: slowVinylSpin 11s linear infinite;
+}
+
+/* Infinity guide hand glide */
+@keyframes infinityGlide {
+  0% {
+    transform: translate(-18px, 0px) scale(0.97);
+    opacity: 0.72;
+  }
+  25% {
+    transform: translate(0px, -7px) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(18px, 0px) scale(0.97);
+    opacity: 0.78;
+  }
+  75% {
+    transform: translate(0px, 7px) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-18px, 0px) scale(0.97);
+    opacity: 0.72;
+  }
+}
+
+.animate-infinity-glide {
+  animation: infinityGlide 3.4s ease-in-out infinite;
+}
+
+/* Focus ring accessible across light & dark surfaces */
+:focus-visible {
+  outline: 2px solid #C59B27;
+  outline-offset: 3px;
+}
+
+/* Selection styling */
+::selection {
+  background: rgba(197, 155, 39, 0.25);
+  color: #221E1B;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foil-animated,
+  .vinyl-spinning,
+  .animate-infinity-glide {
+    animation: none !important;
+  }
+
+  * {
+    scroll-behavior: auto !important;
+  }
+}

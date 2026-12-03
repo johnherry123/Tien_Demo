@@ -159,7 +159,7 @@ export const CoupleAndLoveStorySection: React.FC = () => {
           <span className="mb-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#825C18]">
             Gia Đình Hai Họ · Tân Lang &amp; Tân Nương
           </span>
-          <h2 className="font-display text-4xl font-normal text-[#221E1B] sm:text-5xl">
+          <h2 className="font-display text-3xl font-normal leading-[1.18] text-[#221E1B] sm:text-5xl">
             Duyên Lành <span className="italic text-[#825C18]">Trăm Năm</span>
           </h2>
           <div className="mt-5 h-px w-24 bg-gradient-to-r from-transparent via-[#C59B27]/60 to-transparent" />
@@ -177,7 +177,7 @@ export const CoupleAndLoveStorySection: React.FC = () => {
           <span className="mb-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#825C18]">
             Sợi Chỉ Vàng Dẫn Chuyện
           </span>
-          <h2 className="font-display text-4xl font-normal text-[#221E1B] sm:text-5xl">
+          <h2 className="font-display text-3xl font-normal leading-[1.18] text-[#221E1B] sm:text-5xl">
             Hành Trình <span className="italic text-[#825C18]">Chuyện Tình</span>
           </h2>
           <p className="mt-4 max-w-lg text-sm font-normal leading-relaxed text-[#5C5045]">
@@ -223,10 +223,10 @@ export const CoupleAndLoveStorySection: React.FC = () => {
               return (
                 <article
                   key={milestone.id}
-                  className="story-milestone grid grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-10"
+                  className="story-milestone grid grid-cols-1 items-center gap-7 md:grid-cols-12 md:gap-10"
                 >
                   <div
-                    className={`md:col-span-5 ${
+                    className={`min-w-0 md:col-span-5 ${
                       isRight ? 'md:col-start-8 md:order-2' : 'md:col-start-1'
                     }`}
                   >
@@ -239,7 +239,7 @@ export const CoupleAndLoveStorySection: React.FC = () => {
                           className={`h-full w-full object-cover ${milestone.focalPoint}`}
                         />
                       </div>
-                      <span className="absolute -top-3.5 left-5 rounded-full border border-[#C59B27]/45 bg-[#FCF9F2] px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8A6623] shadow-sm">
+                      <span className="absolute -top-3 left-3 max-w-[calc(100%-1.5rem)] truncate rounded-full border border-[#C59B27]/45 bg-[#FCF9F2] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8A6623] shadow-sm sm:-top-3.5 sm:left-5 sm:px-3.5 sm:tracking-[0.2em]">
                         {milestone.year}
                       </span>
                     </div>
@@ -255,7 +255,7 @@ export const CoupleAndLoveStorySection: React.FC = () => {
                   </div>
 
                   <div
-                    className={`story-copy md:col-span-5 ${
+                    className={`story-copy min-w-0 md:col-span-5 ${
                       isRight ? 'md:col-start-1 md:order-1 md:text-right' : 'md:col-start-8'
                     }`}
                   >

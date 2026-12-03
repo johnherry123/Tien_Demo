@@ -28,8 +28,8 @@ function getTimeLeft(targetIso: string): TimeLeft {
 const DigitBox: React.FC<{ value: number; label: string }> = ({ value, label }) => {
   const formatted = String(value).padStart(2, '0');
   return (
-    <div className="flex flex-col items-center rounded-2xl border border-[#C59B27]/30 bg-[#1D1815]/85 px-3 py-5 shadow-[0_18px_40px_-14px_rgba(0,0,0,0.6)] backdrop-blur-sm sm:px-6 sm:py-7">
-      <div className="relative h-12 w-full overflow-hidden text-center sm:h-16">
+    <div className="flex min-w-0 flex-col items-center rounded-xl border border-[#C59B27]/30 bg-[#1D1815]/85 px-1.5 py-3.5 shadow-[0_18px_40px_-14px_rgba(0,0,0,0.6)] backdrop-blur-sm sm:rounded-2xl sm:px-6 sm:py-7">
+      <div className="relative flex h-9 w-full items-center justify-center overflow-hidden text-center sm:h-14 md:h-16">
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.span
             key={formatted}
@@ -37,13 +37,13 @@ const DigitBox: React.FC<{ value: number; label: string }> = ({ value, label }) 
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: -18, opacity: 0 }}
             transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
-            className="block font-display text-4xl font-semibold tracking-wider text-liquid-gold-bright sm:text-6xl"
+            className="block font-display text-2xl font-semibold leading-none tracking-wider text-liquid-gold-bright sm:text-5xl md:text-6xl"
           >
             {formatted}
           </motion.span>
         </AnimatePresence>
       </div>
-      <span className="mt-2 text-[10px] font-medium uppercase tracking-[0.26em] text-[#E7D9BE]/80 sm:text-xs">
+      <span className="mt-1.5 text-[9px] font-medium uppercase tracking-[0.14em] text-[#E7D9BE]/80 sm:mt-2 sm:text-xs sm:tracking-[0.24em]">
         {label}
       </span>
     </div>
@@ -176,20 +176,20 @@ export const DarkVelvetCountdownSection: React.FC = () => {
       />
 
       <div className="relative z-10 mx-auto max-w-5xl">
-        <div className="mb-14 flex flex-col items-center text-center">
-          <span className="mb-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-[#D4AF37]">
+        <div className="mb-10 flex flex-col items-center text-center sm:mb-14">
+          <span className="mb-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#D4AF37] sm:tracking-[0.3em]">
             Đêm Nhung Ánh Nến · Save The Date
           </span>
-          <h2 className="font-display text-4xl font-normal text-[#FAF5EB] sm:text-5xl">
+          <h2 className="font-display text-3xl font-normal leading-[1.18] text-[#FAF5EB] sm:text-5xl">
             Đếm Ngược Tới{' '}
             <span className="italic text-liquid-gold-bright">Giờ Phút Thiêng Liêng</span>
           </h2>
-          <p className="mt-3 text-sm font-light tracking-wide text-[#E7D9BE]/80">
+          <p className="mt-3 max-w-md text-xs font-normal leading-relaxed tracking-wide text-[#E7D9BE]/85 sm:text-sm">
             {weddingData.countdown.ceremonySummary}
           </p>
         </div>
 
-        <div className="mx-auto mb-16 grid max-w-3xl grid-cols-4 gap-2.5 sm:gap-5">
+        <div className="mx-auto mb-12 grid max-w-3xl grid-cols-4 gap-2 sm:mb-16 sm:gap-5">
           <DigitBox value={timeLeft.days} label="Ngày" />
           <DigitBox value={timeLeft.hours} label="Giờ" />
           <DigitBox value={timeLeft.minutes} label="Phút" />
@@ -197,10 +197,10 @@ export const DarkVelvetCountdownSection: React.FC = () => {
         </div>
 
         {/* Luxury Wedding Month Calendar (Tháng 12 · 2026) */}
-        <div className="wedding-calendar-card mx-auto max-w-lg rounded-3xl border border-[#C59B27]/35 bg-[#1B1613]/90 p-6 shadow-[0_28px_70px_-15px_rgba(0,0,0,0.75)] sm:p-9">
-          <div className="mb-6 flex items-center justify-between border-b border-[#C59B27]/25 pb-4">
+        <div className="wedding-calendar-card mx-auto max-w-lg rounded-3xl border border-[#C59B27]/35 bg-[#1B1613]/90 p-5 shadow-[0_28px_70px_-15px_rgba(0,0,0,0.75)] sm:p-9">
+          <div className="mb-5 flex items-center justify-between border-b border-[#C59B27]/25 pb-4 sm:mb-6">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#D4AF37]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#D4AF37] sm:tracking-[0.26em]">
                 Lịch Trọng Đại
               </p>
               <h3 className="font-display text-2xl font-semibold text-[#FAF5EB] sm:text-3xl">
@@ -212,7 +212,7 @@ export const DarkVelvetCountdownSection: React.FC = () => {
             </span>
           </div>
 
-          <div className="mb-3 grid grid-cols-7 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E7D9BE]/60">
+          <div className="mb-2.5 grid grid-cols-7 text-center text-[10px] font-semibold uppercase tracking-[0.12em] text-[#E7D9BE]/65 sm:mb-3 sm:text-[11px] sm:tracking-[0.18em]">
             <span>T2</span>
             <span>T3</span>
             <span>T4</span>
@@ -222,23 +222,23 @@ export const DarkVelvetCountdownSection: React.FC = () => {
             <span>CN</span>
           </div>
 
-          <div className="grid grid-cols-7 gap-y-2 text-center">
+          <div className="grid grid-cols-7 gap-y-1.5 text-center sm:gap-y-2">
             {DECEMBER_2026_DAYS.map((day, idx) => {
               if (day === null) {
-                return <div key={`empty-${idx}`} className="h-11" aria-hidden="true" />;
+                return <div key={`empty-${idx}`} className="h-9 sm:h-11" aria-hidden="true" />;
               }
               const isWeddingDay = day === weddingData.countdown.highlightDay;
               const isIntimateMealDay = day === weddingData.countdown.intimateMealDay;
 
               return (
-                <div key={day} className="relative flex h-11 items-center justify-center">
+                <div key={day} className="relative flex h-9 items-center justify-center sm:h-11">
                   <span
-                    className={`relative z-10 text-sm ${
+                    className={`relative z-10 text-xs sm:text-sm ${
                       isWeddingDay
-                        ? 'font-display text-lg font-bold text-[#FFF6D6]'
+                        ? 'font-display text-base font-bold text-[#FFF6D6] sm:text-lg'
                         : isIntimateMealDay
-                        ? 'font-display text-base font-semibold text-[#E6C45A]'
-                        : 'font-light text-[#FAF5EB]/80'
+                        ? 'font-display text-sm font-semibold text-[#E6C45A] sm:text-base'
+                        : 'font-normal text-[#FAF5EB]/85'
                     }`}
                   >
                     {day}
@@ -247,7 +247,7 @@ export const DarkVelvetCountdownSection: React.FC = () => {
                   {isIntimateMealDay && (
                     <span
                       aria-label="Ngày 27 tháng 12 - Bữa cơm thân mật"
-                      className="pointer-events-none absolute left-1/2 top-1/2 h-9 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-[#D4AF37]/65"
+                      className="pointer-events-none absolute left-1/2 top-1/2 h-8 w-8 -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-[#D4AF37]/65 sm:h-9 sm:w-9"
                     />
                   )}
 
@@ -255,7 +255,7 @@ export const DarkVelvetCountdownSection: React.FC = () => {
                     <svg
                       viewBox="0 0 60 60"
                       aria-label="Ngày cưới 28 tháng 12"
-                      className="pointer-events-none absolute left-1/2 top-1/2 h-14 w-14 -translate-x-1/2 -translate-y-1/2 overflow-visible"
+                      className="pointer-events-none absolute left-1/2 top-1/2 h-11 w-11 -translate-x-1/2 -translate-y-1/2 overflow-visible sm:h-14 sm:w-14"
                     >
                       <defs>
                         <linearGradient id="ringGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">

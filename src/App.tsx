@@ -88,7 +88,7 @@ export function App() {
   };
 
   return (
-    <div className="relative min-h-screen w-full selection:bg-[#C59B27]/25">
+    <div className="relative min-h-screen w-full overflow-x-clip bg-[#FCF9F2] selection:bg-[#C59B27]/25">
       {/* Subtle archival paper grain across entire app */}
       <div className="paper-grain-overlay" aria-hidden="true" />
 
@@ -102,7 +102,7 @@ export function App() {
       )}
 
       {/* Main 6-Scene Editorial Wedding Experience */}
-      <main>
+      <main className="w-full overflow-x-clip">
         <HeroSection guestName={guestName} isRevealed={isRevealed} />
         <CoupleAndLoveStorySection />
         <DarkVelvetCountdownSection />

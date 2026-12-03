@@ -490,28 +490,28 @@ export const GoldenMistIntro: React.FC<GoldenMistIntroProps> = ({
       {/* Greeting Overlay */}
       <div
         ref={uiLayerRef}
-        className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center px-6 py-10"
+        className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center px-4 py-6 sm:px-6 sm:py-10"
       >
         <div
-          className={`flex w-full max-w-md flex-col items-center rounded-3xl border border-[#C59B27]/40 bg-[#FCF9F2]/92 px-6 py-9 text-center shadow-[0_24px_60px_-18px_rgba(34,30,27,0.16)] transition-all duration-500 ease-out sm:px-9 sm:py-11 ${
+          className={`flex max-h-[90dvh] w-full max-w-md flex-col items-center overflow-y-auto rounded-3xl border border-[#C59B27]/40 bg-[#FCF9F2]/94 px-5 py-7 text-center shadow-[0_24px_60px_-18px_rgba(34,30,27,0.16)] transition-all duration-500 ease-out sm:px-9 sm:py-11 ${
             hasInteracted ? 'opacity-20 scale-[0.97]' : 'opacity-100 scale-100'
           }`}
         >
           {/* Gilded Monogram Emblem */}
-          <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-full border border-[#C59B27]/50 bg-[#F4EFE6] shadow-sm">
-            <div className="flex h-[68px] w-[68px] items-center justify-center rounded-full border border-[#C59B27]/35 bg-[#FCF9F2]">
-              <span className="font-display text-xl font-semibold tracking-[0.14em] text-[#825C18]">
+          <div className="mb-4 flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-[#C59B27]/50 bg-[#F4EFE6] shadow-sm sm:mb-5 sm:h-20 sm:w-20">
+            <div className="flex h-13 w-13 items-center justify-center rounded-full border border-[#C59B27]/35 bg-[#FCF9F2] sm:h-[68px] sm:w-[68px]">
+              <span className="font-display text-lg font-semibold tracking-[0.14em] text-[#825C18] sm:text-xl">
                 {weddingData.monogram}
               </span>
             </div>
           </div>
 
-          <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.26em] text-[#825C18]">
+          <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#825C18] sm:text-[11px] sm:tracking-[0.26em]">
             Thiệp Mời Danh Dự
           </p>
 
-          <p className="mb-1 text-sm font-normal text-[#5C5045]">Trân trọng kính mời</p>
-          <h2 className="mb-3 font-display text-3xl font-semibold tracking-wide text-[#221E1B] sm:text-4xl">
+          <p className="mb-1 text-xs font-normal text-[#5C5045] sm:text-sm">Trân trọng kính mời</p>
+          <h2 className="mb-3 max-w-full break-words pb-0.5 font-display text-2xl font-semibold leading-[1.22] tracking-wide text-[#221E1B] sm:text-4xl">
             {guestName}
           </h2>
 

@@ -26,7 +26,7 @@ export const EventsAndDressCodeSection: React.FC = () => {
           <span className="mb-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#825C18]">
             Trân Trọng Kính Mời
           </span>
-          <h2 className="font-display text-4xl font-normal text-[#221E1B] sm:text-5xl">
+          <h2 className="font-display text-3xl font-normal leading-[1.18] text-[#221E1B] sm:text-5xl">
             Nghi Thức &amp; <span className="italic text-[#825C18]">Chung Vui</span>
           </h2>
           <div className="mt-5 h-px w-24 bg-gradient-to-r from-transparent via-[#C59B27]/60 to-transparent" />
@@ -39,7 +39,7 @@ export const EventsAndDressCodeSection: React.FC = () => {
               key={ev.id}
               className="beveled-card bg-gradient-to-br from-[#8A6623]/60 via-[#D4AF37]/80 to-[#6E4F16]/55 p-[1px] shadow-[0_24px_60px_-20px_rgba(34,30,27,0.16)]"
             >
-              <article className="beveled-card flex h-full flex-col justify-between bg-[#FCF9F2] p-7 sm:p-10">
+              <article className="beveled-card flex h-full flex-col justify-between bg-[#FCF9F2] p-5 sm:p-9">
                 <div>
                   <div className="mb-5 flex items-center justify-between gap-2">
                     <span className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#8A6623]">
@@ -99,9 +99,9 @@ export const EventsAndDressCodeSection: React.FC = () => {
           {weddingData.familyLocations.map((loc) => (
             <div
               key={loc.id}
-              className="flex flex-col justify-between rounded-2xl border border-[#C59B27]/35 bg-[#F4EFE6]/75 p-6 sm:flex-row sm:items-center sm:gap-4"
+              className="flex min-w-0 flex-col justify-between rounded-2xl border border-[#C59B27]/35 bg-[#F4EFE6]/75 p-5 sm:flex-row sm:items-center sm:gap-4 sm:p-6"
             >
-              <div className="mb-4 sm:mb-0">
+              <div className="mb-4 min-w-0 sm:mb-0">
                 <div className="mb-1 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#8A6623]">
                   <Home className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{loc.label}</span>
@@ -124,22 +124,22 @@ export const EventsAndDressCodeSection: React.FC = () => {
         </div>
 
         {/* Interactive Dress Code Swatch Bar */}
-        <div className="mt-14 rounded-3xl border border-[#C59B27]/35 bg-[#F4EFE6]/80 p-7 text-center shadow-[0_18px_50px_-20px_rgba(34,30,27,0.1)] sm:mt-16 sm:p-11">
-          <div className="mb-2 inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#8A6623]">
-            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+        <div className="mt-14 overflow-hidden rounded-3xl border border-[#C59B27]/35 bg-[#F4EFE6]/80 p-5 text-center shadow-[0_18px_50px_-20px_rgba(34,30,27,0.1)] sm:mt-16 sm:p-11">
+          <div className="mb-2 inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8A6623] sm:tracking-[0.28em]">
+            <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>Trang Phục Dự Tiệc · Dress Code</span>
           </div>
-          <h3 className="mb-2 font-display text-3xl font-normal text-[#221E1B] sm:text-4xl">
+          <h3 className="mb-2 font-display text-2xl font-normal leading-[1.2] text-[#221E1B] sm:text-4xl">
             Bảng Màu <span className="italic text-liquid-gold">Champagne Couture</span>
           </h3>
-          <p className="mx-auto mb-8 max-w-md text-xs font-normal leading-relaxed text-[#5C5045] sm:text-sm">
+          <p className="mx-auto mb-7 max-w-md text-xs font-normal leading-relaxed text-[#5C5045] sm:mb-8 sm:text-sm">
             Chạm vào từng sắc màu để xem gợi ý chất liệu và phong cách đồng điệu cùng lễ cưới.
           </p>
 
           <div
             role="radiogroup"
             aria-label="Chọn bảng màu Dress Code để xem gợi ý"
-            className="mx-auto flex flex-wrap items-center justify-center gap-5 sm:gap-9"
+            className="mx-auto grid max-w-xs grid-cols-2 gap-4 sm:flex sm:max-w-none sm:flex-wrap sm:items-center sm:justify-center sm:gap-9"
           >
             {weddingData.dressCode.map((swatch) => {
               const isSelected = swatch.id === activeSwatch.id;

@@ -192,7 +192,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ guestName, isRevealed 
                   {/* Soft warm champagne bottom vignette */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#221E1B]/45 via-[#221E1B]/10 to-transparent"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#221E1B]/68 via-[#221E1B]/25 to-transparent"
                   />
                   <div className="pointer-events-none absolute inset-x-0 bottom-5 flex flex-col items-center text-center">
                     <span className="font-script text-2xl text-[#FFF6D6] drop-shadow-sm sm:text-3xl">

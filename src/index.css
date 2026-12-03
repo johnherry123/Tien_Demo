@@ -36,13 +36,21 @@
     #C59B27 75%,
     #6E4F16 100%
   );
+  --foil-gradient-text: linear-gradient(
+    135deg,
+    #5C4012 0%,
+    #78571B 25%,
+    #9A7120 50%,
+    #78571B 75%,
+    #4C340D 100%
+  );
   --foil-gradient-dark-safe: linear-gradient(
     135deg,
     #B08738 0%,
     #E6C45A 25%,
-    #FFF8DE 50%,
+    #F3DC96 50%,
     #D4AF37 75%,
-    #8A6623 100%
+    #9A7228 100%
   );
   --ease-silk: cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -99,12 +107,12 @@ body {
 .text-liquid-gold {
   color-scheme: only light;
   forced-color-adjust: none;
-  background-image: var(--foil-gradient);
+  color: #6E4F16;
+  background-image: var(--foil-gradient-text);
   background-size: 200% auto;
   background-position: var(--foil-shift, 0%) 50%;
   -webkit-background-clip: text;
   background-clip: text;
-  color: transparent;
   -webkit-text-fill-color: transparent;
 }
 

@@ -17,7 +17,7 @@ export const MusicVinylDisc: React.FC = () => {
         onClick={() => weddingAudio.togglePlayback()}
         aria-label={isPlaying ? 'Tạm dừng nhạc nền đám cưới' : 'Phát nhạc nền đám cưới'}
         aria-pressed={isPlaying}
-        className="group relative flex min-h-[48px] min-w-[48px] cursor-pointer items-center gap-3 rounded-full border border-[#C59B27]/45 bg-[#FCF9F2]/88 p-1.5 pr-4 shadow-[0_10px_30px_rgba(34,30,27,0.12)] backdrop-blur-md transition-all duration-300 hover:border-[#C59B27] hover:shadow-[0_12px_36px_rgba(197,155,39,0.22)]"
+        className="group relative flex min-h-[48px] min-w-[48px] cursor-pointer items-center gap-3 rounded-full border border-[#C59B27]/55 bg-[#FCF9F2]/95 p-1.5 shadow-[0_10px_30px_rgba(34,30,27,0.14)] backdrop-blur-md transition-all duration-300 hover:border-[#C59B27] hover:shadow-[0_12px_36px_rgba(197,155,39,0.22)] sm:pr-4"
       >
         <span
           className={`relative flex h-10 w-10 items-center justify-center rounded-full border border-[#C59B27]/70 bg-gradient-to-br from-[#2E261E] via-[#1B1612] to-[#3A2E20] shadow-inner ${

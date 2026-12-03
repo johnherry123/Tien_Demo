@@ -25,7 +25,7 @@ interface DustParticle {
 const GRID_COLS = 16;
 const GRID_ROWS = 20;
 const TOTAL_CELLS = GRID_COLS * GRID_ROWS;
-const WIPE_THRESHOLD = 0.25;
+const WIPE_THRESHOLD = 0.14;
 
 export const GoldenMistIntro: React.FC<GoldenMistIntroProps> = ({
   guestName,
@@ -39,7 +39,6 @@ export const GoldenMistIntro: React.FC<GoldenMistIntroProps> = ({
   const uiLayerRef = useRef<HTMLDivElement>(null);
 
   const [hasInteracted, setHasInteracted] = useState(false);
-  const [blurPx, setBlurPx] = useState(14);
   const [isDissipating, setIsDissipating] = useState(false);
 
   // Virtual 16x20 boolean grid for O(1) coverage tracking (no getImageData!)
@@ -50,6 +49,7 @@ export const GoldenMistIntro: React.FC<GoldenMistIntroProps> = ({
   const revealedRef = useRef(false);
   const particlesRef = useRef<DustParticle[]>([]);
   const rafIdRef = useRef<number | null>(null);
+  const startLoopRef = useRef<(() => void) | null>(null);
   const audioUnlockedRef = useRef(false);
 
   const prefersReducedMotion =
@@ -59,7 +59,7 @@ export const GoldenMistIntro: React.FC<GoldenMistIntroProps> = ({
   const paintVeilCanvas = useCallback(() => {
     const canvas = veilCanvasRef.current;
     if (!canvas) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     const w = window.innerWidth;
     const h = window.innerHeight;
     canvas.width = Math.floor(w * dpr);
@@ -73,11 +73,11 @@ export const GoldenMistIntro: React.FC<GoldenMistIntroProps> = ({
     ctx.save();
     ctx.scale(dpr, dpr);
 
-    // Base champagne ivory mist
+    // Base warm champagne ivory veil (high opacity so Hero stays softly veiled without heavy GPU blur)
     const baseGrad = ctx.createLinearGradient(0, 0, w, h);
-    baseGrad.addColorStop(0, '#FCF8F0');
-    baseGrad.addColorStop(0.45, '#F5EBD6');
-    baseGrad.addColorStop(1, '#EFE3C8');
+    baseGrad.addColorStop(0, 'rgba(252, 249, 242, 0.97)');
+    baseGrad.addColorStop(0.5, 'rgba(244, 236, 220, 0.96)');
+    baseGrad.addColorStop(1, 'rgba(238, 226, 200, 0.97)');
     ctx.fillStyle = baseGrad;
     ctx.fillRect(0, 0, w, h);
 
@@ -129,7 +129,7 @@ export const GoldenMistIntro: React.FC<GoldenMistIntroProps> = ({
   const resizeDustCanvas = useCallback(() => {
     const dustCanvas = dustCanvasRef.current;
     if (!dustCanvas) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     const w = window.innerWidth;
     const h = window.innerHeight;
     dustCanvas.width = Math.floor(w * dpr);
@@ -140,7 +140,7 @@ export const GoldenMistIntro: React.FC<GoldenMistIntroProps> = ({
 
   const spawnDustAt = useCallback((x: number, y: number, vx: number, vy: number, burst = false) => {
     if (prefersReducedMotion) return;
-    const count = burst ? 4 : 3;
+    const count = burst ? 4 : 2;
     const list = particlesRef.current;
     for (let i = 0; i < count; i++) {
       const isBokeh = Math.random() < 0.22;
@@ -150,7 +150,7 @@ export const GoldenMistIntro: React.FC<GoldenMistIntroProps> = ({
         x: x + (Math.random() - 0.5) * 26,
         y: y + (Math.random() - 0.5) * 26,
         vx: vx * 0.12 + Math.cos(spreadAngle) * speed,
-        vy: -0.65 - Math.random() * 1.25 + vy * 0.08, // floats upward like enchanted gold dust
+        vy: -0.65 - Math.random() * 1.25 + vy * 0.08,
         radius: isBokeh ? 3.2 + Math.random() * 4.5 : 1.1 + Math.random() * 2.2,
         alpha: isBokeh ? 0.42 : 0.9,
         life: 0,
@@ -159,9 +159,10 @@ export const GoldenMistIntro: React.FC<GoldenMistIntroProps> = ({
         isBokeh,
       });
     }
-    if (list.length > 260) {
-      list.splice(0, list.length - 260);
+    if (list.length > 180) {
+      list.splice(0, list.length - 180);
     }
+    startLoopRef.current?.();
   }, [prefersReducedMotion]);
 
   const triggerGoldenSunburstBloom = useCallback(() => {
@@ -174,7 +175,7 @@ export const GoldenMistIntro: React.FC<GoldenMistIntroProps> = ({
     const w = window.innerWidth;
     const h = window.innerHeight;
     if (!prefersReducedMotion) {
-      for (let i = 0; i < 42; i++) {
+      for (let i = 0; i < 32; i++) {
         spawnDustAt(
           w * 0.15 + Math.random() * w * 0.7,
           h * 0.25 + Math.random() * h * 0.55,
@@ -184,8 +185,6 @@ export const GoldenMistIntro: React.FC<GoldenMistIntroProps> = ({
         );
       }
     }
-
-    setBlurPx(0);
 
     const tl = gsap.timeline({
       onComplete: () => {
@@ -197,7 +196,7 @@ export const GoldenMistIntro: React.FC<GoldenMistIntroProps> = ({
       tl.to(uiLayerRef.current, {
         opacity: 0,
         y: -12,
-        duration: prefersReducedMotion ? 0.2 : 0.6,
+        duration: prefersReducedMotion ? 0.2 : 0.45,
         ease: 'power2.out',
       }, 0);
     }
@@ -205,18 +204,18 @@ export const GoldenMistIntro: React.FC<GoldenMistIntroProps> = ({
     if (mistLayerRef.current) {
       tl.to(mistLayerRef.current, {
         opacity: 0,
-        scale: prefersReducedMotion ? 1 : 1.06,
-        duration: prefersReducedMotion ? 0.35 : 1.4,
+        scale: prefersReducedMotion ? 1 : 1.04,
+        duration: prefersReducedMotion ? 0.25 : 0.85,
         ease: 'power3.out',
-      }, 0.08);
+      }, 0.05);
     }
 
     if (containerRef.current) {
       tl.to(containerRef.current, {
         opacity: 0,
-        duration: prefersReducedMotion ? 0.3 : 1.4,
+        duration: prefersReducedMotion ? 0.25 : 0.85,
         ease: 'power2.out',
-      }, 0.2);
+      }, 0.1);
     }
   }, [onRevealComplete, onRevealStart, prefersReducedMotion, spawnDustAt]);
 
@@ -254,8 +253,6 @@ export const GoldenMistIntro: React.FC<GoldenMistIntroProps> = ({
 
     if (changed) {
       const ratio = wipedCountRef.current / TOTAL_CELLS;
-      const normalized = Math.min(1, ratio / WIPE_THRESHOLD);
-      setBlurPx(Math.max(0, Math.round(14 * (1 - normalized * 0.78) * 10) / 10));
       if (ratio >= WIPE_THRESHOLD && !revealedRef.current) {
         triggerGoldenSunburstBloom();
       }
@@ -268,8 +265,8 @@ export const GoldenMistIntro: React.FC<GoldenMistIntroProps> = ({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const radius = Math.min(92, Math.max(58, window.innerWidth * 0.085));
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const radius = Math.min(96, Math.max(64, window.innerWidth * 0.095));
 
     ctx.save();
     ctx.scale(dpr, dpr);
@@ -293,7 +290,7 @@ export const GoldenMistIntro: React.FC<GoldenMistIntroProps> = ({
     const dx = x2 - x1;
     const dy = y2 - y1;
     const dist = Math.hypot(dx, dy);
-    const step = 4; // 4px lerp interval for silky unbroken ribbon
+    const step = 10; // 10px lerp interval for smooth mobile canvas erasing
     const steps = Math.max(1, Math.ceil(dist / step));
 
     for (let i = 0; i <= steps; i++) {
@@ -306,7 +303,7 @@ export const GoldenMistIntro: React.FC<GoldenMistIntroProps> = ({
     spawnDustAt(x2, y2, dx, dy);
   }, [eraseSoftFeathered, spawnDustAt]);
 
-  // Paint initial mist & run 60fps particle animation loop
+  // Paint initial mist & run particle animation loop on-demand only while particles exist
   useEffect(() => {
     paintVeilCanvas();
     resizeDustCanvas();
@@ -321,16 +318,17 @@ export const GoldenMistIntro: React.FC<GoldenMistIntroProps> = ({
 
     const renderParticles = () => {
       const dustCanvas = dustCanvasRef.current;
+      const particles = particlesRef.current;
+
       if (dustCanvas) {
         const ctx = dustCanvas.getContext('2d');
         if (ctx) {
-          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
           const w = window.innerWidth;
           const h = window.innerHeight;
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
           ctx.clearRect(0, 0, w, h);
 
-          const particles = particlesRef.current;
           for (let i = particles.length - 1; i >= 0; i--) {
             const p = particles[i];
             p.life += 1;
@@ -368,15 +366,26 @@ export const GoldenMistIntro: React.FC<GoldenMistIntroProps> = ({
           }
         }
       }
-      rafIdRef.current = window.requestAnimationFrame(renderParticles);
+
+      if (particles.length > 0) {
+        rafIdRef.current = window.requestAnimationFrame(renderParticles);
+      } else {
+        rafIdRef.current = null;
+      }
     };
 
-    rafIdRef.current = window.requestAnimationFrame(renderParticles);
+    startLoopRef.current = () => {
+      if (rafIdRef.current === null) {
+        rafIdRef.current = window.requestAnimationFrame(renderParticles);
+      }
+    };
 
     return () => {
       window.removeEventListener('resize', handleResize);
+      startLoopRef.current = null;
       if (rafIdRef.current !== null) {
         window.cancelAnimationFrame(rafIdRef.current);
+        rafIdRef.current = null;
       }
     };
   }, [paintVeilCanvas, resizeDustCanvas]);
@@ -458,16 +467,6 @@ export const GoldenMistIntro: React.FC<GoldenMistIntroProps> = ({
         pointerEvents: isDissipating ? 'none' : 'auto',
       }}
     >
-      {/* Frosted Blur Backdrop over HeroSection */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 transition-[backdrop-filter] duration-150"
-        style={{
-          backdropFilter: `blur(${blurPx}px)`,
-          WebkitBackdropFilter: `blur(${blurPx}px)`,
-        }}
-      />
-
       {/* Canvas 1: Pearl & Champagne Veil */}
       <div ref={mistLayerRef} className="absolute inset-0 origin-center will-change-transform">
         <canvas
@@ -491,80 +490,49 @@ export const GoldenMistIntro: React.FC<GoldenMistIntroProps> = ({
       {/* Greeting Overlay */}
       <div
         ref={uiLayerRef}
-        className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-between px-6 py-10 sm:py-14"
+        className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center px-6 py-10"
       >
-        <div className="h-6" aria-hidden="true" />
-
         <div
-          className={`flex max-w-md flex-col items-center text-center transition-all duration-700 ease-out ${
-            hasInteracted ? 'opacity-15 scale-[0.97]' : 'opacity-100 scale-100'
+          className={`flex w-full max-w-md flex-col items-center rounded-3xl border border-[#C59B27]/40 bg-[#FCF9F2]/92 px-6 py-9 text-center shadow-[0_24px_60px_-18px_rgba(34,30,27,0.16)] transition-all duration-500 ease-out sm:px-9 sm:py-11 ${
+            hasInteracted ? 'opacity-20 scale-[0.97]' : 'opacity-100 scale-100'
           }`}
         >
           {/* Gilded Monogram Emblem */}
-          <div className="mb-6 flex h-24 w-24 items-center justify-center rounded-full border border-[#C59B27]/45 bg-[#FCF9F2]/60 shadow-[0_8px_32px_rgba(138,102,35,0.12)] backdrop-blur-sm">
-            <div className="flex h-[84px] w-[84px] items-center justify-center rounded-full border border-[#C59B27]/30">
-              <span className="font-display text-2xl font-semibold tracking-[0.16em] text-liquid-gold foil-animated">
+          <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-full border border-[#C59B27]/50 bg-[#F4EFE6] shadow-sm">
+            <div className="flex h-[68px] w-[68px] items-center justify-center rounded-full border border-[#C59B27]/35 bg-[#FCF9F2]">
+              <span className="font-display text-xl font-semibold tracking-[0.14em] text-[#825C18]">
                 {weddingData.monogram}
               </span>
             </div>
           </div>
 
-          <p className="mb-2 text-[11px] font-medium uppercase tracking-[0.28em] text-[#6B5E52]">
+          <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.26em] text-[#825C18]">
             Thiệp Mời Danh Dự
           </p>
 
-          <p className="mb-1 text-sm font-light text-[#6B5E52]">Trân trọng kính mời</p>
-          <h2 className="mb-7 font-display text-3xl font-semibold italic tracking-wide text-liquid-gold foil-animated sm:text-4xl">
+          <p className="mb-1 text-sm font-normal text-[#5C5045]">Trân trọng kính mời</p>
+          <h2 className="mb-3 font-display text-3xl font-semibold tracking-wide text-[#221E1B] sm:text-4xl">
             {guestName}
           </h2>
 
-          {/* Infinity Gesture Hint */}
-          <div className="flex flex-col items-center gap-3">
-            <div className="relative flex h-12 w-28 items-center justify-center">
-              <svg
-                viewBox="0 0 120 44"
-                className="h-full w-full opacity-75"
-                aria-hidden="true"
-              >
-                <defs>
-                  <linearGradient id="infinityGold" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#8A6623" />
-                    <stop offset="35%" stopColor="#D4AF37" />
-                    <stop offset="55%" stopColor="#FFF6D6" />
-                    <stop offset="100%" stopColor="#6E4F16" />
-                  </linearGradient>
-                </defs>
-                <path
-                  d="M32 22 C32 10, 50 10, 60 22 C70 34, 88 34, 88 22 C88 10, 70 10, 60 22 C50 34, 32 34, 32 22 Z"
-                  fill="none"
-                  stroke="url(#infinityGold)"
-                  strokeWidth="1.25"
-                  strokeDasharray="4 4"
-                />
-              </svg>
-              <span
-                aria-hidden="true"
-                className="animate-infinity-glide absolute flex h-6 w-6 items-center justify-center rounded-full border border-[#C59B27]/60 bg-[#FCF9F2]/90 shadow-sm"
-              >
-                <span className="h-2 w-2 rounded-full bg-liquid-gold" />
-              </span>
-            </div>
+          <p className="mb-6 text-xs font-medium tracking-[0.12em] text-[#5C5045]">
+            {weddingData.groom.shortName} &amp; {weddingData.bride.shortName} · {weddingData.hero.dateDisplay}
+          </p>
 
-            <p className="max-w-xs text-xs font-normal tracking-wide text-[#221E1B]/85 sm:text-sm">
-              Chạm &amp; lướt nhẹ tay để vén màn sương vàng
+          {/* Primary Instant Open Button + Optional Wipe Hint */}
+          <div className="pointer-events-auto flex w-full flex-col items-center gap-4">
+            <button
+              type="button"
+              onClick={handleInstantOpen}
+              className="inline-flex min-h-[46px] min-w-[200px] cursor-pointer items-center justify-center gap-2 rounded-full border border-[#855F1A] bg-[#221E1B] px-7 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#FAF5EB] shadow-[0_12px_28px_rgba(34,30,27,0.18)] transition-all duration-300 hover:bg-[#332C26]"
+            >
+              <span>Mở Thiệp Mừng</span>
+            </button>
+
+            <p className="text-[11px] font-normal tracking-wide text-[#5C5045]">
+              Hoặc lướt nhẹ tay trên màn hình để vén màn sương
             </p>
           </div>
-        </div>
-
-        {/* Accessible Fallback CTA at bottom for elder guests / keyboard nav */}
-        <div className="pointer-events-auto pb-[env(safe-area-inset-bottom,0px)]">
-          <button
-            type="button"
-            onClick={handleInstantOpen}
-            className="min-h-[44px] min-w-[44px] cursor-pointer rounded-full border border-[#C59B27]/35 bg-[#FCF9F2]/75 px-6 py-2.5 text-xs font-medium tracking-[0.08em] text-[#6B5E52] backdrop-blur-md transition-all duration-300 hover:border-[#C59B27] hover:bg-[#FCF9F2] hover:text-[#221E1B]"
-          >
-            Hoặc chạm vào đây để mở thiệp ngay
-          </button>
         </div>
       </div>
     </div>

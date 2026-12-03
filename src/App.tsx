@@ -32,29 +32,32 @@ export function App() {
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const lenis = new Lenis({
-      lerp: reduced ? 1 : 0.075,
-      smoothWheel: !reduced,
-    });
-    lenisRef.current = lenis;
+    const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-    // Lock scrolling while Golden Mist Intro is covering screen
-    lenis.stop();
+    let lenis: Lenis | null = null;
+    let updateScroll: ((time: number) => void) | null = null;
+
+    if (!reduced && isFinePointer) {
+      lenis = new Lenis({
+        lerp: 0.09,
+        smoothWheel: true,
+      });
+      lenisRef.current = lenis;
+
+      // Lock desktop Lenis scrolling while Golden Mist Intro is covering screen
+      lenis.stop();
+      lenis.on('scroll', () => {
+        ScrollTrigger.update();
+      });
+
+      updateScroll = (time: number) => {
+        lenis?.raf(time * 1000);
+      };
+      gsap.ticker.add(updateScroll);
+      gsap.ticker.lagSmoothing(0);
+    }
+
     document.body.style.overflow = 'hidden';
-
-    const updateScroll = (time: number) => {
-      lenis.raf(time * 1000);
-    };
-
-    lenis.on('scroll', (e: { progress: number }) => {
-      ScrollTrigger.update();
-      // Subtle scroll-driven metallic foil sheen across headings & borders
-      const shift = Math.round(e.progress * 100 * 10) / 10;
-      document.documentElement.style.setProperty('--foil-shift', `${shift}%`);
-    });
-
-    gsap.ticker.add(updateScroll);
-    gsap.ticker.lagSmoothing(0);
 
     const handleFirstTap = () => {
       weddingAudio.unlockAndFadeIn();
@@ -63,8 +66,10 @@ export function App() {
 
     return () => {
       window.removeEventListener('pointerdown', handleFirstTap);
-      gsap.ticker.remove(updateScroll);
-      lenis.destroy();
+      if (updateScroll) {
+        gsap.ticker.remove(updateScroll);
+      }
+      lenis?.destroy();
       lenisRef.current = null;
       document.body.style.overflow = '';
     };

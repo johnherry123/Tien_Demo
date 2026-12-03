@@ -78,31 +78,6 @@ export const DarkVelvetCountdownSection: React.FC = () => {
     () => {
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      const enterDark = () => {
-        const root = document.documentElement.style;
-        root.setProperty('--page-bg', '#14110F');
-        root.setProperty('--page-fg', '#FAF5EB');
-        root.setProperty('--page-muted', '#D6C7B2');
-        root.setProperty('--page-surface', '#1D1815');
-      };
-      const exitDark = () => {
-        const root = document.documentElement.style;
-        root.setProperty('--page-bg', '#FCF9F2');
-        root.setProperty('--page-fg', '#221E1B');
-        root.setProperty('--page-muted', '#6B5E52');
-        root.setProperty('--page-surface', '#F4EFE6');
-      };
-
-      ScrollTrigger.create({
-        trigger: sectionRef.current,
-        start: 'top 58%',
-        end: 'bottom 42%',
-        onEnter: enterDark,
-        onEnterBack: enterDark,
-        onLeave: exitDark,
-        onLeaveBack: exitDark,
-      });
-
       const ringEl = ringPathRef.current;
       if (ringEl) {
         if (reduced) {
@@ -116,8 +91,8 @@ export const DarkVelvetCountdownSection: React.FC = () => {
           const tl = gsap.timeline({
             scrollTrigger: {
               trigger: '.wedding-calendar-card',
-              start: 'top 74%',
-              toggleActions: 'play none none reverse',
+              start: 'top 78%',
+              once: true,
             },
           });
 
@@ -189,7 +164,7 @@ export const DarkVelvetCountdownSection: React.FC = () => {
     <section
       ref={sectionRef}
       aria-label="Đếm ngược và lịch ngày cưới"
-      className="relative overflow-hidden bg-transparent px-5 py-24 text-[#FAF5EB] sm:px-8 sm:py-32"
+      className="relative overflow-hidden border-y border-[#C59B27]/30 bg-[#14110F] px-5 py-20 text-[#FAF5EB] sm:px-8 sm:py-28"
     >
       <div
         aria-hidden="true"

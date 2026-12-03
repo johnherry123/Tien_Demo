@@ -144,17 +144,17 @@ export const EditorialGallerySection: React.FC = () => {
   return (
     <section
       aria-label="Album ảnh nghệ thuật Haute Couture"
-      className="relative bg-transparent px-5 py-24 sm:px-8 sm:py-32"
+      className="relative bg-[#FCF9F2] px-5 py-20 sm:px-8 sm:py-28"
     >
       <div className="mx-auto max-w-6xl">
         <div className="mb-14 flex flex-col items-center text-center sm:mb-20">
-          <span className="mb-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-[#8A6623]">
+          <span className="mb-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#825C18]">
             Bộ Sưu Tập Ảnh · Édition Limitée
           </span>
-          <h2 className="font-display text-4xl font-normal text-[var(--page-fg)] sm:text-5xl">
-            Khung Hình <span className="italic text-liquid-gold">Vàng Son</span>
+          <h2 className="font-display text-4xl font-normal text-[#221E1B] sm:text-5xl">
+            Khung Hình <span className="italic text-[#825C18]">Vàng Son</span>
           </h2>
-          <p className="mt-3 max-w-md text-sm font-light leading-relaxed text-[var(--page-muted)]">
+          <p className="mt-3 max-w-md text-sm font-normal leading-relaxed text-[#5C5045]">
             Chạm vào từng tác phẩm để chiêm ngưỡng toàn cảnh bộ ảnh cưới được thực hiện theo phong cách tạp chí cổ điển.
           </p>
         </div>

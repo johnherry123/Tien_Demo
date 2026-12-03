@@ -18,16 +18,16 @@ export const EventsAndDressCodeSection: React.FC = () => {
   return (
     <section
       aria-label="Lịch trình hôn lễ, bản đồ hai gia đình và quy định trang phục"
-      className="relative bg-transparent px-5 py-20 sm:px-8 sm:py-28"
+      className="relative bg-[#FCF9F2] px-5 py-20 sm:px-8 sm:py-28"
     >
       <div className="mx-auto max-w-5xl">
         {/* Section Heading */}
         <div className="mb-14 flex flex-col items-center text-center sm:mb-16">
-          <span className="mb-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-[#8A6623]">
+          <span className="mb-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#825C18]">
             Trân Trọng Kính Mời
           </span>
-          <h2 className="font-display text-4xl font-normal text-[var(--page-fg)] sm:text-5xl">
-            Nghi Thức &amp; <span className="italic text-liquid-gold">Chung Vui</span>
+          <h2 className="font-display text-4xl font-normal text-[#221E1B] sm:text-5xl">
+            Nghi Thức &amp; <span className="italic text-[#825C18]">Chung Vui</span>
           </h2>
           <div className="mt-5 h-px w-24 bg-gradient-to-r from-transparent via-[#C59B27]/60 to-transparent" />
         </div>
@@ -54,28 +54,28 @@ export const EventsAndDressCodeSection: React.FC = () => {
 
                   <div className="mb-5 space-y-3 border-y border-[#C59B27]/25 py-5 text-sm text-[#221E1B]">
                     <div className="flex items-start gap-3">
-                      <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#8A6623]" aria-hidden="true" />
+                      <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#825C18]" aria-hidden="true" />
                       <div>
                         <p className="font-medium text-[#221E1B]">{ev.time}</p>
-                        <p className="text-xs font-medium text-[#6B5E52]">{ev.dateLabel}</p>
-                        <p className="mt-0.5 text-xs font-light italic text-[#6B5E52]">
+                        <p className="text-xs font-medium text-[#5C5045]">{ev.dateLabel}</p>
+                        <p className="mt-0.5 text-xs font-normal italic text-[#5C5045]">
                           {ev.lunarDate}
                         </p>
                       </div>
                     </div>
 
                     <div className="flex items-start gap-3">
-                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#8A6623]" aria-hidden="true" />
+                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#825C18]" aria-hidden="true" />
                       <div>
                         <p className="font-medium text-[#221E1B]">{ev.venueName}</p>
-                        <p className="text-xs font-light leading-relaxed text-[#6B5E52]">
+                        <p className="text-xs font-normal leading-relaxed text-[#5C5045]">
                           {ev.address}
                         </p>
                       </div>
                     </div>
                   </div>
 
-                  <p className="mb-7 text-xs font-light leading-relaxed text-[#6B5E52]">
+                  <p className="mb-7 text-xs font-normal leading-relaxed text-[#5C5045]">
                     {ev.dressHint}
                   </p>
                 </div>
@@ -107,8 +107,8 @@ export const EventsAndDressCodeSection: React.FC = () => {
                   <span>{loc.label}</span>
                 </div>
                 <p className="font-display text-xl font-semibold text-[#221E1B]">{loc.person}</p>
-                <p className="mt-0.5 text-xs font-medium text-[#6B5E52]">{loc.parents}</p>
-                <p className="mt-1 text-xs font-light text-[#6B5E52]">{loc.address}</p>
+                <p className="mt-0.5 text-xs font-medium text-[#5C5045]">{loc.parents}</p>
+                <p className="mt-1 text-xs font-normal text-[#5C5045]">{loc.address}</p>
               </div>
               <a
                 href={loc.mapUrl}
@@ -132,7 +132,7 @@ export const EventsAndDressCodeSection: React.FC = () => {
           <h3 className="mb-2 font-display text-3xl font-normal text-[#221E1B] sm:text-4xl">
             Bảng Màu <span className="italic text-liquid-gold">Champagne Couture</span>
           </h3>
-          <p className="mx-auto mb-8 max-w-md text-xs font-light leading-relaxed text-[#6B5E52] sm:text-sm">
+          <p className="mx-auto mb-8 max-w-md text-xs font-normal leading-relaxed text-[#5C5045] sm:text-sm">
             Chạm vào từng sắc màu để xem gợi ý chất liệu và phong cách đồng điệu cùng lễ cưới.
           </p>
 

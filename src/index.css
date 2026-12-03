@@ -38,11 +38,11 @@
   );
   --foil-gradient-text: linear-gradient(
     135deg,
-    #4F360E 0%,
-    #725219 25%,
-    #946C1E 50%,
-    #6E4F16 75%,
-    #3F2B0A 100%
+    #4A330D 0%,
+    #6E4F16 25%,
+    #7D5B1C 50%,
+    #614412 75%,
+    #3D290A 100%
   );
   --foil-gradient-dark-safe: linear-gradient(
     135deg,

@@ -28,22 +28,22 @@ function getTimeLeft(targetIso: string): TimeLeft {
 const DigitBox: React.FC<{ value: number; label: string }> = ({ value, label }) => {
   const formatted = String(value).padStart(2, '0');
   return (
-    <div className="flex flex-col items-center rounded-2xl border border-[#C59B27]/30 bg-[#1D1815]/85 px-3 py-5 shadow-[0_18px_40px_-14px_rgba(0,0,0,0.6)] backdrop-blur-sm sm:px-6 sm:py-7">
-      <div className="relative h-12 w-full overflow-hidden text-center sm:h-16">
-        <AnimatePresence mode="popLayout" initial={false}>
+    <div className="flex flex-col items-center rounded-2xl border border-[#C59B27]/40 bg-[#F4EFE6]/90 px-3 py-5 shadow-[0_18px_42px_-16px_rgba(34,30,27,0.12)] sm:px-6 sm:py-7">
+      <div className="relative flex h-12 w-full items-center justify-center overflow-hidden text-center sm:h-16">
+        <AnimatePresence mode="wait" initial={false}>
           <motion.span
             key={formatted}
-            initial={{ y: 18, opacity: 0 }}
+            initial={{ y: 10, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            exit={{ y: -18, opacity: 0 }}
-            transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
-            className="block font-display text-4xl font-semibold tracking-wider text-liquid-gold-bright sm:text-6xl"
+            exit={{ y: -10, opacity: 0 }}
+            transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+            className="block font-display text-4xl font-semibold tracking-wider text-liquid-gold sm:text-6xl"
           >
             {formatted}
           </motion.span>
         </AnimatePresence>
       </div>
-      <span className="mt-2 text-[10px] font-medium uppercase tracking-[0.26em] text-[#E7D9BE]/80 sm:text-xs">
+      <span className="mt-2 text-[10px] font-semibold uppercase tracking-[0.26em] text-[#6B5E52] sm:text-xs">
         {label}
       </span>
     </div>
@@ -77,31 +77,6 @@ export const DarkVelvetCountdownSection: React.FC = () => {
   useGSAP(
     () => {
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      const enterDark = () => {
-        const root = document.documentElement.style;
-        root.setProperty('--page-bg', '#14110F');
-        root.setProperty('--page-fg', '#FAF5EB');
-        root.setProperty('--page-muted', '#D6C7B2');
-        root.setProperty('--page-surface', '#1D1815');
-      };
-      const exitDark = () => {
-        const root = document.documentElement.style;
-        root.setProperty('--page-bg', '#FCF9F2');
-        root.setProperty('--page-fg', '#221E1B');
-        root.setProperty('--page-muted', '#6B5E52');
-        root.setProperty('--page-surface', '#F4EFE6');
-      };
-
-      ScrollTrigger.create({
-        trigger: sectionRef.current,
-        start: 'top 58%',
-        end: 'bottom 42%',
-        onEnter: enterDark,
-        onEnterBack: enterDark,
-        onLeave: exitDark,
-        onLeaveBack: exitDark,
-      });
 
       const ringEl = ringPathRef.current;
       if (ringEl) {
@@ -189,27 +164,27 @@ export const DarkVelvetCountdownSection: React.FC = () => {
     <section
       ref={sectionRef}
       aria-label="Đếm ngược và lịch ngày cưới"
-      className="relative overflow-hidden bg-transparent px-5 py-24 text-[#FAF5EB] sm:px-8 sm:py-32"
+      className="relative overflow-hidden bg-transparent px-5 py-24 text-[#221E1B] sm:px-8 sm:py-32"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(circle at 50% 35%, rgba(212, 175, 55, 0.11) 0%, rgba(138, 102, 35, 0.04) 38%, transparent 72%)',
+            'radial-gradient(circle at 50% 42%, rgba(212, 175, 55, 0.09) 0%, rgba(244, 239, 230, 0.45) 45%, transparent 75%)',
         }}
       />
 
       <div className="relative z-10 mx-auto max-w-5xl">
         <div className="mb-14 flex flex-col items-center text-center">
-          <span className="mb-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-[#D4AF37]">
-            Đêm Nhung Ánh Nến · Save The Date
+          <span className="mb-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-[#8A6623]">
+            Khoảnh Khắc Chờ Đợi · Save The Date
           </span>
-          <h2 className="font-display text-4xl font-normal text-[#FAF5EB] sm:text-5xl">
+          <h2 className="font-display text-4xl font-normal text-[#221E1B] sm:text-5xl">
             Đếm Ngược Tới{' '}
-            <span className="italic text-liquid-gold-bright">Giờ Phút Thiêng Liêng</span>
+            <span className="italic text-liquid-gold">Giờ Phút Thiêng Liêng</span>
           </h2>
-          <p className="mt-3 text-sm font-light tracking-wide text-[#E7D9BE]/80">
+          <p className="mt-3 text-sm font-normal tracking-wide text-[#6B5E52]">
             {weddingData.countdown.ceremonySummary}
           </p>
         </div>
@@ -222,22 +197,22 @@ export const DarkVelvetCountdownSection: React.FC = () => {
         </div>
 
         {/* Luxury Wedding Month Calendar (Tháng 12 · 2026) */}
-        <div className="wedding-calendar-card mx-auto max-w-lg rounded-3xl border border-[#C59B27]/35 bg-[#1B1613]/90 p-6 shadow-[0_28px_70px_-15px_rgba(0,0,0,0.75)] sm:p-9">
+        <div className="wedding-calendar-card mx-auto max-w-lg rounded-3xl border border-[#C59B27]/45 bg-[#FCF9F2] p-6 shadow-[0_24px_60px_-18px_rgba(34,30,27,0.14)] sm:p-9">
           <div className="mb-6 flex items-center justify-between border-b border-[#C59B27]/25 pb-4">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#D4AF37]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#8A6623]">
                 Lịch Trọng Đại
               </p>
-              <h3 className="font-display text-2xl font-semibold text-[#FAF5EB] sm:text-3xl">
+              <h3 className="font-display text-2xl font-semibold text-[#221E1B] sm:text-3xl">
                 {weddingData.countdown.monthLabel}
               </h3>
             </div>
-            <span className="font-script text-2xl text-liquid-gold-bright">
+            <span className="font-script text-2xl text-liquid-gold">
               {weddingData.monogram}
             </span>
           </div>
 
-          <div className="mb-3 grid grid-cols-7 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E7D9BE]/60">
+          <div className="mb-3 grid grid-cols-7 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6B5E52]">
             <span>T2</span>
             <span>T3</span>
             <span>T4</span>
@@ -260,10 +235,10 @@ export const DarkVelvetCountdownSection: React.FC = () => {
                   <span
                     className={`relative z-10 text-sm ${
                       isWeddingDay
-                        ? 'font-display text-lg font-bold text-[#FFF6D6]'
+                        ? 'font-display text-lg font-bold text-[#4A330D]'
                         : isIntimateMealDay
-                        ? 'font-display text-base font-semibold text-[#E6C45A]'
-                        : 'font-light text-[#FAF5EB]/80'
+                        ? 'font-display text-base font-semibold text-[#8A6623]'
+                        : 'font-normal text-[#221E1B]/85'
                     }`}
                   >
                     {day}
@@ -272,7 +247,7 @@ export const DarkVelvetCountdownSection: React.FC = () => {
                   {isIntimateMealDay && (
                     <span
                       aria-label="Ngày 27 tháng 12 - Bữa cơm thân mật"
-                      className="pointer-events-none absolute left-1/2 top-1/2 h-9 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-[#D4AF37]/65"
+                      className="pointer-events-none absolute left-1/2 top-1/2 h-9 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-[#8A6623]/75"
                     />
                   )}
 
@@ -284,11 +259,11 @@ export const DarkVelvetCountdownSection: React.FC = () => {
                     >
                       <defs>
                         <linearGradient id="ringGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                          <stop offset="0%" stopColor="#8A6623" />
-                          <stop offset="30%" stopColor="#D4AF37" />
-                          <stop offset="55%" stopColor="#FFF6D6" />
-                          <stop offset="80%" stopColor="#C59B27" />
-                          <stop offset="100%" stopColor="#6E4F16" />
+                          <stop offset="0%" stopColor="#6E4F16" />
+                          <stop offset="30%" stopColor="#A87D24" />
+                          <stop offset="55%" stopColor="#D4AF37" />
+                          <stop offset="80%" stopColor="#8A6623" />
+                          <stop offset="100%" stopColor="#4A330D" />
                         </linearGradient>
                       </defs>
                       <path
@@ -302,11 +277,11 @@ export const DarkVelvetCountdownSection: React.FC = () => {
                       <g ref={diamondRef} style={{ transformOrigin: '30px 9px' }}>
                         <polygon
                           points="30,2 34.5,6.5 30,11 25.5,6.5"
-                          fill="#FFF6D6"
-                          stroke="#D4AF37"
-                          strokeWidth="1"
+                          fill="#FCF9F2"
+                          stroke="#8A6623"
+                          strokeWidth="1.2"
                         />
-                        <line x1="25.5" y1="6.5" x2="34.5" y2="6.5" stroke="#D4AF37" strokeWidth="0.6" />
+                        <line x1="25.5" y1="6.5" x2="34.5" y2="6.5" stroke="#8A6623" strokeWidth="0.7" />
                       </g>
                     </svg>
                   )}
@@ -316,9 +291,9 @@ export const DarkVelvetCountdownSection: React.FC = () => {
           </div>
 
           {/* Calendar Legend */}
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-5 text-[11px] text-[#E7D9BE]/80">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-5 text-[11px] text-[#6B5E52]">
             <span className="inline-flex items-center gap-2">
-              <span className="h-3 w-3 rounded-full border border-dashed border-[#D4AF37]" />
+              <span className="h-3 w-3 rounded-full border border-dashed border-[#8A6623]" />
               27/12 · Bữa cơm thân mật
             </span>
             <span className="inline-flex items-center gap-2">
@@ -332,7 +307,7 @@ export const DarkVelvetCountdownSection: React.FC = () => {
               href={googleCalendarUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-h-[44px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-liquid-gold px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#14110F] shadow-[0_10px_24px_rgba(212,175,55,0.22)] transition-transform duration-300 hover:-translate-y-0.5"
+              className="flex min-h-[44px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-liquid-gold px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#14110F] shadow-[0_10px_24px_rgba(197,155,39,0.22)] transition-transform duration-300 hover:-translate-y-0.5"
             >
               <CalendarPlus className="h-4 w-4" aria-hidden="true" />
               <span>Lưu Google Calendar</span>
@@ -341,9 +316,9 @@ export const DarkVelvetCountdownSection: React.FC = () => {
             <button
               type="button"
               onClick={handleDownloadIcs}
-              className="flex min-h-[44px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-full border border-[#C59B27]/50 bg-transparent px-5 py-2.5 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF5EB] transition-colors duration-300 hover:border-[#D4AF37] hover:bg-[#C59B27]/10"
+              className="flex min-h-[44px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-full border border-[#C59B27]/55 bg-[#F4EFE6]/80 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#221E1B] transition-colors duration-300 hover:border-[#8A6623] hover:bg-[#F4EFE6]"
             >
-              <Download className="h-4 w-4 text-[#D4AF37]" aria-hidden="true" />
+              <Download className="h-4 w-4 text-[#8A6623]" aria-hidden="true" />
               <span>Tải File Lịch (.ics)</span>
             </button>
           </div>

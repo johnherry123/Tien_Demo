@@ -1,23 +1,11 @@
-import React, { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { Clock, ExternalLink, Home, MapPin, Sparkles } from 'lucide-react';
+import React from 'react';
+import { Clock, ExternalLink, Home, MapPin } from 'lucide-react';
 import { weddingData } from '../data/weddingData';
 
 export const EventsAndDressCodeSection: React.FC = () => {
-  const [activeSwatchId, setActiveSwatchId] = useState<string>(weddingData.dressCode[1].id);
-  const [rippleKey, setRippleKey] = useState<number>(0);
-
-  const activeSwatch =
-    weddingData.dressCode.find((s) => s.id === activeSwatchId) ?? weddingData.dressCode[0];
-
-  const handleSelectSwatch = (id: string) => {
-    setActiveSwatchId(id);
-    setRippleKey((k) => k + 1);
-  };
-
   return (
     <section
-      aria-label="Lịch trình hôn lễ, bản đồ hai gia đình và quy định trang phục"
+      aria-label="Lịch trình hôn lễ và bản đồ hai gia đình"
       className="relative bg-transparent px-5 py-20 sm:px-8 sm:py-28"
     >
       <div className="mx-auto max-w-5xl">
@@ -121,91 +109,6 @@ export const EventsAndDressCodeSection: React.FC = () => {
               </a>
             </div>
           ))}
-        </div>
-
-        {/* Interactive Dress Code Swatch Bar */}
-        <div className="mt-14 rounded-3xl border border-[#C59B27]/35 bg-[#F4EFE6]/80 p-7 text-center shadow-[0_18px_50px_-20px_rgba(34,30,27,0.1)] sm:mt-16 sm:p-11">
-          <div className="mb-2 inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#8A6623]">
-            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Trang Phục Dự Tiệc · Dress Code</span>
-          </div>
-          <h3 className="mb-2 font-display text-3xl font-normal text-[#221E1B] sm:text-4xl">
-            Bảng Màu <span className="italic text-liquid-gold">Champagne Couture</span>
-          </h3>
-          <p className="mx-auto mb-8 max-w-md text-xs font-light leading-relaxed text-[#6B5E52] sm:text-sm">
-            Chạm vào từng sắc màu để xem gợi ý chất liệu và phong cách đồng điệu cùng lễ cưới.
-          </p>
-
-          <div
-            role="radiogroup"
-            aria-label="Chọn bảng màu Dress Code để xem gợi ý"
-            className="mx-auto flex flex-wrap items-center justify-center gap-5 sm:gap-9"
-          >
-            {weddingData.dressCode.map((swatch) => {
-              const isSelected = swatch.id === activeSwatch.id;
-              return (
-                <button
-                  key={swatch.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={isSelected}
-                  onClick={() => handleSelectSwatch(swatch.id)}
-                  className="group relative flex min-h-[44px] min-w-[44px] cursor-pointer flex-col items-center gap-2.5 px-2 py-1"
-                >
-                  <span className="relative flex h-14 w-14 items-center justify-center sm:h-16 sm:w-16">
-                    {isSelected && (
-                      <motion.span
-                        key={`${swatch.id}-${rippleKey}`}
-                        aria-hidden="true"
-                        initial={{ scale: 0.75, opacity: 0.85 }}
-                        animate={{ scale: 1.48, opacity: 0 }}
-                        transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-                        className="pointer-events-none absolute inset-0 rounded-full border border-[#C59B27]"
-                      />
-                    )}
-                    <span
-                      className={`h-12 w-12 rounded-full transition-all duration-300 sm:h-14 sm:w-14 ${
-                        isSelected
-                          ? 'scale-105 ring-2 ring-[#C59B27] ring-offset-4 ring-offset-[#F4EFE6]'
-                          : 'group-hover:scale-105'
-                      }`}
-                      style={{
-                        backgroundColor: swatch.hex,
-                        border: `1px solid ${swatch.borderHex}`,
-                        boxShadow:
-                          'inset 0 2px 6px rgba(255,255,255,0.45), 0 8px 18px rgba(34,30,27,0.1)',
-                      }}
-                    />
-                  </span>
-                  <span
-                    className={`text-xs tracking-wide transition-colors ${
-                      isSelected ? 'font-semibold text-[#221E1B]' : 'font-normal text-[#6B5E52]'
-                    }`}
-                  >
-                    {swatch.name}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeSwatch.id}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="mx-auto mt-8 max-w-lg rounded-2xl border border-[#C59B27]/30 bg-[#FCF9F2]/90 px-5 py-4"
-            >
-              <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8A6623]">
-                {activeSwatch.name} · {activeSwatch.fabricNote}
-              </p>
-              <p className="text-sm font-light leading-relaxed text-[#221E1B]">
-                {activeSwatch.suggestion}
-              </p>
-            </motion.div>
-          </AnimatePresence>
         </div>
       </div>
     </section>

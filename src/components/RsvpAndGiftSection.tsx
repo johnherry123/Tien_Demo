@@ -1,8 +1,8 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import confetti from 'canvas-confetti';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, Copy, Gift, Heart, Send, X } from 'lucide-react';
-import { BankAccount, GuestWish, weddingData } from '../data/weddingData';
+import { Check, Heart, Send } from 'lucide-react';
+import { GuestWish, weddingData } from '../data/weddingData';
 
 const STORAGE_KEY = 'tienhuong_wedding_wishes_v1';
 
@@ -32,29 +32,7 @@ export const RsvpAndGiftSection: React.FC<RsvpAndGiftSectionProps> = ({ guestNam
   const [messageInput, setMessageInput] = useState('');
   const [formError, setFormError] = useState<string | null>(null);
   const [submittedNotice, setSubmittedNotice] = useState(false);
-
-  const [isGiftModalOpen, setIsGiftModalOpen] = useState(false);
-  const [activeAccountTab, setActiveAccountTab] = useState<'bride' | 'groom'>('bride');
-  const [qrFailed, setQrFailed] = useState<Record<string, boolean>>({});
-  const [copiedAccount, setCopiedAccount] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
-
-  const giftButtonRef = useRef<HTMLButtonElement>(null);
-  const closeModalButtonRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    if (!isGiftModalOpen) return;
-    closeModalButtonRef.current?.focus();
-
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setIsGiftModalOpen(false);
-        giftButtonRef.current?.focus();
-      }
-    };
-    window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
-  }, [isGiftModalOpen]);
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -144,32 +122,9 @@ export const RsvpAndGiftSection: React.FC<RsvpAndGiftSectionProps> = ({ guestNam
     window.setTimeout(() => setSubmittedNotice(false), 4000);
   };
 
-  const handleCopyAccount = async (acc: BankAccount) => {
-    const rawNumber = acc.accountNumber.replace(/\s+/g, '');
-    try {
-      await navigator.clipboard.writeText(rawNumber);
-    } catch {
-      const textarea = document.createElement('textarea');
-      textarea.value = rawNumber;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand('copy');
-      textarea.remove();
-    }
-    setCopiedAccount(acc.id);
-    showToast(`Đã sao chép số tài khoản ${acc.bankShort}: ${acc.accountNumber}`);
-    window.setTimeout(() => setCopiedAccount(null), 2200);
-  };
-
-  const selectedBank =
-    weddingData.bankAccounts.find((b) => b.id === activeAccountTab) ??
-    weddingData.bankAccounts[0];
-
   return (
     <section
-      aria-label="Xác nhận tham dự, sổ lưu bút và quà mừng cưới"
+      aria-label="Xác nhận tham dự và sổ lưu bút"
       className="relative bg-transparent px-5 pb-20 pt-20 sm:px-8 sm:pb-24 sm:pt-28"
     >
       <div className="mx-auto max-w-5xl">
@@ -310,16 +265,6 @@ export const RsvpAndGiftSection: React.FC<RsvpAndGiftSectionProps> = ({ guestNam
                     <Send className="h-4 w-4" aria-hidden="true" />
                     <span>Gửi Lời Chúc</span>
                   </button>
-
-                  <button
-                    ref={giftButtonRef}
-                    type="button"
-                    onClick={() => setIsGiftModalOpen(true)}
-                    className="flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-full border border-[#C59B27]/60 bg-[#FCF9F2] px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#221E1B] transition-all duration-300 hover:border-[#8A6623] hover:shadow-[0_10px_24px_rgba(197,155,39,0.16)]"
-                  >
-                    <Gift className="h-4 w-4 text-[#8A6623]" aria-hidden="true" />
-                    <span>Gửi Quà Mừng Cưới</span>
-                  </button>
                 </div>
               </div>
             </form>
@@ -380,146 +325,13 @@ export const RsvpAndGiftSection: React.FC<RsvpAndGiftSectionProps> = ({ guestNam
             {weddingData.groom.shortName} &amp; {weddingData.bride.shortName}
           </p>
           <p className="mt-2 text-xs font-medium uppercase tracking-[0.24em] text-[#6B5E52]">
-            {weddingData.hero.dateDisplay} · {weddingData.hashtag}
+            {weddingData.hero.dateDisplay}
           </p>
           <p className="mt-4 text-xs font-light text-[#6B5E52]/80">
             Cảm ơn Quý Khách đã trở thành một phần ký ức vàng son của chúng tôi.
           </p>
         </footer>
       </div>
-
-      {/* VIP Gold-Foiled Wedding Gift Modal */}
-      <AnimatePresence>
-        {isGiftModalOpen && (
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Hộp quà mừng cưới VIP"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#14110F]/80 p-4 backdrop-blur-md"
-            onClick={() => {
-              setIsGiftModalOpen(false);
-              giftButtonRef.current?.focus();
-            }}
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.94, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 8 }}
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-md overflow-hidden rounded-3xl border border-[#C59B27]/65 bg-gradient-to-b from-[#1D1815] via-[#14110F] to-[#1A1512] p-6 text-[#FAF5EB] shadow-[0_32px_90px_rgba(0,0,0,0.65)] sm:p-8"
-            >
-              {/* Inner VIP Foil Hairline */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-3 rounded-2xl border border-[#D4AF37]/25"
-              />
-
-              <button
-                ref={closeModalButtonRef}
-                type="button"
-                aria-label="Đóng hộp quà mừng cưới"
-                onClick={() => {
-                  setIsGiftModalOpen(false);
-                  giftButtonRef.current?.focus();
-                }}
-                className="relative z-10 ml-auto flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-full border border-[#C59B27]/40 bg-[#1D1815] text-[#FAF5EB] transition-colors hover:border-[#D4AF37]"
-              >
-                <X className="h-4 w-4" aria-hidden="true" />
-              </button>
-
-              <div className="relative z-10 -mt-6 text-center">
-                <span className="mb-1 inline-block text-[10px] font-semibold uppercase tracking-[0.28em] text-[#D4AF37]">
-                  VIP Wedding Gift
-                </span>
-                <h3 className="font-display text-3xl font-normal text-liquid-gold-bright">
-                  Hộp Quà Mừng Cưới
-                </h3>
-                <p className="mt-1.5 text-xs font-light text-[#E7D9BE]/75">
-                  Mọi tấm lòng trân quý của Quý Khách là lời chúc phúc tuyệt vời nhất.
-                </p>
-
-                {/* Switch Bride / Groom Account */}
-                <div className="mt-5 grid grid-cols-2 gap-2 rounded-full border border-[#C59B27]/30 bg-[#14110F]/80 p-1">
-                  {weddingData.bankAccounts.map((acc) => {
-                    const active = acc.id === selectedBank.id;
-                    return (
-                      <button
-                        key={acc.id}
-                        type="button"
-                        onClick={() => setActiveAccountTab(acc.id)}
-                        className={`min-h-[40px] cursor-pointer rounded-full px-3 py-1.5 text-xs font-medium transition-all ${
-                          active
-                            ? 'bg-liquid-gold text-[#14110F] font-semibold'
-                            : 'text-[#E7D9BE]/80 hover:text-[#FFF6D6]'
-                        }`}
-                      >
-                        {acc.ownerRole}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* QR Frame & Bank Details */}
-                <div className="mt-5 rounded-2xl border border-[#C59B27]/35 bg-[#FCF9F2] p-4 text-[#221E1B]">
-                  <div className="mx-auto mb-3 flex h-48 w-48 items-center justify-center overflow-hidden rounded-xl border border-[#C59B27]/30 bg-white p-2">
-                    {!qrFailed[selectedBank.id] ? (
-                      <img
-                        src={selectedBank.qrPayload}
-                        alt={`Mã QR ${selectedBank.ownerRole} - ${selectedBank.accountHolder}`}
-                        onError={() =>
-                          setQrFailed((prev) => ({ ...prev, [selectedBank.id]: true }))
-                        }
-                        className="h-full w-full object-contain"
-                      />
-                    ) : (
-                      <div className="flex flex-col items-center justify-center px-3 text-center">
-                        <span className="font-display text-2xl font-semibold text-liquid-gold">
-                          {selectedBank.bankShort}
-                        </span>
-                        <span className="mt-1 text-[11px] font-medium text-[#6B5E52]">
-                          Chuyển khoản nhanh bằng số tài khoản bên dưới
-                        </span>
-                      </div>
-                    )}
-                  </div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8A6623]">
-                    {selectedBank.bankName}
-                  </p>
-                  <p className="mt-1 font-display text-xl font-bold text-[#221E1B]">
-                    {selectedBank.accountHolder}
-                  </p>
-                  <p className="mt-0.5 text-base font-semibold tracking-[0.12em] text-[#221E1B]">
-                    {selectedBank.accountNumber}
-                  </p>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => handleCopyAccount(selectedBank)}
-                  className="mt-5 flex min-h-[46px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-liquid-gold px-5 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#14110F] shadow-[0_12px_28px_rgba(212,175,55,0.28)] transition-transform duration-200 hover:-translate-y-0.5"
-                >
-                  {copiedAccount === selectedBank.id ? (
-                    <>
-                      <Check className="h-4 w-4" aria-hidden="true" />
-                      <span>Đã Sao Chép Số Tài Khoản</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-4 w-4" aria-hidden="true" />
-                      <span>Sao Chép Số Tài Khoản ({selectedBank.bankShort})</span>
-                    </>
-                  )}
-                </button>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       {/* Elegant Champagne Floating Toast */}
       <AnimatePresence>

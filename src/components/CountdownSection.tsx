@@ -31,7 +31,7 @@ const OliveDigitTile: React.FC<{ value: number; label: string }> = ({ value, lab
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: -8, opacity: 0 }}
             transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            className="block font-serif text-xl font-semibold leading-none tracking-wide sm:text-2xl"
+            className="block font-serif text-xl font-medium leading-none tracking-wide sm:text-2xl"
           >
             {formatted}
           </motion.span>
@@ -68,7 +68,7 @@ export const CountdownSection: React.FC = () => {
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         className="mx-auto max-w-[330px]"
       >
-        <p className="font-serif text-base font-medium uppercase tracking-[0.12em] text-[#000624] sm:text-lg">
+        <p className="font-display text-lg font-normal uppercase tracking-[0.14em] text-[#000624] sm:text-xl">
           {weddingData.countdown.eyebrowTop}
           <br />
           {weddingData.countdown.eyebrowBottom}

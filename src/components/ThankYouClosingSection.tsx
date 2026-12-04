@@ -48,8 +48,8 @@ export const ThankYouClosingSection: React.FC<ThankYouClosingSectionProps> = ({
 
           {/* Olive Cotton Stationery Card with Delicate Double Ivory Hairline Border */}
           <div className="relative z-10 w-full rounded-[18px] bg-[#525530] p-2 text-white shadow-[0_18px_38px_-14px_rgba(38,40,18,0.46)]">
-            <div className="rounded-[12px] border border-[#E8DFC8]/40 px-4 pb-5 pt-8">
-              <p className="whitespace-nowrap font-script text-[2.65rem] leading-none text-white sm:text-[2.85rem]">
+            <div className="rounded-[12px] border border-[#E8DFC8]/40 px-4 pb-4 pt-8">
+              <p className="whitespace-nowrap font-script text-[3.3rem] leading-[0.95] text-white sm:text-[3.55rem]">
                 {weddingData.closing.title}
               </p>
             </div>

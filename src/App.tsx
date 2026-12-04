@@ -240,10 +240,10 @@ export function App() {
             <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.22em] text-[#525530]">
               Thiệp Cưới Online
             </p>
-            <p className="mt-2 font-display text-[1.45rem] font-semibold leading-snug text-[#000624]">
+            <p className="mt-2 font-display text-[1.6rem] font-medium leading-snug text-[#000624]">
               <span className="block">{weddingData.groom.shortName}</span>
               <span className="block">
-                <span className="font-script-fine mr-1.5 text-xl text-[#7A2230]">&amp;</span>
+                <span className="font-script-fine mr-2 text-2xl text-[#7A2230]">&amp;</span>
                 {weddingData.bride.shortName}
               </span>
             </p>
@@ -358,7 +358,7 @@ export function App() {
         <aside className="hidden h-[calc(100dvh-2.5rem)] w-[350px] shrink-0 flex-col rounded-[26px] border border-[#525530]/15 bg-[#FCF9F2] p-5 shadow-[0_18px_45px_-20px_rgba(32,34,15,0.16)] lg:flex">
           <div className="mb-4 flex items-center justify-between border-b border-[#525530]/15 pb-3">
             <div>
-              <h2 className="font-display text-2xl font-semibold text-[#000624]">
+              <h2 className="font-display text-[1.65rem] font-medium text-[#000624]">
                 Lời Chúc &amp; Tham Dự
               </h2>
               <p className="font-sans text-[11px] text-[#525530]">

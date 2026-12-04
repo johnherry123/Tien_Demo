@@ -20,28 +20,28 @@ export const ScheduleCardsSection: React.FC = () => {
             transition={{ duration: 0.75, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="rounded-[18px] bg-[#525530] px-6 py-7 text-center text-white shadow-[0_18px_38px_-14px_rgba(38,40,18,0.45)] sm:px-7 sm:py-8"
           >
-            <h3 className="font-serif text-[15px] font-bold uppercase tracking-[0.12em] sm:text-base">
+            <h3 className="font-serif text-[16px] font-medium uppercase tracking-[0.14em] sm:text-[17px]">
               {ev.title}
             </h3>
 
-            <p className="mt-2 font-serif text-[12px] tracking-[0.06em] text-white/90 sm:text-[13px]">
+            <p className="mt-2 font-serif text-[13px] tracking-[0.06em] text-white/90 sm:text-[14px]">
               {ev.timeLine}
             </p>
 
             {/* Date Highlight Flanked by Crisp White Hairlines */}
-            <div className="mx-auto my-3.5 w-48 border-y border-white/80 py-1.5">
-              <p className="font-serif text-[23px] font-bold tracking-[0.14em] sm:text-[26px]">
+            <div className="mx-auto my-3.5 w-48 border-y border-white/75 py-1.5">
+              <p className="font-serif text-[25px] font-medium tracking-[0.15em] sm:text-[28px]">
                 {ev.dateDisplay}
               </p>
             </div>
 
-            <p className="font-serif text-[12.5px] italic text-white/90">{ev.lunarDate}</p>
+            <p className="font-serif text-[13.5px] italic text-white/90">{ev.lunarDate}</p>
 
             <div className="mt-5">
-              <p className="font-serif text-[14.5px] font-bold uppercase tracking-[0.1em]">
+              <p className="font-serif text-[15px] font-medium uppercase tracking-[0.12em]">
                 {ev.venueHeading}
               </p>
-              <p className="mt-1 font-serif text-[12.5px] leading-relaxed text-white/90">
+              <p className="mt-1 font-serif text-[13.5px] leading-relaxed text-white/90">
                 {ev.address}
               </p>
             </div>

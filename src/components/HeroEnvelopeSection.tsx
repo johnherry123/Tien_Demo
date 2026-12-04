@@ -94,16 +94,18 @@ export const HeroEnvelopeSection: React.FC<HeroEnvelopeSectionProps> = ({ onOpen
               />
 
               {/* Couple Names + Wedding Date Centered Inside Oval Embossed Frame */}
-              <div className="relative z-10 flex h-full flex-col items-center justify-center px-[14%] py-[20%] text-center text-[#000624]">
-                <p className="font-script text-[1.68rem] leading-[1.2] sm:text-[1.82rem]">
+              <div className="relative z-10 flex h-full flex-col items-center justify-center px-[14%] py-[18%] text-center text-[#000624]">
+                <p className="font-script text-[2.15rem] leading-[1.08] sm:text-[2.35rem]">
                   {weddingData.groom.shortName}
                 </p>
-                <p className="my-0.5 font-script-fine text-xl text-[#525530] sm:text-[1.35rem]">&amp;</p>
-                <p className="font-script text-[1.68rem] leading-[1.2] sm:text-[1.82rem]">
+                <p className="my-0.5 font-script-fine text-2xl leading-none text-[#525530] sm:text-[1.6rem]">
+                  &amp;
+                </p>
+                <p className="font-script text-[2.15rem] leading-[1.08] sm:text-[2.35rem]">
                   {weddingData.bride.shortName}
                 </p>
                 <div className="mt-2 h-px w-10 bg-[#525530]/40" aria-hidden="true" />
-                <p className="mt-1.5 font-serif text-[10.5px] font-semibold tracking-[0.2em] text-[#525530]">
+                <p className="mt-1.5 font-serif text-[11.5px] font-medium tracking-[0.2em] text-[#525530]">
                   {weddingData.hero.dateDisplay}
                 </p>
               </div>

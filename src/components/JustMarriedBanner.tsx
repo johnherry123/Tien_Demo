@@ -36,7 +36,7 @@ export const JustMarriedBanner: React.FC<JustMarriedBannerProps> = ({ onOpenPhot
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.35 }}
             transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-            className="-mb-3 font-script-fine text-[3.4rem] leading-none drop-shadow-[0_2px_10px_rgba(0,0,0,0.38)] sm:text-[4.1rem]"
+            className="-mb-3 font-script-fine text-[4.1rem] leading-[0.9] drop-shadow-[0_2px_10px_rgba(0,0,0,0.38)] sm:text-[4.8rem]"
           >
             Just
           </motion.span>
@@ -45,7 +45,7 @@ export const JustMarriedBanner: React.FC<JustMarriedBannerProps> = ({ onOpenPhot
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.35 }}
             transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="font-display text-[2.6rem] font-medium uppercase leading-none tracking-[0.14em] drop-shadow-[0_3px_12px_rgba(0,0,0,0.42)] sm:text-[3.3rem]"
+            className="font-display text-[2.7rem] font-normal uppercase leading-none tracking-[0.16em] drop-shadow-[0_3px_12px_rgba(0,0,0,0.42)] sm:text-[3.4rem]"
           >
             MARRIED
           </motion.span>

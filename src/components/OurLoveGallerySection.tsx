@@ -40,7 +40,7 @@ export const OurLoveGallerySection: React.FC<OurLoveGallerySectionProps> = ({ on
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.35 }}
             transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-            className="pointer-events-none absolute inset-x-0 bottom-3 text-center font-display text-[2.45rem] font-medium uppercase tracking-[0.16em] text-[#000624] sm:text-[2.95rem]"
+            className="pointer-events-none absolute inset-x-0 bottom-3 text-center font-display text-[2.55rem] font-normal uppercase tracking-[0.18em] text-[#000624] sm:text-[3.05rem]"
           >
             OUR LOVE
           </motion.p>

@@ -92,11 +92,11 @@ export const CoverGate: React.FC<CoverGateProps> = ({ guestName, onOpen }) => {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, delay: 0.56, ease: [0.22, 1, 0.36, 1] }}
-              className="font-display text-[2.8rem] font-normal leading-[1.1] text-[#F7F1E6] sm:text-[3.4rem] lg:text-[3.8rem]"
+              className="font-display text-[3rem] font-normal leading-[1.08] text-[#F7F1E6] sm:text-[3.6rem] lg:text-[4rem]"
             >
               <span className="block">{weddingData.groom.shortName}</span>
               <span className="block">
-                <span className="font-script-fine mr-3.5 text-[2.6rem] text-[#DF94A1] sm:text-[3.15rem]">
+                <span className="font-script-fine mr-4 text-[3.3rem] leading-none text-[#DF94A1] sm:text-[3.85rem]">
                   &amp;
                 </span>
                 <span>{weddingData.bride.shortName}</span>
@@ -107,7 +107,7 @@ export const CoverGate: React.FC<CoverGateProps> = ({ guestName, onOpen }) => {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.72, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-3.5 font-serif text-xs uppercase tracking-[0.24em] text-[#F7F1E6]/80"
+              className="mt-3.5 font-serif text-[13px] uppercase tracking-[0.24em] text-[#F7F1E6]/85"
             >
               {weddingData.cover.dateLabel}
             </motion.p>
@@ -122,7 +122,7 @@ export const CoverGate: React.FC<CoverGateProps> = ({ guestName, onOpen }) => {
             <button
               type="button"
               onClick={handleDismiss}
-              className="min-h-[48px] min-w-[210px] cursor-pointer rounded-full border border-[#F2BEC7]/35 bg-[#7A2230] px-10 py-3.5 font-display text-sm font-semibold uppercase tracking-[0.22em] text-[#F7F1E6] shadow-[0_14px_34px_rgba(0,0,0,0.45)] transition-all duration-300 hover:scale-[1.02] hover:bg-[#8E2839] active:scale-[0.99]"
+              className="min-h-[48px] min-w-[210px] cursor-pointer rounded-full border border-[#F2BEC7]/35 bg-[#7A2230] px-10 py-3.5 font-serif text-[13.5px] font-medium uppercase tracking-[0.24em] text-[#F7F1E6] shadow-[0_14px_34px_rgba(0,0,0,0.45)] transition-all duration-300 hover:scale-[1.02] hover:bg-[#8E2839] active:scale-[0.99]"
             >
               {weddingData.cover.ctaLabel}
             </button>

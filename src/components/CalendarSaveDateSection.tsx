@@ -98,11 +98,11 @@ export const CalendarSaveDateSection: React.FC = () => {
             {weddingData.calendar.titleLine2}
           </p>
 
-          <div className="mt-2 flex items-baseline justify-center gap-2">
-            <span className="font-script text-[2.65rem] leading-none text-white">
+          <div className="mt-2 flex items-baseline justify-center gap-2.5">
+            <span className="font-script text-[3.35rem] leading-[0.9] text-white">
               {weddingData.calendar.monthName}
             </span>
-            <span className="font-serif text-[13px] tracking-[0.2em] text-white/85">
+            <span className="font-serif text-[14px] tracking-[0.2em] text-white/85">
               {weddingData.calendar.year}
             </span>
           </div>

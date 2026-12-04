@@ -14,7 +14,7 @@ export const FormalInvitationSection: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.35 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="font-serif text-[14px] font-bold uppercase leading-[1.6] tracking-[0.06em] sm:text-base"
+          className="font-serif text-[15px] font-medium uppercase leading-[1.65] tracking-[0.08em] sm:text-[17px]"
         >
           {weddingData.formalInvitation.headingLine1}
           <br />
@@ -27,17 +27,17 @@ export const FormalInvitationSection: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-7 grid grid-cols-2 gap-3 text-[12.5px] leading-[1.65] sm:gap-6 sm:text-[13.5px]"
+          className="mt-7 grid grid-cols-2 gap-3 text-[13.5px] leading-[1.65] sm:gap-6 sm:text-[14.5px]"
         >
           <div>
-            <p className="mb-1.5 font-serif text-xs font-bold uppercase tracking-[0.14em] text-[#525530] sm:text-[13px]">
+            <p className="mb-1.5 font-serif text-[12.5px] font-medium uppercase tracking-[0.15em] text-[#525530] sm:text-[13.5px]">
               {weddingData.groom.sideLabel}
             </p>
             <p className="font-serif">{weddingData.groom.fatherName}</p>
             <p className="font-serif">{weddingData.groom.motherName}</p>
           </div>
           <div>
-            <p className="mb-1.5 font-serif text-xs font-bold uppercase tracking-[0.14em] text-[#525530] sm:text-[13px]">
+            <p className="mb-1.5 font-serif text-[12.5px] font-medium uppercase tracking-[0.15em] text-[#525530] sm:text-[13.5px]">
               {weddingData.bride.sideLabel}
             </p>
             <p className="font-serif">{weddingData.bride.fatherName}</p>
@@ -53,11 +53,13 @@ export const FormalInvitationSection: React.FC = () => {
           transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
           className="mt-8 flex flex-col items-center text-[#000624]"
         >
-          <p className="font-script text-[2.75rem] leading-[1.18] sm:text-[3.2rem]">
+          <p className="font-script text-[3.4rem] leading-[1.06] sm:text-[3.9rem]">
             {weddingData.groom.shortName}
           </p>
-          <p className="my-0.5 font-script-fine text-2xl text-[#525530] sm:text-3xl">&amp;</p>
-          <p className="font-script text-[2.75rem] leading-[1.18] sm:text-[3.2rem]">
+          <p className="my-0.5 font-script-fine text-3xl leading-none text-[#525530] sm:text-4xl">
+            &amp;
+          </p>
+          <p className="font-script text-[3.4rem] leading-[1.06] sm:text-[3.9rem]">
             {weddingData.bride.shortName}
           </p>
         </motion.div>

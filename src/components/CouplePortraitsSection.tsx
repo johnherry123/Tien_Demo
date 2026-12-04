@@ -41,10 +41,10 @@ export const CouplePortraitsSection: React.FC<CouplePortraitsSectionProps> = ({
               </div>
             </button>
             <div className="mt-3 text-center text-[#000624]">
-              <p className="font-script text-[1.85rem] leading-none text-[#525530] sm:text-[2.1rem]">
+              <p className="font-script text-[2.45rem] leading-[0.95] text-[#525530] sm:text-[2.75rem]">
                 {weddingData.groom.role}
               </p>
-              <p className="mt-1 font-serif text-xs font-semibold uppercase tracking-[0.16em] sm:text-sm">
+              <p className="mt-1 font-serif text-[12.5px] font-medium uppercase tracking-[0.18em] sm:text-sm">
                 {weddingData.groom.upperName}
               </p>
             </div>
@@ -59,10 +59,10 @@ export const CouplePortraitsSection: React.FC<CouplePortraitsSectionProps> = ({
             className="mt-3 flex flex-col items-center sm:mt-5"
           >
             <div className="mb-3 text-center text-[#000624]">
-              <p className="font-script text-[1.85rem] leading-none text-[#525530] sm:text-[2.1rem]">
+              <p className="font-script text-[2.45rem] leading-[0.95] text-[#525530] sm:text-[2.75rem]">
                 {weddingData.bride.role}
               </p>
-              <p className="mt-1 font-serif text-xs font-semibold uppercase tracking-[0.16em] sm:text-sm">
+              <p className="mt-1 font-serif text-[12.5px] font-medium uppercase tracking-[0.18em] sm:text-sm">
                 {weddingData.bride.upperName}
               </p>
             </div>

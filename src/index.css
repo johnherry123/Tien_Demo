@@ -1,35 +1,99 @@
 @import "tailwindcss";
 
-@theme {
-  --font-display: "Cormorant Garamond", "EB Garamond", Georgia, serif;
-  --font-serif: "EB Garamond", "Cormorant Garamond", Georgia, serif;
-  --font-script: "Corinthia", cursive;
-  --font-script-fine: "Corinthia", cursive;
-  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+@font-face {
+  font-family: "Binerka";
+  src: url("./assets/fonts/binerka.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
-  --color-olive: #525530;
-  --color-olive-deep: #414424;
-  --color-olive-soft: #F3F3EC;
-  --color-navy: #000624;
-  --color-navy-muted: #2B3045;
-  --color-burgundy: #7A2230;
-  --color-blush: #D995A0;
-  --color-cream: #F8F5EE;
-  --color-ivory: #FCF9F2;
-  --color-gold: #B89342;
-  --color-gold-bright: #E8CF88;
+@font-face {
+  font-family: "1FTV VIP Chetta Vissto";
+  src: url("./assets/fonts/chetta-vissto.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Ebgaramond Regular";
+  src: url("./assets/fonts/ebgaramond-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "BucThu";
+  src: url("./assets/fonts/bucthu.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lora Regular";
+  src: url("./assets/fonts/lora-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Arcittya Begatri";
+  src: url("./assets/fonts/arcittya-begatri.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "High Spirited";
+  src: url("./assets/fonts/high-spirited.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Brygada";
+  src: url("./assets/fonts/brygada.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-display: "Binerka", "Ebgaramond Regular", Georgia, serif;
+  --font-serif: "Lora Regular", "Lora", Georgia, serif;
+  --font-script: "BucThu", cursive;
+  --font-script-fine: "1FTV VIP Chetta Vissto", cursive;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
 }
 
 :root {
   color-scheme: only light;
-  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+  --u: calc(100vw / 390);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --u: calc(430px / 390);
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --u: calc(500px / 390);
+  }
 }
 
 html {
   color-scheme: only light;
-  background-color: #F4F1EA;
+  background-color: #ffffff;
   color: #000624;
-  font-family: var(--font-serif);
+  font-family: "Lora Regular", "Lora", Georgia, serif;
   scroll-behavior: auto;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
@@ -39,23 +103,23 @@ html {
 body {
   color-scheme: only light;
   margin: 0;
-  background-color: #F4F1EA;
+  background-color: #ffffff;
   color: #000624;
   overflow-x: clip;
 }
 
-/* Cover Ken Burns Slow Cinema Zoom */
+/* Exact Cover Ken Burns Animation (13s ease-out scale(1.12) -> scale(1) translateY(-1%)) */
 @keyframes coverKenBurns {
   0% {
-    transform: scale(1) translate3d(0, 0, 0);
+    transform: scale(1.12) translateY(0);
   }
   100% {
-    transform: scale(1.09) translate3d(0, -1%, 0);
+    transform: scale(1) translateY(-1%);
   }
 }
 
 .cover-ken-burns {
-  animation: coverKenBurns 14s ease-out both;
+  animation: coverKenBurns 13s ease-out 0s both;
 }
 
 /* Spinning Music Vinyl Disc */
@@ -69,7 +133,7 @@ body {
 }
 
 .disc-spinning {
-  animation: spinDisc 9s linear infinite;
+  animation: spinDisc 8s linear infinite;
 }
 
 /* Floating Heart Burst Animation */
@@ -89,25 +153,7 @@ body {
 }
 
 .animate-float-heart {
-  animation: floatHeartUp 2.4s var(--ease-silk) forwards;
-}
-
-/* Feathered Top Mask for Closing Portrait */
-.mask-feather-top {
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgba(0, 0, 0, 0.35) 12%,
-    rgba(0, 0, 0, 0.85) 22%,
-    #000000 32%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgba(0, 0, 0, 0.35) 12%,
-    rgba(0, 0, 0, 0.85) 22%,
-    #000000 32%
-  );
+  animation: floatHeartUp 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 :focus-visible {

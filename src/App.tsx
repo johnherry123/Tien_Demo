@@ -212,12 +212,12 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen w-full overflow-x-clip bg-[#F4F1EA] text-[#000624]">
+    <div className="min-h-screen w-full overflow-x-clip bg-white text-[#000624]">
       {/* Splash Cover Gate */}
       {coverOpen && <CoverGate guestName={guestName} onOpen={handleOpenInvitation} />}
 
       {/* Floating Heart Burst Overlay */}
-      <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden" aria-hidden="true">
+      <div className="pointer-events-none fixed inset-0 z-[225] overflow-hidden" aria-hidden="true">
         {floatingHearts.map((h) => (
           <Heart
             key={h.id}
@@ -232,27 +232,25 @@ export function App() {
         ))}
       </div>
 
-      {/* Responsive Desktop 3-Zone Editorial Shell / Mobile Single Column */}
-      <div className="mx-auto flex min-h-screen max-w-[1320px] items-stretch justify-center lg:gap-6 lg:px-6 lg:py-5">
-        {/* Left Subtle Event Summary Panel (Desktop Only, Zero Ads) */}
+      {/* Responsive Desktop 3-Zone Editorial Shell / Mobile Single 1:1 Canvas */}
+      <div className="mx-auto flex min-h-screen max-w-[1320px] items-stretch justify-center lg:gap-5 lg:px-6 lg:py-5">
+        {/* Left Subtle Event Summary Panel (Desktop Only, Matching Cinelove Layout Without Ads) */}
         <aside className="hidden w-[225px] shrink-0 flex-col justify-between py-4 xl:flex">
-          <div className="rounded-2xl border border-[#525530]/15 bg-white/85 p-5 shadow-xs backdrop-blur-xs">
-            <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.22em] text-[#525530]">
-              Thiệp Cưới Online
+          <div className="rounded-2xl border border-[#EBEDED] bg-white p-4 shadow-xs">
+            <img
+              src={weddingData.hero.thumbImage}
+              alt="Nguyễn Minh Tiến và Phạm Lan Hương"
+              className="aspect-[3/2] w-full rounded-xl object-cover"
+            />
+            <p className="mt-3 font-sans text-[13px] font-semibold leading-snug text-[#000624]">
+              Thiệp mời · {weddingData.groom.shortName} &amp; {weddingData.bride.shortName}
             </p>
-            <p className="mt-2 font-display text-[1.6rem] font-medium leading-snug text-[#000624]">
-              <span className="block">{weddingData.groom.shortName}</span>
-              <span className="block">
-                <span className="font-script-fine mr-2 text-2xl text-[#7A2230]">&amp;</span>
-                {weddingData.bride.shortName}
-              </span>
-            </p>
-            <p className="mt-2 font-serif text-xs text-[#2B3045]">
+            <p className="mt-1.5 font-serif text-xs text-[#2B3045]">
               Lễ Thành Hôn · 12:00
               <br />
               Thứ Hai, 28.12.2026
             </p>
-            <div className="mt-4 border-t border-[#525530]/15 pt-3">
+            <div className="mt-3 border-t border-[#EBEDED] pt-2.5">
               <p className="font-sans text-[11px] font-medium text-[#525530]">
                 Tư Gia Nhà Trai
               </p>
@@ -267,24 +265,22 @@ export function App() {
           </p>
         </aside>
 
-        {/* Center Wedding Invitation Card Column */}
+        {/* Center Wedding Invitation Card Column (390px Base Scaled via --u -> 500px on Desktop) */}
         <main
           ref={scrollColRef}
-          className="relative w-full max-w-[500px] bg-white shadow-[0_22px_60px_-20px_rgba(32,34,15,0.22)] lg:h-[calc(100dvh-2.5rem)] lg:overflow-y-auto lg:rounded-[26px]"
+          className="isolate relative z-0 w-full bg-white md:mx-auto md:w-[430px] lg:mx-0 lg:h-[calc(100dvh-2.5rem)] lg:w-[508px] lg:shrink-0 lg:overflow-y-auto lg:overflow-x-hidden lg:rounded-[16px] lg:shadow-[0_0_0_1px_rgba(22,24,35,0.06),0_12px_36px_rgba(22,24,35,0.12)]"
         >
-          <HeroEnvelopeSection onOpenPhoto={setSelectedPhotoSrc} />
-          <CountdownSection />
-          <CouplePortraitsSection onOpenPhoto={setSelectedPhotoSrc} />
-          <JustMarriedBanner onOpenPhoto={setSelectedPhotoSrc} />
-          <FormalInvitationSection />
-          <ScheduleCardsSection />
-          <OurLoveGallerySection onOpenPhoto={setSelectedPhotoSrc} />
-          <CalendarSaveDateSection />
-          <ThankYouClosingSection
-            wishes={wishes}
-            onOpenWishes={() => setIsWishesOpen(true)}
-            onOpenPhoto={setSelectedPhotoSrc}
-          />
+          <div className="isolate relative z-0 mx-auto w-[calc(390*var(--u))] overflow-hidden bg-white">
+            <HeroEnvelopeSection onOpenPhoto={setSelectedPhotoSrc} />
+            <CountdownSection />
+            <CouplePortraitsSection onOpenPhoto={setSelectedPhotoSrc} />
+            <JustMarriedBanner onOpenPhoto={setSelectedPhotoSrc} />
+            <FormalInvitationSection />
+            <ScheduleCardsSection />
+            <OurLoveGallerySection onOpenPhoto={setSelectedPhotoSrc} />
+            <CalendarSaveDateSection />
+            <ThankYouClosingSection onOpenPhoto={setSelectedPhotoSrc} />
+          </div>
         </main>
 
         {/* Desktop Quick Controls Rail */}
@@ -382,11 +378,12 @@ export function App() {
       {/* Floating Auto-Scroll, Music Disc & Mobile Bottom Action Bar */}
       {!coverOpen && (
         <FloatingActionControls
+          isPlaying={isPlayingMusic}
           isAutoScrolling={isAutoScrolling}
+          onTogglePlay={() => weddingAudio.togglePlayback()}
           onToggleAutoScroll={() => setIsAutoScrolling((v) => !v)}
           onOpenWishes={() => setIsWishesOpen(true)}
-          onBurstHearts={handleBurstHearts}
-          wishesCount={wishes.length}
+          onHeartBurst={handleBurstHearts}
         />
       )}
 
@@ -407,7 +404,7 @@ export function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed left-1/2 top-5 z-50 max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-full bg-[#000624]/92 px-5 py-2.5 text-center font-sans text-xs font-medium text-white shadow-xl"
+          className="fixed left-1/2 top-5 z-[230] max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-full bg-[#000624]/92 px-5 py-2.5 text-center font-sans text-xs font-medium text-white shadow-xl"
         >
           {toast}
         </div>

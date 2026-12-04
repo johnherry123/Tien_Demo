@@ -8,49 +8,78 @@ interface JustMarriedBannerProps {
 
 export const JustMarriedBanner: React.FC<JustMarriedBannerProps> = ({ onOpenPhoto }) => {
   return (
-    <section aria-label="Just Married" className="bg-white px-2 pb-10 pt-2 sm:px-4">
-      <button
+    <section
+      aria-label="Just Married — Minh Tiến và Lan Hương"
+      className="relative w-full bg-white"
+      style={{ height: 'calc(340.1 * var(--u))' }}
+    >
+      {/* Main Just Married Photo (y: 1454.6 -> local top: 0) */}
+      <motion.button
         type="button"
         onClick={() => onOpenPhoto?.(weddingData.justMarriedBanner.image)}
         aria-label="Phóng to ảnh Just Married"
-        className="group relative mx-auto block w-full max-w-[480px] cursor-pointer overflow-hidden rounded-sm shadow-[0_12px_32px_-12px_rgba(0,0,0,0.18)]"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.75, ease: 'easeOut' }}
+        className="group absolute cursor-pointer overflow-hidden p-0"
+        style={{
+          top: 0,
+          left: 'calc(8.9 * var(--u))',
+          width: 'calc(372.3 * var(--u))',
+          height: 'calc(313 * var(--u))',
+          zIndex: 0,
+        }}
       >
-        <div className="aspect-[4/3.6] w-full overflow-hidden bg-[#F5EFE6]">
-          <img
-            src={weddingData.justMarriedBanner.image}
-            alt="Minh Tiến và Lan Hương — Just Married"
-            loading="lazy"
-            className={`h-full w-full object-cover ${weddingData.justMarriedBanner.focalPoint} transition-transform duration-700 group-hover:scale-[1.03]`}
-          />
-        </div>
-
-        {/* Soft bottom contrast scrim so white typography stays crisp over the white wedding dress */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#1D1714]/70 via-[#1D1714]/28 to-transparent"
+        <img
+          src={weddingData.justMarriedBanner.image}
+          alt="Minh Tiến và Lan Hương vẫy tay — Just Married"
+          loading="lazy"
+          className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
         />
+      </motion.button>
 
-        <div className="pointer-events-none absolute inset-x-0 bottom-4 flex flex-col items-center px-4 text-center text-white">
-          <motion.span
-            initial={{ opacity: 0, x: -18 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.35 }}
-            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-            className="-mb-3 font-script-fine text-[4.1rem] leading-[0.9] drop-shadow-[0_2px_10px_rgba(0,0,0,0.38)] sm:text-[4.8rem]"
-          >
-            Just
-          </motion.span>
-          <motion.span
-            initial={{ opacity: 0, x: 18 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.35 }}
-            transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="font-display text-[2.7rem] font-normal uppercase leading-none tracking-[0.16em] drop-shadow-[0_3px_12px_rgba(0,0,0,0.42)] sm:text-[3.4rem]"
-          >
-            MARRIED
-          </motion.span>
-        </div>
-      </button>
+      {/* "Just" Brush Script Overlay (y: 1585.3 -> local top: 130.7) */}
+      <motion.span
+        initial={{ opacity: 0, x: -16 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+        className="pointer-events-none absolute inset-x-0 text-center text-white"
+        style={{
+          top: 'calc(130.7 * var(--u))',
+          height: 'calc(98.3 * var(--u))',
+          zIndex: 15,
+          fontFamily: '"High Spirited", cursive',
+          fontSize: 'calc(65.52 * var(--u))',
+          lineHeight: 'calc(98.28 * var(--u))',
+          fontWeight: 400,
+          textShadow: '0 calc(2 * var(--u)) calc(14 * var(--u)) rgba(20, 14, 12, 0.45)',
+        }}
+      >
+        Just
+      </motion.span>
+
+      {/* "MARRIED" Display Overlay (y: 1691.7 -> local top: 237.1) */}
+      <motion.span
+        initial={{ opacity: 0, x: 16 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.85, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+        className="pointer-events-none absolute inset-x-0 text-center uppercase text-white"
+        style={{
+          top: 'calc(237.1 * var(--u))',
+          height: 'calc(76 * var(--u))',
+          zIndex: 3,
+          fontFamily: '"Lora Regular", "Lora", Georgia, serif',
+          fontSize: 'calc(50.7 * var(--u))',
+          lineHeight: 'calc(76.05 * var(--u))',
+          fontWeight: 400,
+          textShadow: '0 calc(2 * var(--u)) calc(16 * var(--u)) rgba(20, 14, 12, 0.48)',
+        }}
+      >
+        MARRIED
+      </motion.span>
     </section>
   );
 };

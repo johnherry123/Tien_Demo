@@ -1,122 +1,127 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { MessageSquareHeart } from 'lucide-react';
-import { GuestWish, weddingData } from '../data/weddingData';
+import { weddingData } from '../data/weddingData';
 
 interface ThankYouClosingSectionProps {
-  wishes: GuestWish[];
-  onOpenWishes: () => void;
   onOpenPhoto?: (src: string) => void;
 }
 
-export const ThankYouClosingSection: React.FC<ThankYouClosingSectionProps> = ({
-  wishes,
-  onOpenWishes,
-  onOpenPhoto,
-}) => {
+export const ThankYouClosingSection: React.FC<ThankYouClosingSectionProps> = ({ onOpenPhoto }) => {
   return (
     <section
       aria-label="Lời cảm ơn và ảnh kết"
-      className="relative overflow-hidden bg-white pt-8 text-center text-[#000624]"
+      className="relative w-full bg-white"
+      style={{ height: 'calc(667.9 * var(--u))' }}
     >
-      <div className="mx-auto max-w-[420px] px-5">
-        {/* Editorial Olive Stationery Thank You Emblem with Real Rose Spray & Gold Wax Seal */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mx-auto flex w-64 flex-col items-center pt-4"
-        >
-          {/* Studio Cream Rose & Greenery Accent Behind Top-Left Corner */}
-          <img
-            src={weddingData.ornaments.floralRose}
-            alt=""
-            aria-hidden="true"
-            className="pointer-events-none absolute -left-10 -top-2 z-0 w-28 -rotate-12 -scale-x-100 select-none drop-shadow-[0_8px_14px_rgba(24,28,12,0.18)]"
-          />
+      {/* Glossy 3D Red Heart (y: 4290 -> local top: 0) */}
+      <motion.img
+        src={weddingData.ornaments.thankYouHeart}
+        alt=""
+        aria-hidden="true"
+        initial={{ opacity: 0, scale: 0.9 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.75, ease: 'easeOut' }}
+        className="pointer-events-none absolute select-none object-cover"
+        style={{
+          top: 0,
+          left: 'calc(137.3 * var(--u))',
+          width: 'calc(131 * var(--u))',
+          height: 'calc(121.7 * var(--u))',
+          zIndex: 100,
+        }}
+      />
 
-          {/* Studio Botanical Gold Wax Seal Centered on Top Rim */}
-          <div className="relative z-20 -mb-7 flex items-center justify-center">
-            <img
-              src={weddingData.ornaments.waxSeal}
-              alt=""
-              aria-hidden="true"
-              className="pointer-events-none h-16 w-16 select-none object-contain drop-shadow-[0_6px_14px_rgba(24,20,6,0.36)]"
-            />
-          </div>
+      {/* Coral Pink Thank You Box (y: 4367 -> local top: 77) */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.7, ease: 'easeOut' }}
+        className="absolute"
+        style={{
+          top: 'calc(77 * var(--u))',
+          left: 'calc(102.6 * var(--u))',
+          width: 'calc(184.6 * var(--u))',
+          height: 'calc(110.9 * var(--u))',
+          backgroundColor: 'rgba(222, 65, 95, 0.86)',
+          zIndex: 99,
+        }}
+      />
 
-          {/* Olive Cotton Stationery Card with Delicate Double Ivory Hairline Border */}
-          <div className="relative z-10 w-full rounded-[18px] bg-[#525530] p-2 text-white shadow-[0_18px_38px_-14px_rgba(38,40,18,0.46)]">
-            <div className="rounded-[12px] border border-[#E8DFC8]/40 px-4 pb-4 pt-8">
-              <p className="whitespace-nowrap font-script text-[3.3rem] leading-[0.95] text-white sm:text-[3.55rem]">
-                {weddingData.closing.title}
-              </p>
-            </div>
-          </div>
-        </motion.div>
+      {/* "Thank you" BucThu Script (y: 4422.5 -> local top: 132.5) */}
+      <motion.p
+        initial={{ opacity: 0, y: 12 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+        className="pointer-events-none absolute inset-x-0 text-center text-white"
+        style={{
+          top: 'calc(132.5 * var(--u))',
+          height: 'calc(93.6 * var(--u))',
+          zIndex: 101,
+          fontFamily: '"BucThu", cursive',
+          fontSize: 'calc(39 * var(--u))',
+          lineHeight: 'calc(46.8 * var(--u))',
+          fontWeight: 400,
+        }}
+      >
+        {weddingData.closing.title}
+      </motion.p>
 
-        {/* Closing Gratitude Message */}
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-          className="mx-auto mt-7 max-w-[360px] font-serif text-[13px] leading-[1.75] text-[#000624] sm:text-sm"
-        >
-          {weddingData.closing.message}
-        </motion.p>
+      {/* Gratitude Paragraph (y: 4510.6 -> local top: 220.6) */}
+      <motion.p
+        initial={{ opacity: 0, y: 12 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.75, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+        className="absolute text-center"
+        style={{
+          top: 'calc(220.6 * var(--u))',
+          left: 'calc(0.6 * var(--u))',
+          width: 'calc(389.2 * var(--u))',
+          zIndex: 5,
+          fontFamily: '"Lora Regular", "Lora", Georgia, serif',
+          fontSize: 'calc(12.48 * var(--u))',
+          lineHeight: 'calc(18.72 * var(--u))',
+          color: '#E1163C',
+          fontWeight: 400,
+        }}
+      >
+        {weddingData.closing.message}
+      </motion.p>
 
-        {/* Compact Inline Wishes Preview + CTA */}
-        <div className="mt-7 rounded-2xl border border-[#525530]/20 bg-[#F8F5EE] p-4 text-left lg:hidden">
-          <div className="mb-3 flex items-center justify-between">
-            <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-[#525530]">
-              Sổ Lưu Bút ({wishes.length})
-            </span>
-            <button
-              type="button"
-              onClick={onOpenWishes}
-              className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full bg-[#525530] px-3.5 py-1.5 font-sans text-[11px] font-medium text-white transition-colors hover:bg-[#414424]"
-            >
-              <MessageSquareHeart className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Gửi lời chúc</span>
-            </button>
-          </div>
-          <div className="space-y-2.5">
-            {wishes.slice(0, 2).map((w) => (
-              <div
-                key={w.id}
-                className="rounded-xl border border-[#525530]/12 bg-white px-3.5 py-2.5"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <p className="font-serif text-xs font-semibold text-[#000624]">{w.name}</p>
-                  <span className="text-[10px] font-medium text-[#525530]">
-                    {w.attendance === 'attending' ? `Tham dự · ${w.guestsCount}` : 'Chúc từ xa'}
-                  </span>
-                </div>
-                <p className="mt-1 line-clamp-2 font-serif text-xs text-[#2B3045]">{w.message}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Closing Feathered Portrait Blending Smoothly into White Canvas */}
-      <button
+      {/* Closing Masked Feathered Portrait (y: 4563.9 -> local top: 273.9) */}
+      <motion.button
         type="button"
         onClick={() => onOpenPhoto?.(weddingData.closing.image)}
         aria-label="Phóng to ảnh kết Minh Tiến và Lan Hương"
-        className="group relative mt-6 block w-full cursor-pointer overflow-hidden pb-20 lg:pb-0"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.8, ease: 'easeOut' }}
+        className="group absolute cursor-pointer overflow-hidden p-0"
+        style={{
+          top: 'calc(273.9 * var(--u))',
+          left: 'calc(0.6 * var(--u))',
+          width: 'calc(389.2 * var(--u))',
+          height: 'calc(394 * var(--u))',
+          zIndex: 0,
+          WebkitMaskImage: `url(${weddingData.ornaments.closingMask})`,
+          maskImage: `url(${weddingData.ornaments.closingMask})`,
+          WebkitMaskSize: '100% 100%',
+          maskSize: '100% 100%',
+          WebkitMaskRepeat: 'no-repeat',
+          maskRepeat: 'no-repeat',
+        }}
       >
-        <div className="aspect-[4/4.3] w-full overflow-hidden">
-          <img
-            src={weddingData.closing.image}
-            alt="Minh Tiến và Lan Hương — Trân trọng cảm ơn"
-            loading="lazy"
-            className={`mask-feather-top h-full w-full object-cover ${weddingData.closing.focalPoint} transition-transform duration-700 group-hover:scale-[1.02]`}
-          />
-        </div>
-      </button>
+        <img
+          src={weddingData.closing.image}
+          alt="Minh Tiến và Lan Hương — Trân trọng cảm ơn"
+          loading="lazy"
+          className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.02]"
+        />
+      </motion.button>
     </section>
   );
 };

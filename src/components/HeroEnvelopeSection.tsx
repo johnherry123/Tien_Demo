@@ -10,109 +10,192 @@ export const HeroEnvelopeSection: React.FC<HeroEnvelopeSectionProps> = ({ onOpen
   return (
     <section
       aria-label="Thiệp mở đầu phong bì hoa cưới Minh Tiến và Lan Hương"
-      className="relative overflow-hidden bg-white px-4 pb-10 pt-5 sm:px-8 sm:pt-7"
+      className="relative w-full bg-white"
+      style={{ height: 'calc(653 * var(--u))' }}
     >
-      <div className="relative mx-auto max-w-[390px]">
-        {/* Open Olive V-Pocket Envelope Composition */}
-        <div className="relative mx-auto w-[90%] pt-1">
-          {/* Layer 1: Tall Framed Studio Wedding Portrait Showing Gown Flowing Into Pocket */}
-          <motion.button
-            type="button"
-            onClick={() => onOpenPhoto?.(weddingData.hero.image)}
-            aria-label="Phóng to ảnh cưới chính của Minh Tiến và Lan Hương"
-            initial={{ y: 22, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-            className="group relative z-10 mx-auto block w-[82%] cursor-pointer border-[6px] border-white bg-white shadow-[0_12px_30px_rgba(24,26,10,0.2)] transition-transform duration-500 hover:scale-[1.01]"
-          >
-            <div className="aspect-[3/3.85] w-full overflow-hidden bg-[#F5EFE6]">
-              <img
-                src={weddingData.hero.image}
-                alt="Nguyễn Minh Tiến và Phạm Lan Hương"
-                className="h-full w-full scale-[1.12] object-cover object-[50%_26%] transition-transform duration-700 group-hover:scale-[1.15]"
-              />
-            </div>
-          </motion.button>
+      {/* Layer z: 0 — Olive Envelope Back Pocket */}
+      <motion.img
+        src={weddingData.ornaments.envelopeBack}
+        alt=""
+        aria-hidden="true"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, amount: 0.1 }}
+        transition={{ duration: 0.85, ease: 'easeOut' }}
+        className="pointer-events-none absolute select-none object-cover"
+        style={{
+          top: 'calc(120.6 * var(--u))',
+          left: 'calc(40.8 * var(--u))',
+          width: 'calc(308.1 * var(--u))',
+          height: 'calc(390 * var(--u))',
+          zIndex: 0,
+        }}
+      />
 
-          {/* Layer 2: Seamless Open V-Cut Olive Cotton Pocket Embracing Lower Portrait */}
-          <div className="relative z-20 -mt-[56%] w-full select-none">
-            <img
-              src={weddingData.ornaments.envelopePocket}
-              alt=""
-              aria-hidden="true"
-              className="pointer-events-none block w-full object-contain drop-shadow-[0_16px_26px_rgba(32,34,15,0.34)]"
-            />
+      {/* Layer z: 1 — Framed Main Couple Studio Portrait */}
+      <motion.button
+        type="button"
+        onClick={() => onOpenPhoto?.(weddingData.hero.image)}
+        aria-label="Phóng to ảnh cưới chính của Minh Tiến và Lan Hương"
+        initial={{ opacity: 0, x: -16 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.1 }}
+        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+        className="group absolute cursor-pointer overflow-hidden bg-white p-0 text-left"
+        style={{
+          top: 'calc(77.5 * var(--u))',
+          left: 'calc(47.2 * var(--u))',
+          width: 'calc(287.3 * var(--u))',
+          height: 'calc(285 * var(--u))',
+          zIndex: 1,
+          border: 'calc(7 * var(--u)) solid #ffffff',
+          boxShadow: 'rgba(0, 0, 0, 0.25) 0px calc(2 * var(--u)) calc(8 * var(--u)) 0px',
+        }}
+      >
+        <img
+          src={weddingData.hero.image}
+          alt="Nguyễn Minh Tiến và Phạm Lan Hương"
+          className="h-full w-full object-cover object-[50%_20%] transition-transform duration-700 group-hover:scale-[1.03]"
+        />
+      </motion.button>
 
-            {/* Layer 3: Sculpted Botanical Gold Wax Seal Pinned at Pocket V-Vertex */}
-            <img
-              src={weddingData.ornaments.waxSeal}
-              alt=""
-              aria-hidden="true"
-              className="pointer-events-none absolute left-1/2 top-[30%] z-30 h-[62px] w-[62px] -translate-x-1/2 -translate-y-1/2 select-none object-contain drop-shadow-[0_8px_14px_rgba(24,20,6,0.42)] sm:h-[68px] sm:w-[68px]"
-            />
-          </div>
+      {/* Layer z: 66 — Front Olive V-Cut Envelope Pocket */}
+      <motion.img
+        src={weddingData.ornaments.envelopeFrontV}
+        alt=""
+        aria-hidden="true"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, amount: 0.1 }}
+        transition={{ duration: 0.9, delay: 0.1, ease: 'easeOut' }}
+        className="pointer-events-none absolute select-none object-cover"
+        style={{
+          top: 'calc(278.9 * var(--u))',
+          left: 'calc(47.4 * var(--u))',
+          width: 'calc(287.1 * var(--u))',
+          height: 'calc(220.9 * var(--u))',
+          zIndex: 66,
+        }}
+      />
 
-          {/* Layer 4a: Right Botanical Calla Lilies & Cream Roses Spray */}
-          <motion.img
-            src={weddingData.ornaments.floralCalla}
-            alt=""
-            aria-hidden="true"
-            initial={{ opacity: 0, x: 10 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.8, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="pointer-events-none absolute -right-8 top-[3%] z-30 w-[41%] select-none drop-shadow-[0_10px_18px_rgba(24,28,12,0.22)] sm:-right-9"
-          />
+      {/* Layer z: 67 — Calla Lily Vertical Stem */}
+      <motion.img
+        src={weddingData.ornaments.callaStem}
+        alt=""
+        aria-hidden="true"
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.1 }}
+        transition={{ duration: 0.85, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+        className="pointer-events-none absolute select-none object-cover"
+        style={{
+          top: 'calc(72.5 * var(--u))',
+          left: 'calc(292 * var(--u))',
+          width: 'calc(81.9 * var(--u))',
+          height: 'calc(227 * var(--u))',
+          zIndex: 67,
+        }}
+      />
 
-          {/* Layer 4b: Bottom-Left Cream Rose & Eucalyptus Bouquet Resting Against Envelope Edge */}
-          <motion.img
-            src={weddingData.ornaments.floralRose}
-            alt=""
-            aria-hidden="true"
-            initial={{ opacity: 0, x: -10 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.8, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-            className="pointer-events-none absolute -left-8 bottom-8 z-30 w-[44%] -rotate-6 select-none drop-shadow-[0_10px_18px_rgba(24,28,12,0.2)] sm:-left-9 sm:bottom-9"
-          />
+      {/* Layer z: 68 — Right Cream Rose & Hydrangea Spray */}
+      <motion.img
+        src={weddingData.ornaments.floralRight}
+        alt=""
+        aria-hidden="true"
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.1 }}
+        transition={{ duration: 0.85, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+        className="pointer-events-none absolute select-none object-cover"
+        style={{
+          top: 'calc(213.1 * var(--u))',
+          left: 'calc(263 * var(--u))',
+          width: 'calc(127.1 * var(--u))',
+          height: 'calc(167.7 * var(--u))',
+          zIndex: 68,
+        }}
+      />
 
-          {/* Layer 5: Scalloped Embossed Cream Stationery Medallion with Pinyon Script Names */}
-          <motion.div
-            initial={{ scale: 0.94, opacity: 0, y: 12 }}
-            whileInView={{ scale: 1, opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-40 -mt-[34%] ml-auto -mr-2 w-[62%] max-w-[222px] sm:-mr-3 sm:max-w-[232px]"
-          >
-            <div className="relative aspect-[620/822] w-full">
-              <img
-                src={weddingData.ornaments.medallion}
-                alt=""
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 h-full w-full select-none object-contain drop-shadow-[0_14px_26px_rgba(32,34,15,0.24)]"
-              />
+      {/* Layer z: 73 — Gold Wax Seal at Center Vertex */}
+      <motion.img
+        src={weddingData.ornaments.waxSeal}
+        alt=""
+        aria-hidden="true"
+        initial={{ opacity: 0, scale: 0.9 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        viewport={{ once: true, amount: 0.1 }}
+        transition={{ duration: 0.75, delay: 0.18, ease: 'easeOut' }}
+        className="pointer-events-none absolute select-none object-cover"
+        style={{
+          top: 'calc(354.6 * var(--u))',
+          left: 'calc(167.8 * var(--u))',
+          width: 'calc(54.6 * var(--u))',
+          height: 'calc(54.6 * var(--u))',
+          zIndex: 73,
+        }}
+      />
 
-              {/* Couple Names + Wedding Date Centered Inside Oval Embossed Frame */}
-              <div className="relative z-10 flex h-full flex-col items-center justify-center px-[14%] py-[18%] text-center text-[#000624]">
-                <p className="font-script text-[2.15rem] leading-[1.08] sm:text-[2.35rem]">
-                  {weddingData.groom.shortName}
-                </p>
-                <p className="my-0.5 font-script-fine text-2xl leading-none text-[#525530] sm:text-[1.6rem]">
-                  &amp;
-                </p>
-                <p className="font-script text-[2.15rem] leading-[1.08] sm:text-[2.35rem]">
-                  {weddingData.bride.shortName}
-                </p>
-                <div className="mt-2 h-px w-10 bg-[#525530]/40" aria-hidden="true" />
-                <p className="mt-1.5 font-serif text-[11.5px] font-medium tracking-[0.2em] text-[#525530]">
-                  {weddingData.hero.dateDisplay}
-                </p>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </div>
+      {/* Layer z: 70 — Bottom-Left Cream Rose & Hydrangea Bouquet */}
+      <motion.img
+        src={weddingData.ornaments.floralLeft}
+        alt=""
+        aria-hidden="true"
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.1 }}
+        transition={{ duration: 0.85, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+        className="pointer-events-none absolute select-none object-cover"
+        style={{
+          top: 'calc(410.4 * var(--u))',
+          left: 0,
+          width: 'calc(163 * var(--u))',
+          height: 'calc(174.7 * var(--u))',
+          zIndex: 70,
+        }}
+      />
+
+      {/* Layer z: 69 — Scalloped Vintage Cream Medallion */}
+      <motion.img
+        src={weddingData.ornaments.medallion}
+        alt=""
+        aria-hidden="true"
+        initial={{ opacity: 0, scale: 0.95 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        viewport={{ once: true, amount: 0.1 }}
+        transition={{ duration: 0.8, delay: 0.15, ease: 'easeOut' }}
+        className="pointer-events-none absolute select-none object-cover"
+        style={{
+          top: 'calc(399.1 * var(--u))',
+          left: 'calc(213.1 * var(--u))',
+          width: 'calc(177 * var(--u))',
+          height: 'calc(240.2 * var(--u))',
+          zIndex: 69,
+        }}
+      />
+
+      {/* Layer z: 96 — Medallion Calligraphy Couple Names (BucThu) */}
+      <motion.div
+        initial={{ opacity: 0, y: 14 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.1 }}
+        transition={{ duration: 0.85, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+        className="pointer-events-none absolute flex flex-col items-center justify-center text-center text-[#000624]"
+        style={{
+          top: 'calc(439.5 * var(--u))',
+          left: 'calc(212.9 * var(--u))',
+          width: 'calc(177 * var(--u))',
+          height: 'calc(136.5 * var(--u))',
+          zIndex: 96,
+          fontFamily: '"BucThu", cursive',
+          fontSize: 'calc(27.3 * var(--u))',
+          lineHeight: 'calc(27.3 * var(--u))',
+          fontWeight: 400,
+        }}
+      >
+        <p>{weddingData.groom.shortName}</p>
+        <p>&amp;</p>
+        <p>{weddingData.bride.shortName}</p>
+      </motion.div>
     </section>
   );
 };

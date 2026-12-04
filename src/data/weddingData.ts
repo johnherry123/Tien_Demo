@@ -16,7 +16,7 @@ export interface WeddingEventItem {
   address: string;
   mapEmbedUrl?: string;
   mapLinkUrl: string;
-  showDoubleHappiness?: boolean;
+  showSongHy?: boolean;
 }
 
 export interface GuestWish {
@@ -28,7 +28,7 @@ export interface GuestWish {
   timestamp: string;
 }
 
-const withBase = (assetPath: string): string => {
+export const withBase = (assetPath: string): string => {
   const base = import.meta.env.BASE_URL.endsWith('/')
     ? import.meta.env.BASE_URL
     : `${import.meta.env.BASE_URL}/`;
@@ -39,7 +39,7 @@ export const GROOM_MAP_URL =
   'https://www.google.com/maps/search/?api=1&query=20.192535,106.055371';
 
 export const GROOM_MAP_EMBED_URL =
-  'https://maps.google.com/maps?q=20.192535,106.055371&t=&z=15&ie=UTF8&iwloc=&output=embed';
+  'https://maps.google.com/maps?q=20.192535,106.055371&t=&z=14&ie=UTF8&iwloc=&output=embed';
 
 export const BRIDE_MAP_URL =
   'https://www.google.com/maps/search/?api=1&query=20.186699,106.046738';
@@ -78,21 +78,27 @@ export const weddingData = {
     dateLabel: 'THỨ HAI, 28/12/2026',
     ctaLabel: 'XEM THIỆP',
     image: withBase('images/cover.jpg'),
-    focalPoint: 'object-[50%_20%]',
   },
 
   hero: {
     image: withBase('images/hero-envelope.jpg'),
-    focalPoint: 'object-[50%_18%]',
-    dateDisplay: '28.12.2026',
+    thumbImage: withBase('images/thumb.webp'),
   },
 
   ornaments: {
-    envelopePocket: withBase('images/ornaments/envelope-pocket.png'),
-    floralCalla: withBase('images/ornaments/floral-calla.png'),
-    floralRose: withBase('images/ornaments/floral-rose.png'),
-    medallion: withBase('images/ornaments/medallion-vintage.png'),
+    envelopeBack: withBase('images/ornaments/envelope-back.png'),
+    envelopeFrontV: withBase('images/ornaments/envelope-front-v.png'),
     waxSeal: withBase('images/ornaments/wax-seal.png'),
+    medallion: withBase('images/ornaments/medallion.png'),
+    callaStem: withBase('images/ornaments/calla-stem.png'),
+    floralRight: withBase('images/ornaments/floral-right.png'),
+    floralLeft: withBase('images/ornaments/floral-left.png'),
+    floralCalendarBr: withBase('images/ornaments/floral-calendar-br.png'),
+    songHy: withBase('images/ornaments/song-hy.png'),
+    calenHeart: withBase('images/ornaments/calen-heart.png'),
+    thankYouHeart: withBase('images/ornaments/thankyou-heart.png'),
+    closingMask: withBase('images/ornaments/closing-mask.png'),
+    audioDisc: withBase('images/ornaments/audio-disc.png'),
   },
 
   countdown: {
@@ -102,8 +108,8 @@ export const weddingData = {
   },
 
   couplePortraits: {
-    leftPhoto: withBase('images/couple-1.jpg'),
-    rightPhoto: withBase('images/couple-2.jpg'),
+    leftGroomPhoto: withBase('images/groom-solo.jpg'),
+    rightBridePhoto: withBase('images/bride-solo.jpg'),
     quoteParagraph1:
       'Tình yêu của anh và em là một hành trình kết nối sâu sắc, chúng ta đã cùng nhau vượt qua bao thử thách để có thể đi đến ngày hôm nay, ngày mà hai ta được về chung một nhà.',
     quoteParagraph2:
@@ -112,7 +118,6 @@ export const weddingData = {
 
   justMarriedBanner: {
     image: withBase('images/just-married.jpg'),
-    focalPoint: 'object-[50%_18%]',
   },
 
   formalInvitation: {
@@ -141,18 +146,17 @@ export const weddingData = {
       venueHeading: 'TẠI TƯ GIA NHÀ TRAI',
       address: 'Thôn Hòa Bình - Xã Yên Khánh - Tỉnh Ninh Bình',
       mapLinkUrl: GROOM_MAP_URL,
-      showDoubleHappiness: true,
+      showSongHy: true,
     },
   ] satisfies WeddingEventItem[],
 
   ourLove: {
     bannerImage: withBase('images/our-love.jpg'),
-    bannerFocalPoint: 'object-[50%_18%]',
-    triptych: [
-      withBase('images/couple-1.jpg'),
-      withBase('images/couple-2.jpg'),
-      withBase('images/cover.jpg'),
-    ],
+    triptych: {
+      center: withBase('images/triptych-center.jpg'),
+      left: withBase('images/triptych-left.jpg'),
+      right: withBase('images/triptych-right.jpg'),
+    },
     quote:
       'Mỗi câu chuyện đã xảy ra đều là những kỷ niệm đáng nhớ. Bằng tất cả lòng tin và tình yêu thương, chúng mình quyết định về chung một nhà và viết tiếp câu chuyện ấy trước sự chứng kiến và chúc phúc của tất cả người thân, bạn bè.',
   },
@@ -161,17 +165,7 @@ export const weddingData = {
     titleLine1: 'ĐÁM CƯỚI CỦA CHÚNG MÌNH',
     titleLine2: 'SẼ DIỄN RA VÀO',
     monthName: 'December',
-    year: 2026,
-    intimateDay: 27,
     weddingDay: 28,
-    event: {
-      title: 'Lễ Thành Hôn Nguyễn Minh Tiến & Phạm Lan Hương',
-      description:
-        'Bữa tiệc chung vui: 10:30 Chủ Nhật 27/12/2026. Lễ Thành Hôn: 12:00 Thứ Hai 28/12/2026 tại Tư Gia Nhà Trai — Thôn Hòa Bình, Xã Yên Khánh, Tỉnh Ninh Bình.',
-      location: 'Tư Gia Nhà Trai · Thôn Hòa Bình, Xã Yên Khánh, Tỉnh Ninh Bình',
-      startIsoUtc: '20261228T050000Z',
-      endIsoUtc: '20261228T090000Z',
-    },
   },
 
   closing: {
@@ -179,7 +173,6 @@ export const weddingData = {
     message:
       'Cảm ơn Quý Khách đã dành tình cảm cho gia đình chúng tôi! Sự hiện diện của Quý Khách chính là món quà ý nghĩa nhất, gia đình chúng tôi vô cùng trân quý khi được cùng Quý Khách chia sẻ niềm hạnh phúc trong ngày trọng đại này.',
     image: withBase('images/closing.jpg'),
-    focalPoint: 'object-[50%_15%]',
   },
 
   galleryAll: [
@@ -188,49 +181,70 @@ export const weddingData = {
       src: withBase('images/hero-envelope.jpg'),
       alt: 'Nguyễn Minh Tiến & Phạm Lan Hương — Chân dung chính',
       caption: 'Khoảnh khắc chung đôi hạnh phúc',
-      focalPoint: 'object-[50%_18%]',
-    },
-    {
-      id: 'photo-cover',
-      src: withBase('images/cover.jpg'),
-      alt: 'Nguyễn Minh Tiến & Phạm Lan Hương — Hoa tulip trắng',
-      caption: 'Dịu dàng bên nhau',
       focalPoint: 'object-[50%_20%]',
     },
     {
-      id: 'photo-couple-1',
-      src: withBase('images/couple-1.jpg'),
-      alt: 'Nguyễn Minh Tiến & Phạm Lan Hương — Rèm lụa trắng & hoa hồng',
-      caption: 'Bên sắc hoa hồng phấn',
-      focalPoint: 'object-[50%_18%]',
+      id: 'photo-groom',
+      src: withBase('images/groom-solo.jpg'),
+      alt: 'Chú rể Nguyễn Minh Tiến',
+      caption: 'Chú rể Minh Tiến',
+      focalPoint: 'object-[50%_20%]',
     },
     {
-      id: 'photo-couple-2',
-      src: withBase('images/couple-2.jpg'),
-      alt: 'Nguyễn Minh Tiến & Phạm Lan Hương — Vest trắng thanh lịch',
-      caption: 'Rạng rỡ nụ cười hạnh phúc',
-      focalPoint: 'object-[50%_18%]',
+      id: 'photo-bride',
+      src: withBase('images/bride-solo.jpg'),
+      alt: 'Cô dâu Phạm Lan Hương',
+      caption: 'Cô dâu Lan Hương',
+      focalPoint: 'object-[50%_20%]',
     },
     {
       id: 'photo-just-married',
       src: withBase('images/just-married.jpg'),
-      alt: 'Nguyễn Minh Tiến & Phạm Lan Hương — Just Married',
+      alt: 'Just Married — Minh Tiến & Lan Hương',
       caption: 'Just Married · 28.12.2026',
-      focalPoint: 'object-[50%_18%]',
+      focalPoint: 'object-[50%_20%]',
     },
     {
       id: 'photo-our-love',
       src: withBase('images/our-love.jpg'),
-      alt: 'Nguyễn Minh Tiến & Phạm Lan Hương — Trao nhẫn hẹn ước',
+      alt: 'Our Love — Trao nhẫn hẹn ước',
       caption: 'Our Love · Lời hẹn trăm năm',
-      focalPoint: 'object-[50%_18%]',
+      focalPoint: 'object-[50%_20%]',
+    },
+    {
+      id: 'photo-triptych-center',
+      src: withBase('images/triptych-center.jpg'),
+      alt: 'Minh Tiến & Lan Hương — Vest trắng thanh lịch',
+      caption: 'Rạng rỡ nụ cười hạnh phúc',
+      focalPoint: 'object-[50%_20%]',
+    },
+    {
+      id: 'photo-triptych-left',
+      src: withBase('images/triptych-left.jpg'),
+      alt: 'Minh Tiến & Lan Hương — Rèm lụa trắng & hoa hồng',
+      caption: 'Bên sắc hoa hồng phấn',
+      focalPoint: 'object-[50%_20%]',
+    },
+    {
+      id: 'photo-triptych-right',
+      src: withBase('images/triptych-right.jpg'),
+      alt: 'Minh Tiến & Lan Hương — Kính mát cá tính',
+      caption: 'Khoảnh khắc trẻ trung tinh nghịch',
+      focalPoint: 'object-[50%_20%]',
     },
     {
       id: 'photo-closing',
       src: withBase('images/closing.jpg'),
-      alt: 'Nguyễn Minh Tiến & Phạm Lan Hương — Cảm ơn Quý Khách',
+      alt: 'Minh Tiến & Lan Hương — Cảm ơn Quý Khách',
       caption: 'Trân trọng đón tiếp Quý Khách',
       focalPoint: 'object-[50%_15%]',
+    },
+    {
+      id: 'photo-cover',
+      src: withBase('images/cover.jpg'),
+      alt: 'Minh Tiến & Lan Hương — Dịu dàng bên nhau',
+      caption: 'Dịu dàng bên nhau',
+      focalPoint: 'object-[50%_20%]',
     },
   ] satisfies WeddingPhoto[],
 
@@ -267,6 +281,6 @@ export const weddingData = {
   audio: {
     title: 'Golden Waltz in Champagne',
     artist: 'Minh Tiến & Lan Hương',
-    src: withBase('audio/lullaby-gold.wav'),
+    src: withBase('audio/wedding-bgm.mp3'),
   },
 } as const;

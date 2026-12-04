@@ -57,7 +57,7 @@ export const PhotoLightbox: React.FC<PhotoLightboxProps> = ({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
           onClick={() => onSelectSrc(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#14110F]/92 p-4 backdrop-blur-md sm:p-8"
+          className="fixed inset-0 z-[220] flex items-center justify-center bg-[#14110F]/92 p-4 backdrop-blur-md sm:p-8"
         >
           <button
             type="button"

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { weddingData } from '../data/weddingData';
 
 interface TimeLeft {
@@ -9,7 +9,7 @@ interface TimeLeft {
   seconds: number;
 }
 
-function getTimeLeft(targetIso: string): TimeLeft {
+const getTimeLeft = (targetIso: string): TimeLeft => {
   const diff = Math.max(0, new Date(targetIso).getTime() - Date.now());
   return {
     days: Math.floor(diff / (1000 * 60 * 60 * 24)),
@@ -17,31 +17,6 @@ function getTimeLeft(targetIso: string): TimeLeft {
     minutes: Math.floor((diff / (1000 * 60)) % 60),
     seconds: Math.floor((diff / 1000) % 60),
   };
-}
-
-const OliveDigitTile: React.FC<{ value: number; label: string }> = ({ value, label }) => {
-  const formatted = String(value).padStart(2, '0');
-  return (
-    <div className="flex flex-col items-center justify-center rounded-md bg-[#525530] px-2 py-3 text-white shadow-[0_8px_20px_-8px_rgba(40,42,20,0.45)] sm:py-3.5">
-      <div className="relative flex h-7 w-full items-center justify-center overflow-hidden sm:h-8">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.span
-            key={formatted}
-            initial={{ y: 8, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: -8, opacity: 0 }}
-            transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            className="block font-serif text-xl font-medium leading-none tracking-wide sm:text-2xl"
-          >
-            {formatted}
-          </motion.span>
-        </AnimatePresence>
-      </div>
-      <span className="mt-1 font-serif text-[11px] font-normal tracking-wide text-white/90 sm:text-xs">
-        {label}
-      </span>
-    </div>
-  );
 };
 
 export const CountdownSection: React.FC = () => {
@@ -56,30 +31,73 @@ export const CountdownSection: React.FC = () => {
     return () => window.clearInterval(id);
   }, []);
 
+  const tiles = [
+    { value: timeLeft.days, label: 'ngày' },
+    { value: timeLeft.hours, label: 'giờ' },
+    { value: timeLeft.minutes, label: 'phút' },
+    { value: timeLeft.seconds, label: 'giây' },
+  ];
+
   return (
     <section
       aria-label="Đếm ngược ngày cưới"
-      className="bg-white px-5 pb-12 pt-4 text-center sm:px-8"
+      className="relative w-full bg-white"
+      style={{ height: 'calc(188.8 * var(--u))' }}
     >
+      {/* y: 653 -> local top: 0 */}
       <motion.div
-        initial={{ opacity: 0, y: 16 }}
+        initial={{ opacity: 0, y: 14 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className="mx-auto max-w-[330px]"
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+        className="absolute inset-x-0 text-center uppercase text-[#000624]"
+        style={{
+          top: 0,
+          height: 'calc(53.8 * var(--u))',
+          zIndex: 27,
+          fontFamily: '"Lora Regular", "Lora", Georgia, serif',
+          fontSize: 'calc(17.94 * var(--u))',
+          lineHeight: 'calc(26.91 * var(--u))',
+          fontWeight: 400,
+        }}
       >
-        <p className="font-display text-lg font-normal uppercase tracking-[0.14em] text-[#000624] sm:text-xl">
-          {weddingData.countdown.eyebrowTop}
-          <br />
-          {weddingData.countdown.eyebrowBottom}
-        </p>
+        <p>{weddingData.countdown.eyebrowTop}</p>
+        <p>{weddingData.countdown.eyebrowBottom}</p>
+      </motion.div>
 
-        <div className="mt-5 grid grid-cols-4 gap-3">
-          <OliveDigitTile value={timeLeft.days} label="ngày" />
-          <OliveDigitTile value={timeLeft.hours} label="giờ" />
-          <OliveDigitTile value={timeLeft.minutes} label="phút" />
-          <OliveDigitTile value={timeLeft.seconds} label="giây" />
-        </div>
+      {/* y: 736.4 -> local top: 83.4 */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.75, delay: 0.08, ease: 'easeOut' }}
+        className="absolute grid grid-cols-4"
+        style={{
+          top: 'calc(83.4 * var(--u))',
+          left: 'calc(60.7 * var(--u))',
+          width: 'calc(267.8 * var(--u))',
+          height: 'calc(54 * var(--u))',
+          gap: 'calc(10 * var(--u))',
+          zIndex: 68,
+        }}
+      >
+        {tiles.map((t) => (
+          <div
+            key={t.label}
+            className="flex flex-col items-center justify-center bg-[#525530] text-white"
+            style={{
+              height: 'calc(54 * var(--u))',
+              borderRadius: 'calc(4 * var(--u))',
+              fontFamily: '"Lora Regular", "Lora", Georgia, serif',
+              fontSize: 'calc(12.48 * var(--u))',
+              lineHeight: 'calc(16.5 * var(--u))',
+              fontWeight: 400,
+            }}
+          >
+            <span>{t.value}</span>
+            <span>{t.label}</span>
+          </div>
+        ))}
       </motion.div>
     </section>
   );

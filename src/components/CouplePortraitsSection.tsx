@@ -6,96 +6,178 @@ interface CouplePortraitsSectionProps {
   onOpenPhoto?: (src: string) => void;
 }
 
-export const CouplePortraitsSection: React.FC<CouplePortraitsSectionProps> = ({
-  onOpenPhoto,
-}) => {
+export const CouplePortraitsSection: React.FC<CouplePortraitsSectionProps> = ({ onOpenPhoto }) => {
   return (
     <section
-      aria-label="Chân dung cô dâu chú rể và lời nhắn yêu thương"
-      className="bg-white px-4 pb-12 pt-2 sm:px-6"
+      aria-label="Chân dung Chú Rể và Cô Dâu"
+      className="relative w-full bg-white"
+      style={{ height: 'calc(612.8 * var(--u))' }}
     >
-      <div className="mx-auto max-w-[460px]">
-        {/* Staggered Two-Column Editorial Portraits */}
-        <div className="grid grid-cols-2 items-start gap-3.5 sm:gap-5">
-          {/* Left Column: Portrait + Chú rể MINH TIẾN below */}
-          <motion.div
-            initial={{ opacity: 0, x: -16 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col items-center"
-          >
-            <button
-              type="button"
-              onClick={() => onOpenPhoto?.(weddingData.couplePortraits.leftPhoto)}
-              aria-label="Xem ảnh chú rể Minh Tiến và cô dâu Lan Hương"
-              className="group w-full cursor-pointer border-[6px] border-white bg-white shadow-[0_6px_22px_rgba(0,0,0,0.14)] transition-transform duration-300 hover:scale-[1.015]"
-            >
-              <div className="aspect-[2/3] w-full overflow-hidden bg-[#F5EFE6]">
-                <img
-                  src={weddingData.couplePortraits.leftPhoto}
-                  alt="Chú rể Nguyễn Minh Tiến"
-                  loading="lazy"
-                  className="h-full w-full object-cover object-[50%_18%] transition-transform duration-700 group-hover:scale-[1.03]"
-                />
-              </div>
-            </button>
-            <div className="mt-3 text-center text-[#000624]">
-              <p className="font-script text-[2.45rem] leading-[0.95] text-[#525530] sm:text-[2.75rem]">
-                {weddingData.groom.role}
-              </p>
-              <p className="mt-1 font-serif text-[12.5px] font-medium uppercase tracking-[0.18em] sm:text-sm">
-                {weddingData.groom.upperName}
-              </p>
-            </div>
-          </motion.div>
+      {/* Groom Solo Portrait (y: 841.8 -> local top: 0) */}
+      <motion.button
+        type="button"
+        onClick={() => onOpenPhoto?.(weddingData.couplePortraits.leftGroomPhoto)}
+        aria-label="Phóng to ảnh Chú rể Nguyễn Minh Tiến"
+        initial={{ opacity: 0, x: -16 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+        className="group absolute cursor-pointer overflow-hidden bg-white p-0"
+        style={{
+          top: 0,
+          left: 'calc(9.1 * var(--u))',
+          width: 'calc(190.4 * var(--u))',
+          height: 'calc(280.7 * var(--u))',
+          zIndex: 45,
+          border: 'calc(7 * var(--u)) solid #ffffff',
+          boxShadow: 'rgba(0, 0, 0, 0.25) 0px calc(2 * var(--u)) calc(8 * var(--u)) 0px',
+        }}
+      >
+        <img
+          src={weddingData.couplePortraits.leftGroomPhoto}
+          alt="Chú rể Nguyễn Minh Tiến"
+          loading="lazy"
+          className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
+        />
+      </motion.button>
 
-          {/* Right Column: Cô dâu LAN HƯƠNG above + staggered Portrait */}
-          <motion.div
-            initial={{ opacity: 0, x: 16 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.75, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-3 flex flex-col items-center sm:mt-5"
-          >
-            <div className="mb-3 text-center text-[#000624]">
-              <p className="font-script text-[2.45rem] leading-[0.95] text-[#525530] sm:text-[2.75rem]">
-                {weddingData.bride.role}
-              </p>
-              <p className="mt-1 font-serif text-[12.5px] font-medium uppercase tracking-[0.18em] sm:text-sm">
-                {weddingData.bride.upperName}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => onOpenPhoto?.(weddingData.couplePortraits.rightPhoto)}
-              aria-label="Xem ảnh cô dâu Lan Hương và chú rể Minh Tiến"
-              className="group w-full cursor-pointer border-[6px] border-white bg-white shadow-[0_6px_22px_rgba(0,0,0,0.14)] transition-transform duration-300 hover:scale-[1.015]"
-            >
-              <div className="aspect-[2/3] w-full overflow-hidden bg-[#F5EFE6]">
-                <img
-                  src={weddingData.couplePortraits.rightPhoto}
-                  alt="Cô dâu Phạm Lan Hương"
-                  loading="lazy"
-                  className="h-full w-full object-cover object-[50%_18%] transition-transform duration-700 group-hover:scale-[1.03]"
-                />
-              </div>
-            </button>
-          </motion.div>
-        </div>
+      {/* Right Top Script Caption: Cô dâu (y: 851.9 -> local top: 10.1) */}
+      <motion.p
+        initial={{ opacity: 0, y: 12 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+        className="absolute text-center text-[#000624]"
+        style={{
+          top: 'calc(10.1 * var(--u))',
+          left: 'calc(201.8 * var(--u))',
+          width: 'calc(181.7 * var(--u))',
+          height: 'calc(26.2 * var(--u))',
+          zIndex: 32,
+          fontFamily: '"Arcittya Begatri", cursive',
+          fontSize: 'calc(21.84 * var(--u))',
+          lineHeight: 'calc(26.208 * var(--u))',
+          fontWeight: 400,
+        }}
+      >
+        {weddingData.bride.role}
+      </motion.p>
 
-        {/* Romantic Love Message */}
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-          className="mx-auto mt-9 max-w-[380px] space-y-2.5 px-2 text-center font-serif text-[13px] leading-[1.75] text-[#000624] sm:text-sm"
-        >
-          <p>{weddingData.couplePortraits.quoteParagraph1}</p>
-          <p>{weddingData.couplePortraits.quoteParagraph2}</p>
-        </motion.div>
-      </div>
+      {/* Right Top Name: LAN HƯƠNG (y: 876.4 -> local top: 34.6) */}
+      <motion.p
+        initial={{ opacity: 0, y: 12 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.75, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+        className="absolute text-center uppercase text-[#000624]"
+        style={{
+          top: 'calc(34.6 * var(--u))',
+          left: 'calc(201.8 * var(--u))',
+          width: 'calc(181.7 * var(--u))',
+          height: 'calc(18.7 * var(--u))',
+          zIndex: 24,
+          fontFamily: '"Lora Regular", "Lora", Georgia, serif',
+          fontSize: 'calc(12.48 * var(--u))',
+          lineHeight: 'calc(18.72 * var(--u))',
+          fontWeight: 400,
+        }}
+      >
+        {weddingData.bride.upperName}
+      </motion.p>
+
+      {/* Bride Seated Solo Portrait (y: 899 -> local top: 57.2) */}
+      <motion.button
+        type="button"
+        onClick={() => onOpenPhoto?.(weddingData.couplePortraits.rightBridePhoto)}
+        aria-label="Phóng to ảnh Cô dâu Phạm Lan Hương"
+        initial={{ opacity: 0, x: 16 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.85, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+        className="group absolute cursor-pointer overflow-hidden bg-white p-0"
+        style={{
+          top: 'calc(57.2 * var(--u))',
+          left: 'calc(199.5 * var(--u))',
+          width: 'calc(184 * var(--u))',
+          height: 'calc(277.2 * var(--u))',
+          zIndex: 44,
+          border: 'calc(7 * var(--u)) solid #ffffff',
+          boxShadow: 'rgba(0, 0, 0, 0.25) 0px calc(2 * var(--u)) calc(8 * var(--u)) 0px',
+        }}
+      >
+        <img
+          src={weddingData.couplePortraits.rightBridePhoto}
+          alt="Cô dâu Phạm Lan Hương"
+          loading="lazy"
+          className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
+        />
+      </motion.button>
+
+      {/* Left Bottom Script Caption: Chú rể (y: 1125.2 -> local top: 283.4) */}
+      <motion.p
+        initial={{ opacity: 0, y: 12 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+        className="absolute text-center text-[#000624]"
+        style={{
+          top: 'calc(283.4 * var(--u))',
+          left: 'calc(8.7 * var(--u))',
+          width: 'calc(181.7 * var(--u))',
+          height: 'calc(26.2 * var(--u))',
+          zIndex: 11,
+          fontFamily: '"Arcittya Begatri", cursive',
+          fontSize: 'calc(21.84 * var(--u))',
+          lineHeight: 'calc(26.208 * var(--u))',
+          fontWeight: 400,
+        }}
+      >
+        {weddingData.groom.role}
+      </motion.p>
+
+      {/* Left Bottom Name: MINH TIẾN (y: 1149.5 -> local top: 307.7) */}
+      <motion.p
+        initial={{ opacity: 0, y: 12 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.75, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+        className="absolute text-center uppercase text-[#000624]"
+        style={{
+          top: 'calc(307.7 * var(--u))',
+          left: 'calc(8.7 * var(--u))',
+          width: 'calc(181.7 * var(--u))',
+          height: 'calc(18.7 * var(--u))',
+          zIndex: 42,
+          fontFamily: '"Lora Regular", "Lora", Georgia, serif',
+          fontSize: 'calc(12.48 * var(--u))',
+          lineHeight: 'calc(18.72 * var(--u))',
+          fontWeight: 400,
+        }}
+      >
+        {weddingData.groom.upperName}
+      </motion.p>
+
+      {/* Poetic Couple Quote Block (y: 1219.4 -> local top: 377.6) */}
+      <motion.div
+        initial={{ opacity: 0, y: 14 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        className="absolute text-center text-[#000624]"
+        style={{
+          top: 'calc(377.6 * var(--u))',
+          left: 'calc(9.1 * var(--u))',
+          width: 'calc(374.2 * var(--u))',
+          zIndex: 40,
+          fontFamily: '"Lora Regular", "Lora", Georgia, serif',
+          fontSize: 'calc(12.48 * var(--u))',
+          lineHeight: 'calc(18.72 * var(--u))',
+          fontWeight: 400,
+        }}
+      >
+        <p>{weddingData.couplePortraits.quoteParagraph1}</p>
+        <p>{weddingData.couplePortraits.quoteParagraph2}</p>
+      </motion.div>
     </section>
   );
 };

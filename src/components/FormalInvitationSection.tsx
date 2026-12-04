@@ -53,11 +53,11 @@ export const FormalInvitationSection: React.FC = () => {
           transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
           className="mt-8 flex flex-col items-center text-[#000624]"
         >
-          <p className="font-script text-[2.95rem] leading-[1.15] sm:text-[3.4rem]">
+          <p className="font-script text-[2.75rem] leading-[1.18] sm:text-[3.2rem]">
             {weddingData.groom.shortName}
           </p>
-          <p className="my-0.5 font-script-fine text-3xl text-[#525530] sm:text-4xl">&amp;</p>
-          <p className="font-script text-[2.95rem] leading-[1.15] sm:text-[3.4rem]">
+          <p className="my-0.5 font-script-fine text-2xl text-[#525530] sm:text-3xl">&amp;</p>
+          <p className="font-script text-[2.75rem] leading-[1.18] sm:text-[3.2rem]">
             {weddingData.bride.shortName}
           </p>
         </motion.div>

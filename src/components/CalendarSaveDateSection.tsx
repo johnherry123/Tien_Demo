@@ -60,22 +60,14 @@ export const CalendarSaveDateSection: React.FC = () => {
       className="overflow-hidden bg-white px-4 pb-12 pt-6 sm:px-6"
     >
       <div className="relative mx-auto max-w-[322px]">
-        {/* Top-Center Photorealistic Gold Wax Seal */}
-        <div className="relative z-20 -mb-7 flex justify-center">
-          <div className="relative h-14 w-14 select-none">
-            <img
-              src={weddingData.ornaments.waxSeal}
-              alt=""
-              aria-hidden="true"
-              className="pointer-events-none h-full w-full object-contain drop-shadow-[0_6px_14px_rgba(24,20,6,0.34)]"
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 flex items-center justify-center font-serif text-[10.5px] font-semibold tracking-[0.08em] text-[#5C410C]/85 [text-shadow:0_1px_0_rgba(255,240,180,0.5)]"
-            >
-              T&amp;H
-            </span>
-          </div>
+        {/* Top-Center Ornate Botanical Gold Wax Seal */}
+        <div className="relative z-20 -mb-8 flex justify-center">
+          <img
+            src={weddingData.ornaments.waxSeal}
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none h-16 w-16 select-none object-contain drop-shadow-[0_6px_14px_rgba(24,20,6,0.36)]"
+          />
         </div>
 
         {/* Main Olive Calendar Card */}
@@ -107,10 +99,10 @@ export const CalendarSaveDateSection: React.FC = () => {
           </p>
 
           <div className="mt-2 flex items-baseline justify-center gap-2">
-            <span className="font-script text-[2.7rem] leading-none text-white">
+            <span className="font-script text-[2.65rem] leading-none text-white">
               {weddingData.calendar.monthName}
             </span>
-            <span className="font-serif text-xs tracking-[0.2em] text-white/75">
+            <span className="font-serif text-[13px] tracking-[0.2em] text-white/85">
               {weddingData.calendar.year}
             </span>
           </div>

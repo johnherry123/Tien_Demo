@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Cormorant Garamond", "Lora", Georgia, serif;
-  --font-serif: "Lora", "Cormorant Garamond", Georgia, serif;
-  --font-script: "Alex Brush", "Great Vibes", cursive;
-  --font-script-fine: "Great Vibes", "Alex Brush", cursive;
+  --font-display: "Playfair Display", "Lora", Georgia, serif;
+  --font-serif: "Lora", "Playfair Display", Georgia, serif;
+  --font-script: "Great Vibes", "Lora", cursive;
+  --font-script-fine: "Great Vibes", "Lora", cursive;
   --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
 
   --color-olive: #525530;

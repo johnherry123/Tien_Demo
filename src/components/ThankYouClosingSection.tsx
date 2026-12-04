@@ -26,7 +26,7 @@ export const ThankYouClosingSection: React.FC<ThankYouClosingSectionProps> = ({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mx-auto flex w-60 flex-col items-center pt-4"
+          className="relative mx-auto flex w-64 flex-col items-center pt-4"
         >
           {/* Studio Cream Rose & Greenery Accent Behind Top-Left Corner */}
           <img
@@ -36,28 +36,20 @@ export const ThankYouClosingSection: React.FC<ThankYouClosingSectionProps> = ({
             className="pointer-events-none absolute -left-10 -top-2 z-0 w-28 -rotate-12 -scale-x-100 select-none drop-shadow-[0_8px_14px_rgba(24,28,12,0.18)]"
           />
 
-          {/* Studio Gold Wax Seal Centered on Top Rim */}
-          <div className="relative z-20 -mb-6 flex items-center justify-center">
-            <div className="relative h-14 w-14 select-none">
-              <img
-                src={weddingData.ornaments.waxSeal}
-                alt=""
-                aria-hidden="true"
-                className="pointer-events-none h-full w-full object-contain drop-shadow-[0_6px_14px_rgba(24,20,6,0.34)]"
-              />
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 flex items-center justify-center font-serif text-[10.5px] font-semibold tracking-[0.08em] text-[#5C410C]/85 [text-shadow:0_1px_0_rgba(255,240,180,0.5)]"
-              >
-                T&amp;H
-              </span>
-            </div>
+          {/* Studio Botanical Gold Wax Seal Centered on Top Rim */}
+          <div className="relative z-20 -mb-7 flex items-center justify-center">
+            <img
+              src={weddingData.ornaments.waxSeal}
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none h-16 w-16 select-none object-contain drop-shadow-[0_6px_14px_rgba(24,20,6,0.36)]"
+            />
           </div>
 
           {/* Olive Cotton Stationery Card with Delicate Double Ivory Hairline Border */}
           <div className="relative z-10 w-full rounded-[18px] bg-[#525530] p-2 text-white shadow-[0_18px_38px_-14px_rgba(38,40,18,0.46)]">
-            <div className="rounded-[12px] border border-[#E8DFC8]/40 px-5 pb-5 pt-7">
-              <p className="font-script text-[2.85rem] leading-none text-white">
+            <div className="rounded-[12px] border border-[#E8DFC8]/40 px-4 pb-5 pt-8">
+              <p className="whitespace-nowrap font-script text-[2.65rem] leading-none text-white sm:text-[2.85rem]">
                 {weddingData.closing.title}
               </p>
             </div>

@@ -88,9 +88,7 @@ export const weddingData = {
   },
 
   ornaments: {
-    envelopeFlap: withBase('images/ornaments/envelope-flap.png'),
-    envelopeLiner: withBase('images/ornaments/envelope-liner.png'),
-    envelopeFront: withBase('images/ornaments/envelope-front.png'),
+    envelopePocket: withBase('images/ornaments/envelope-pocket.png'),
     floralCalla: withBase('images/ornaments/floral-calla.png'),
     floralRose: withBase('images/ornaments/floral-rose.png'),
     medallion: withBase('images/ornaments/medallion-vintage.png'),

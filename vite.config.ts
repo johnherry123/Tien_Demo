@@ -8,6 +8,17 @@ export default defineConfig(({ mode }) => {
   return {
     base: env.VITE_BASE_PATH || '/',
     plugins: [react(), tailwindcss()],
+    server: {
+      watch: {
+        ignored: [
+          '**/images/**',
+          '**/public/images/**',
+          '**/public/audio/**',
+          '**/ui-ux-pro-max-skill-main/**',
+          '**/design-system/**',
+        ],
+      },
+    },
     build: {
       rollupOptions: {
         output: {

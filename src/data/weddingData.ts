@@ -1,69 +1,22 @@
-export interface FamilySide {
-  sideLabel: string;
-  role: string;
-  fullName: string;
-  shortName: string;
-  fatherName: string;
-  motherName: string;
-  address: string;
-  mapUrl: string;
-  bio: string;
-  signature: string;
-}
-
-export interface LoveMilestone {
-  id: string;
-  year: string;
-  chapter: string;
-  title: string;
-  caption: string;
-  location: string;
-  image: string;
-  focalPoint: string;
-  align: 'left' | 'right';
-}
-
-export interface GalleryPhoto {
+export interface WeddingPhoto {
   id: string;
   src: string;
+  alt: string;
+  caption: string;
   focalPoint: string;
-  title: string;
-  subtitle: string;
-  frame: 'arch' | 'portrait' | 'landscape';
 }
 
-export interface WeddingEvent {
+export interface WeddingEventItem {
   id: string;
-  badge: string;
   title: string;
-  time: string;
-  dateLabel: string;
+  timeLine: string;
+  dateDisplay: string;
   lunarDate: string;
-  venueName: string;
+  venueHeading: string;
   address: string;
-  dressHint: string;
-  mapUrl: string;
-  mapButtonLabel: string;
-}
-
-export interface DressCodeSwatch {
-  id: string;
-  name: string;
-  hex: string;
-  borderHex: string;
-  suggestion: string;
-  fabricNote: string;
-}
-
-export interface BankAccount {
-  id: 'groom' | 'bride';
-  ownerRole: string;
-  accountHolder: string;
-  bankName: string;
-  bankShort: string;
-  accountNumber: string;
-  branch: string;
-  qrPayload: string;
+  mapEmbedUrl?: string;
+  mapLinkUrl: string;
+  showDoubleHappiness?: boolean;
 }
 
 export interface GuestWish {
@@ -83,269 +36,205 @@ const withBase = (assetPath: string): string => {
 };
 
 export const GROOM_MAP_URL =
-  'https://www.google.com/maps/search/?api=1&query=20.192535400390625,106.05537414550781';
+  'https://www.google.com/maps/search/?api=1&query=20.192535,106.055371';
+
+export const GROOM_MAP_EMBED_URL =
+  'https://maps.google.com/maps?q=20.192535,106.055371&t=&z=15&ie=UTF8&iwloc=&output=embed';
 
 export const BRIDE_MAP_URL =
-  'https://www.google.com/maps/search/?api=1&query=20.18669891357422,106.04673767089844';
+  'https://www.google.com/maps/search/?api=1&query=20.186699,106.046738';
 
 export const weddingData = {
   monogram: 'T & H',
-  hashtag: '#MinhTienLanHuong2026',
-  defaultGuestName: 'Quý Khách & Gia Đình',
+  defaultGuestName: 'Quý Khách',
+
+  groom: {
+    role: 'Chú rể',
+    shortName: 'Minh Tiến',
+    upperName: 'MINH TIẾN',
+    fullName: 'Nguyễn Minh Tiến',
+    sideLabel: 'NHÀ TRAI',
+    fatherName: 'Ông: Nguyễn Đăng Châm',
+    motherName: 'Bà: Bùi Thị Nhung',
+    address: 'Thôn Hòa Bình, Xã Yên Khánh, Tỉnh Ninh Bình',
+    mapUrl: GROOM_MAP_URL,
+  },
+
+  bride: {
+    role: 'Cô dâu',
+    shortName: 'Lan Hương',
+    upperName: 'LAN HƯƠNG',
+    fullName: 'Phạm Lan Hương',
+    sideLabel: 'NHÀ GÁI',
+    fatherName: 'Ông: Phạm Đức Thuận',
+    motherName: 'Bà: Tống Thị Thìn',
+    address: 'Thôn Khánh Vân, Xã Yên Khánh, Tỉnh Ninh Bình',
+    mapUrl: BRIDE_MAP_URL,
+  },
+
+  cover: {
+    eyebrowTop: 'TRÂN TRỌNG KÍNH MỜI',
+    eyebrowSub: 'THAM DỰ LỄ THÀNH HÔN CỦA',
+    dateLabel: 'THỨ HAI, 28/12/2026',
+    ctaLabel: 'XEM THIỆP',
+    image: withBase('images/cover.jpg'),
+    focalPoint: 'object-[50%_20%]',
+  },
 
   hero: {
-    eyebrow: 'TRÂN TRỌNG KÍNH MỜI · LỄ THÀNH HÔN',
-    subtitle:
-      'Sự hiện diện của Quý vị là niềm vinh hạnh lớn lao cho gia đình chúng tôi trong ngày chung đôi.',
-    dateDisplay: '28 · 12 · 2026',
-    dayOfWeek: '12 Giờ 00 · Thứ Hai',
-    lunarDate: 'Tức ngày 20 tháng 11 năm Bính Ngọ',
-    city: 'Yên Khánh, Ninh Bình',
-    image: withBase('images/hero.jpg'),
+    image: withBase('images/hero-envelope.jpg'),
     focalPoint: 'object-[50%_18%]',
+    dateDisplay: '28.12.2026',
+  },
+
+  ornaments: {
+    envelopeFlap: withBase('images/ornaments/envelope-flap.png'),
+    envelopeLiner: withBase('images/ornaments/envelope-liner.png'),
+    envelopeFront: withBase('images/ornaments/envelope-front.png'),
+    floralCalla: withBase('images/ornaments/floral-calla.png'),
+    floralRose: withBase('images/ornaments/floral-rose.png'),
+    medallion: withBase('images/ornaments/medallion-vintage.png'),
+    waxSeal: withBase('images/ornaments/wax-seal.png'),
   },
 
   countdown: {
+    eyebrowTop: 'WE WILL BECOME',
+    eyebrowBottom: 'HUSBAND AND WIFE IN',
     targetIso: '2026-12-28T12:00:00+07:00',
+  },
+
+  couplePortraits: {
+    leftPhoto: withBase('images/couple-1.jpg'),
+    rightPhoto: withBase('images/couple-2.jpg'),
+    quoteParagraph1:
+      'Tình yêu của anh và em là một hành trình kết nối sâu sắc, chúng ta đã cùng nhau vượt qua bao thử thách để có thể đi đến ngày hôm nay, ngày mà hai ta được về chung một nhà.',
+    quoteParagraph2:
+      'Đám cưới này không phải là đích đến, mà là khởi đầu cho một hành trình mới – nơi chúng ta cùng vun đắp tổ ấm, cùng sẻ chia mọi vui buồn - nơi có anh, có em và có chúng ta.',
+  },
+
+  justMarriedBanner: {
+    image: withBase('images/just-married.jpg'),
+    focalPoint: 'object-[50%_18%]',
+  },
+
+  formalInvitation: {
+    headingLine1: 'TRÂN TRỌNG KÍNH MỜI QUÝ KHÁCH ĐẾN',
+    headingLine2: 'CHUNG VUI CÙNG GIA ĐÌNH CHÚNG TÔI',
+  },
+
+  events: [
+    {
+      id: 'bua-tiec-chung-vui',
+      title: 'BỮA TIỆC CHUNG VUI',
+      timeLine: 'ĐƯỢC TỔ CHỨC VÀO LÚC 10:30 - CHỦ NHẬT',
+      dateDisplay: '27.12.2026',
+      lunarDate: '(Tức ngày 19 tháng 11 năm Bính Ngọ)',
+      venueHeading: 'TẠI TƯ GIA NHÀ TRAI',
+      address: 'Thôn Hòa Bình - Xã Yên Khánh - Tỉnh Ninh Bình',
+      mapEmbedUrl: GROOM_MAP_EMBED_URL,
+      mapLinkUrl: GROOM_MAP_URL,
+    },
+    {
+      id: 'le-thanh-hon',
+      title: 'LỄ THÀNH HÔN',
+      timeLine: 'ĐƯỢC TỔ CHỨC VÀO LÚC 12:00 - THỨ HAI',
+      dateDisplay: '28.12.2026',
+      lunarDate: '(Tức ngày 20 tháng 11 năm Bính Ngọ)',
+      venueHeading: 'TẠI TƯ GIA NHÀ TRAI',
+      address: 'Thôn Hòa Bình - Xã Yên Khánh - Tỉnh Ninh Bình',
+      mapLinkUrl: GROOM_MAP_URL,
+      showDoubleHappiness: true,
+    },
+  ] satisfies WeddingEventItem[],
+
+  ourLove: {
+    bannerImage: withBase('images/our-love.jpg'),
+    bannerFocalPoint: 'object-[50%_18%]',
+    triptych: [
+      withBase('images/couple-1.jpg'),
+      withBase('images/couple-2.jpg'),
+      withBase('images/cover.jpg'),
+    ],
+    quote:
+      'Mỗi câu chuyện đã xảy ra đều là những kỷ niệm đáng nhớ. Bằng tất cả lòng tin và tình yêu thương, chúng mình quyết định về chung một nhà và viết tiếp câu chuyện ấy trước sự chứng kiến và chúc phúc của tất cả người thân, bạn bè.',
+  },
+
+  calendar: {
+    titleLine1: 'ĐÁM CƯỚI CỦA CHÚNG MÌNH',
+    titleLine2: 'SẼ DIỄN RA VÀO',
+    monthName: 'December',
     year: 2026,
-    month: 12, // December 2026
-    intimateMealDay: 27, // Chủ Nhật 27/12/2026
-    highlightDay: 28, // Thứ Hai 28/12/2026
-    monthLabel: 'Tháng Mười Hai · 2026',
-    ceremonySummary: '12:00 · Thứ Hai, 28 Tháng 12, 2026 (20/11 Âm lịch Bính Ngọ)',
-    calendarEvent: {
+    intimateDay: 27,
+    weddingDay: 28,
+    event: {
       title: 'Lễ Thành Hôn Nguyễn Minh Tiến & Phạm Lan Hương',
       description:
-        'Trân trọng đón tiếp Quý Khách tại Gia Đình Nhà Trai — Thôn Hòa Bình, Xã Yên Khánh, Tỉnh Ninh Bình. Bữa cơm thân mật: Chủ Nhật 27/12/2026; Lễ Thành Hôn: 12:00 Thứ Hai 28/12/2026.',
-      location: 'Gia Đình Nhà Trai · Thôn Hòa Bình, Xã Yên Khánh, Tỉnh Ninh Bình',
+        'Bữa tiệc chung vui: 10:30 Chủ Nhật 27/12/2026. Lễ Thành Hôn: 12:00 Thứ Hai 28/12/2026 tại Tư Gia Nhà Trai — Thôn Hòa Bình, Xã Yên Khánh, Tỉnh Ninh Bình.',
+      location: 'Tư Gia Nhà Trai · Thôn Hòa Bình, Xã Yên Khánh, Tỉnh Ninh Bình',
       startIsoUtc: '20261228T050000Z',
       endIsoUtc: '20261228T090000Z',
     },
   },
 
-  groom: {
-    sideLabel: 'Nhà Trai',
-    role: 'Chú Rể',
-    fullName: 'Nguyễn Minh Tiến',
-    shortName: 'Minh Tiến',
-    fatherName: 'Ông Nguyễn Đăng Châm',
-    motherName: 'Bà Bùi Thị Nhung',
-    address: 'Thôn Hòa Bình, Xã Yên Khánh, Tỉnh Ninh Bình',
-    mapUrl: GROOM_MAP_URL,
-    bio: 'Trưởng thành từ mảnh đất Yên Khánh bình yên, luôn trân trọng từng khoảnh khắc sum vầy bên gia đình và người thương.',
-    signature: 'Minh Tiến',
-  } satisfies FamilySide,
+  closing: {
+    title: 'Thank you',
+    message:
+      'Cảm ơn Quý Khách đã dành tình cảm cho gia đình chúng tôi! Sự hiện diện của Quý Khách chính là món quà ý nghĩa nhất, gia đình chúng tôi vô cùng trân quý khi được cùng Quý Khách chia sẻ niềm hạnh phúc trong ngày trọng đại này.',
+    image: withBase('images/closing.jpg'),
+    focalPoint: 'object-[50%_15%]',
+  },
 
-  bride: {
-    sideLabel: 'Nhà Gái',
-    role: 'Cô Dâu',
-    fullName: 'Phạm Lan Hương',
-    shortName: 'Lan Hương',
-    fatherName: 'Ông Phạm Đức Thuận',
-    motherName: 'Bà Tống Thị Thìn',
-    address: 'Thôn Khánh Vân, Xã Yên Khánh, Tỉnh Ninh Bình',
-    mapUrl: BRIDE_MAP_URL,
-    bio: 'Dịu dàng, tinh tế và yêu sắc vàng Champagne ấm áp — người giữ ngọn lửa bình yên cho tổ ấm nhỏ mang tên Tiến & Hương.',
-    signature: 'Lan Hương',
-  } satisfies FamilySide,
-
-  loveStory: [
+  galleryAll: [
     {
-      id: 'first-chapter',
-      year: 'Hành Trình Chung Đôi',
-      chapter: 'Chương I',
-      title: 'Từ Yên Khánh Đến Một Lời Hứa',
-      caption:
-        'Cùng sinh ra và lớn lên trên cùng quê hương Yên Khánh, Ninh Bình, những buổi chiều đồng hành đã biến sự thấu hiểu giản dị thành lời hẹn ước trăm năm.',
-      location: 'Xã Yên Khánh, Tỉnh Ninh Bình',
-      image: withBase('images/story-1.jpg'),
-      focalPoint: 'object-[48%_45%]',
-      align: 'left',
-    },
-    {
-      id: 'ring-promise',
-      year: 'Thu · 2026',
-      chapter: 'Chương II',
-      title: 'Trao Nhẫn Vàng Son & Lời Chúc Phúc',
-      caption:
-        'Trong ánh champagne ấm áp và sự chúc phúc của hai bên gia đình Nguyễn – Phạm, hai trái tim sẵn sàng bước chung một mái nhà.',
-      location: 'Thôn Hòa Bình & Thôn Khánh Vân',
-      image: withBase('images/story-2.jpg'),
-      focalPoint: 'object-[50%_45%]',
-      align: 'right',
-    },
-    {
-      id: 'sacred-day',
-      year: '27 – 28 · 12 · 2026',
-      chapter: 'Chương III',
-      title: 'Ngày Chung Đôi Rạng Rỡ',
-      caption:
-        'Kính mong được đón tiếp những người thân thương nhất đến nâng ly chúc mừng trong bữa cơm thân mật và Lễ Thành Hôn trang trọng.',
-      location: 'Gia Đình Nhà Trai · Thôn Hòa Bình',
-      image: withBase('images/story-3.jpg'),
-      focalPoint: 'object-[50%_55%]',
-      align: 'left',
-    },
-  ] satisfies LoveMilestone[],
-
-  gallery: [
-    {
-      id: 'gal-1',
-      src: withBase('images/gallery-1.jpg'),
+      id: 'photo-hero',
+      src: withBase('images/hero-envelope.jpg'),
+      alt: 'Nguyễn Minh Tiến & Phạm Lan Hương — Chân dung chính',
+      caption: 'Khoảnh khắc chung đôi hạnh phúc',
       focalPoint: 'object-[50%_18%]',
-      title: 'Nguyễn Minh Tiến & Phạm Lan Hương',
-      subtitle: 'Ảnh Cưới Chính · Studio Portrait',
-      frame: 'arch',
     },
     {
-      id: 'gal-2',
-      src: withBase('images/gallery-2.jpg'),
-      focalPoint: 'object-[50%_50%]',
-      title: 'Dấu Ấn Champagne & Ngọc Trai',
-      subtitle: 'Haute Couture Accessories',
-      frame: 'landscape',
+      id: 'photo-cover',
+      src: withBase('images/cover.jpg'),
+      alt: 'Nguyễn Minh Tiến & Phạm Lan Hương — Hoa tulip trắng',
+      caption: 'Dịu dàng bên nhau',
+      focalPoint: 'object-[50%_20%]',
     },
     {
-      id: 'gal-3',
-      src: withBase('images/gallery-3.jpg'),
-      focalPoint: 'object-[50%_50%]',
-      title: 'Vòng Xoắn Vàng Son',
-      subtitle: 'Architectural Embrace',
-      frame: 'landscape',
+      id: 'photo-couple-1',
+      src: withBase('images/couple-1.jpg'),
+      alt: 'Nguyễn Minh Tiến & Phạm Lan Hương — Rèm lụa trắng & hoa hồng',
+      caption: 'Bên sắc hoa hồng phấn',
+      focalPoint: 'object-[50%_18%]',
     },
     {
-      id: 'gal-4',
-      src: withBase('images/gallery-4.jpg'),
-      focalPoint: 'object-[50%_55%]',
-      title: 'Tơ Lụa Ánh Vàng',
-      subtitle: 'Champagne Table Detail',
-      frame: 'portrait',
+      id: 'photo-couple-2',
+      src: withBase('images/couple-2.jpg'),
+      alt: 'Nguyễn Minh Tiến & Phạm Lan Hương — Vest trắng thanh lịch',
+      caption: 'Rạng rỡ nụ cười hạnh phúc',
+      focalPoint: 'object-[50%_18%]',
     },
     {
-      id: 'gal-5',
-      src: withBase('images/gallery-5.jpg'),
-      focalPoint: 'object-[50%_55%]',
-      title: 'Bàn Tiệc Ánh Nến',
-      subtitle: 'Candlelight Reception',
-      frame: 'portrait',
+      id: 'photo-just-married',
+      src: withBase('images/just-married.jpg'),
+      alt: 'Nguyễn Minh Tiến & Phạm Lan Hương — Just Married',
+      caption: 'Just Married · 28.12.2026',
+      focalPoint: 'object-[50%_18%]',
     },
     {
-      id: 'gal-6',
-      src: withBase('images/gallery-6.jpg'),
-      focalPoint: 'object-[50%_50%]',
-      title: 'Kỷ Vật Trăm Năm',
-      subtitle: 'Wedding Bands & Florals',
-      frame: 'arch',
-    },
-  ] satisfies GalleryPhoto[],
-
-  events: [
-    {
-      id: 'bua-com-than-mat',
-      badge: 'Bữa Cơm Thân Mật',
-      title: 'Mừng Lễ Thành Hôn',
-      time: 'Chủ Nhật · 27.12.2026',
-      dateLabel: 'Tháng 12 Năm 2026',
-      lunarDate: '(Tức ngày 19 tháng 11 năm Bính Ngọ)',
-      venueName: 'Tại: Gia Đình Nhà Trai',
-      address: 'Thôn Hòa Bình, Xã Yên Khánh, Tỉnh Ninh Bình',
-      dressHint: 'Kính mời Quý vị tới dự bữa cơm thân mật chung vui cùng gia đình.',
-      mapUrl: GROOM_MAP_URL,
-      mapButtonLabel: 'Chỉ Đường Đến Nhà Trai',
+      id: 'photo-our-love',
+      src: withBase('images/our-love.jpg'),
+      alt: 'Nguyễn Minh Tiến & Phạm Lan Hương — Trao nhẫn hẹn ước',
+      caption: 'Our Love · Lời hẹn trăm năm',
+      focalPoint: 'object-[50%_18%]',
     },
     {
-      id: 'le-thanh-hon',
-      badge: 'Nghi Thức Trọng Đại',
-      title: 'Lễ Thành Hôn',
-      time: "Vào hồi 12 giờ 00' · Thứ Hai",
-      dateLabel: '28 · 12 · 2026',
-      lunarDate: '(Tức ngày 20 tháng 11 năm Bính Ngọ)',
-      venueName: 'Tại: Gia Đình Nhà Trai',
-      address: 'Thôn Hòa Bình, Xã Yên Khánh, Tỉnh Ninh Bình',
-      dressHint: 'Rất hân hạnh được đón tiếp Quý Khách & Gia đình tới dự Lễ Thành Hôn.',
-      mapUrl: GROOM_MAP_URL,
-      mapButtonLabel: 'Chỉ Đường Đến Nhà Trai',
+      id: 'photo-closing',
+      src: withBase('images/closing.jpg'),
+      alt: 'Nguyễn Minh Tiến & Phạm Lan Hương — Cảm ơn Quý Khách',
+      caption: 'Trân trọng đón tiếp Quý Khách',
+      focalPoint: 'object-[50%_15%]',
     },
-  ] satisfies WeddingEvent[],
-
-  familyLocations: [
-    {
-      id: 'nha-trai',
-      label: 'Tư Gia Nhà Trai',
-      parents: 'Ông Nguyễn Đăng Châm · Bà Bùi Thị Nhung',
-      person: 'Chú Rể: Nguyễn Minh Tiến',
-      address: 'Thôn Hòa Bình, Xã Yên Khánh, Tỉnh Ninh Bình',
-      mapUrl: GROOM_MAP_URL,
-    },
-    {
-      id: 'nha-gai',
-      label: 'Tư Gia Nhà Gái',
-      parents: 'Ông Phạm Đức Thuận · Bà Tống Thị Thìn',
-      person: 'Cô Dâu: Phạm Lan Hương',
-      address: 'Thôn Khánh Vân, Xã Yên Khánh, Tỉnh Ninh Bình',
-      mapUrl: BRIDE_MAP_URL,
-    },
-  ] as const,
-
-  dressCode: [
-    {
-      id: 'cream-ivory',
-      name: 'Trắng Kem',
-      hex: '#F6F0E4',
-      borderHex: '#D8C7A0',
-      suggestion: 'Sơ mi lụa ngà, áo dài truyền thống hoặc váy dạ tiệc sáng thanh lịch.',
-      fabricNote: 'Lụa Satin · Organza · Linen',
-    },
-    {
-      id: 'champagne-gold',
-      name: 'Vàng Champagne',
-      hex: '#DEC384',
-      borderHex: '#B68F3C',
-      suggestion: 'Ánh vàng sâm banh dịu nhẹ, tôn lên nét sang trọng và ấm áp ngày cưới.',
-      fabricNote: 'Lụa Tơ Tằm · Kim Tuyến Mịn',
-    },
-    {
-      id: 'sand-beige',
-      name: 'Be Cát',
-      hex: '#CBB99B',
-      borderHex: '#9E8764',
-      suggestion: 'Vest tông be ấm hoặc đầm xếp ly trang nhã, hài hòa với không gian buổi lễ.',
-      fabricNote: 'Cashmere Mỏng · Crepe',
-    },
-    {
-      id: 'formal-black',
-      name: 'Đen Lịch Lãm',
-      hex: '#1C1917',
-      borderHex: '#8A6623',
-      suggestion: 'Suit đen cổ điển hoặc trang phục tối màu phối phụ kiện ánh kim tinh giản.',
-      fabricNote: 'Nhung Mịn · Len Dệt Cao Cấp',
-    },
-  ] satisfies DressCodeSwatch[],
-
-  bankAccounts: [
-    {
-      id: 'groom',
-      ownerRole: 'Mừng Cưới Chú Rể',
-      accountHolder: 'NGUYEN MINH TIEN',
-      bankName: 'Vietcombank · Ngân hàng TMCP Ngoại Thương',
-      bankShort: 'VCB',
-      accountNumber: '1029 8866 2812',
-      branch: 'Chi nhánh Ninh Bình',
-      qrPayload:
-        'https://img.vietqr.io/image/VCB-102988662812-compact2.png?amount=0&addInfo=Mung%20cuoi%20Minh%20Tien%20Lan%20Huong',
-    },
-    {
-      id: 'bride',
-      ownerRole: 'Mừng Cưới Cô Dâu',
-      accountHolder: 'PHAM LAN HUONG',
-      bankName: 'Techcombank · Ngân hàng TMCP Kỹ Thương',
-      bankShort: 'TCB',
-      accountNumber: '1903 6688 2712',
-      branch: 'Chi nhánh Ninh Bình',
-      qrPayload:
-        'https://img.vietqr.io/image/TCB-190366882712-compact2.png?amount=0&addInfo=Mung%20cuoi%20Minh%20Tien%20Lan%20Huong',
-    },
-  ] satisfies BankAccount[],
+  ] satisfies WeddingPhoto[],
 
   initialWishes: [
     {
@@ -379,7 +268,7 @@ export const weddingData = {
 
   audio: {
     title: 'Golden Waltz in Champagne',
-    artist: 'Haute Couture Atelier Strings & Celesta',
+    artist: 'Minh Tiến & Lan Hương',
     src: withBase('audio/lullaby-gold.wav'),
   },
 } as const;

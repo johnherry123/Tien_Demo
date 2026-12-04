@@ -1,82 +1,35 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-script: "Great Vibes", "Cormorant Garamond", cursive;
+  --font-display: "Cormorant Garamond", "Lora", Georgia, serif;
+  --font-serif: "Lora", "Cormorant Garamond", Georgia, serif;
+  --font-script: "Alex Brush", "Great Vibes", cursive;
+  --font-script-fine: "Great Vibes", "Alex Brush", cursive;
   --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
 
+  --color-olive: #525530;
+  --color-olive-deep: #414424;
+  --color-olive-soft: #F3F3EC;
+  --color-navy: #000624;
+  --color-navy-muted: #2B3045;
+  --color-burgundy: #7A2230;
+  --color-blush: #D995A0;
+  --color-cream: #F8F5EE;
   --color-ivory: #FCF9F2;
-  --color-pearl: #F4EFE6;
-  --color-graphite: #221E1B;
-  --color-taupe: #6B5E52;
-  --color-velvet: #14110F;
-  --color-velvet-soft: #1D1815;
-  --color-champagne: #D4AF37;
-  --color-gold-deep: #8A6623;
-  --color-gold-bright: #FFF6D6;
-  --color-gold-mid: #C59B27;
-  --color-gold-dark: #6E4F16;
+  --color-gold: #B89342;
+  --color-gold-bright: #E8CF88;
 }
 
 :root {
   color-scheme: only light;
-  --bg-ivory: #FCF9F2;
-  --bg-pearl: #F4EFE6;
-  --bg-velvet: #14110F;
-  --ink-graphite: #221E1B;
-  --ink-taupe: #6B5E52;
-  --ink-champagne-light: #FAF5EB;
-  --gold-hairline: rgba(197, 155, 39, 0.35);
-  --gold-hairline-strong: rgba(197, 155, 39, 0.6);
-  --foil-gradient: linear-gradient(
-    135deg,
-    #8A6623 0%,
-    #D4AF37 25%,
-    #FFF6D6 50%,
-    #C59B27 75%,
-    #6E4F16 100%
-  );
-  --foil-gradient-text: linear-gradient(
-    135deg,
-    #4A330D 0%,
-    #6E4F16 25%,
-    #7D5B1C 50%,
-    #614412 75%,
-    #3D290A 100%
-  );
-  --foil-gradient-dark-safe: linear-gradient(
-    135deg,
-    #B08738 0%,
-    #DFBA4E 25%,
-    #F0D98D 50%,
-    #C9A234 75%,
-    #8A6623 100%
-  );
-  --ease-silk: cubic-bezier(0.16, 1, 0.3, 1);
-
-  --space-xs: 4px;
-  --space-sm: 8px;
-  --space-md: 24px;
-  --space-lg: 32px;
-  --space-xl: 48px;
-  --space-2xl: 64px;
-  --space-3xl: 96px;
-
-  --shadow-editorial: 0 24px 60px -15px rgba(34, 30, 27, 0.14);
-  --shadow-gold-glow: 0 12px 40px -10px rgba(197, 155, 39, 0.25);
-
-  --page-bg: #FCF9F2;
-  --page-fg: #221E1B;
-  --page-muted: #6B5E52;
-  --page-surface: #F4EFE6;
-  --foil-shift: 0%;
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html {
   color-scheme: only light;
-  background-color: var(--bg-ivory);
-  color: var(--ink-graphite);
-  font-family: var(--font-sans);
+  background-color: #F4F1EA;
+  color: #000624;
+  font-family: var(--font-serif);
   scroll-behavior: auto;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
@@ -86,94 +39,27 @@ html {
 body {
   color-scheme: only light;
   margin: 0;
-  background-color: var(--page-bg);
-  color: var(--page-fg);
+  background-color: #F4F1EA;
+  color: #000624;
   overflow-x: clip;
-  transition: background-color 800ms var(--ease-silk), color 700ms var(--ease-silk);
 }
 
-/* Archival Paper Grain Overlay (opacity 0.03) */
-.paper-grain-overlay {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 40;
-  opacity: 0.032;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-  mix-blend-mode: multiply;
-}
-
-/* 5-Stop Metallic Foil Text */
-.text-liquid-gold {
-  color-scheme: only light;
-  forced-color-adjust: none;
-  background-image: var(--foil-gradient-text);
-  background-size: 200% auto;
-  background-position: var(--foil-shift, 0%) 50%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-}
-
-.text-liquid-gold-bright {
-  color-scheme: only light;
-  forced-color-adjust: none;
-  background-image: var(--foil-gradient-dark-safe);
-  background-size: 200% auto;
-  background-position: var(--foil-shift, 0%) 50%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-}
-
-/* 5-Stop Metallic Foil Surface & Border */
-.bg-liquid-gold {
-  color-scheme: only light;
-  forced-color-adjust: none;
-  background-image: var(--foil-gradient);
-  background-size: 200% auto;
-  background-position: var(--foil-shift, 0%) 50%;
-}
-
-.border-hairline-gold {
-  border: 1px solid var(--gold-hairline);
-}
-
-/* Running metallic arch shimmer */
-@keyframes goldSweep {
+/* Cover Ken Burns Slow Cinema Zoom */
+@keyframes coverKenBurns {
   0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
+    transform: scale(1) translate3d(0, 0, 0);
   }
   100% {
-    background-position: 0% 50%;
+    transform: scale(1.09) translate3d(0, -1%, 0);
   }
 }
 
-.foil-animated {
-  animation: goldSweep 9s var(--ease-silk) infinite;
+.cover-ken-burns {
+  animation: coverKenBurns 14s ease-out both;
 }
 
-/* Beveled European invitation card corners */
-.beveled-card {
-  clip-path: polygon(
-    18px 0%,
-    calc(100% - 18px) 0%,
-    100% 18px,
-    100% calc(100% - 18px),
-    calc(100% - 18px) 100%,
-    18px 100%,
-    0% calc(100% - 18px),
-    0% 18px
-  );
-}
-
-/* Vinyl spin */
-@keyframes slowVinylSpin {
+/* Spinning Music Vinyl Disc */
+@keyframes spinDisc {
   from {
     transform: rotate(0deg);
   }
@@ -182,63 +68,96 @@ body {
   }
 }
 
-.vinyl-spinning {
-  animation: slowVinylSpin 11s linear infinite;
+.disc-spinning {
+  animation: spinDisc 9s linear infinite;
 }
 
-/* Infinity guide hand glide */
-@keyframes infinityGlide {
+/* Floating Heart Burst Animation */
+@keyframes floatHeartUp {
   0% {
-    transform: translate(-18px, 0px) scale(0.97);
-    opacity: 0.72;
+    opacity: 0;
+    transform: translateY(0) scale(0.55) rotate(0deg);
   }
-  25% {
-    transform: translate(0px, -7px) scale(1);
-    opacity: 1;
-  }
-  50% {
-    transform: translate(18px, 0px) scale(0.97);
-    opacity: 0.78;
-  }
-  75% {
-    transform: translate(0px, 7px) scale(1);
-    opacity: 1;
+  18% {
+    opacity: 0.95;
+    transform: translateY(-40px) scale(1.05) rotate(-8deg);
   }
   100% {
-    transform: translate(-18px, 0px) scale(0.97);
-    opacity: 0.72;
+    opacity: 0;
+    transform: translateY(-280px) scale(0.85) rotate(14deg);
   }
 }
 
-.animate-infinity-glide {
-  animation: infinityGlide 3.4s ease-in-out infinite;
+.animate-float-heart {
+  animation: floatHeartUp 2.4s var(--ease-silk) forwards;
 }
 
-/* Focus ring accessible across light & dark surfaces */
+/* Feathered Top Mask for Closing Portrait */
+.mask-feather-top {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.35) 12%,
+    rgba(0, 0, 0, 0.85) 22%,
+    #000000 32%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.35) 12%,
+    rgba(0, 0, 0, 0.85) 22%,
+    #000000 32%
+  );
+}
+
 :focus-visible {
-  outline: 2px solid #C59B27;
-  outline-offset: 3px;
+  outline: 2px solid #525530;
+  outline-offset: 2px;
 }
 
-/* Selection styling */
 ::selection {
-  background: rgba(197, 155, 39, 0.25);
-  color: #221E1B;
+  background: rgba(82, 85, 48, 0.2);
+  color: #000624;
+}
+
+/* Refined minimal scrollbars for desktop card rail and wishes feed */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(82, 85, 48, 0.26) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(82, 85, 48, 0.24);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(82, 85, 48, 0.42);
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .foil-animated,
-  .vinyl-spinning,
-  .animate-infinity-glide {
+  .cover-ken-burns,
+  .disc-spinning,
+  .animate-float-heart {
     animation: none !important;
-  }
-
-  * {
-    scroll-behavior: auto !important;
   }
 }
 
-/* Prevent mobile browsers / Android WebView from auto-darkening the invitation */
 @media (prefers-color-scheme: dark) {
   :root,
   html,

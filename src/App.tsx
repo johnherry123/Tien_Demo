@@ -1,19 +1,30 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import Lenis from 'lenis';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { weddingData } from './data/weddingData';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import confetti from 'canvas-confetti';
+import { ChevronDown, ChevronUp, Disc3, Heart, Pause, Play, Share2, VolumeX } from 'lucide-react';
+import { GuestWish, weddingData } from './data/weddingData';
 import { weddingAudio } from './utils/audioEngine';
-import { GoldenMistIntro } from './components/GoldenMistIntro';
-import { HeroSection } from './components/HeroSection';
-import { CoupleAndLoveStorySection } from './components/CoupleAndLoveStorySection';
-import { DarkVelvetCountdownSection } from './components/DarkVelvetCountdownSection';
-import { EditorialGallerySection } from './components/EditorialGallerySection';
-import { EventsAndDressCodeSection } from './components/EventsAndDressCodeSection';
-import { RsvpAndGiftSection } from './components/RsvpAndGiftSection';
-import { MusicVinylDisc } from './components/MusicVinylDisc';
+import { CoverGate } from './components/CoverGate';
+import { HeroEnvelopeSection } from './components/HeroEnvelopeSection';
+import { CountdownSection } from './components/CountdownSection';
+import { CouplePortraitsSection } from './components/CouplePortraitsSection';
+import { JustMarriedBanner } from './components/JustMarriedBanner';
+import { FormalInvitationSection } from './components/FormalInvitationSection';
+import { ScheduleCardsSection } from './components/ScheduleCardsSection';
+import { OurLoveGallerySection } from './components/OurLoveGallerySection';
+import { CalendarSaveDateSection } from './components/CalendarSaveDateSection';
+import { ThankYouClosingSection } from './components/ThankYouClosingSection';
+import { FloatingActionControls } from './components/FloatingActionControls';
+import { WishesFormContent, WishesSheetModal } from './components/WishesSheetModal';
+import { PhotoLightbox } from './components/PhotoLightbox';
 
-gsap.registerPlugin(ScrollTrigger);
+const STORAGE_KEY = 'tienhuong_wedding_wishes_v1';
+
+interface FloatingHeart {
+  id: number;
+  left: number;
+  delay: number;
+  size: number;
+}
 
 function parseGuestName(): string {
   if (typeof window === 'undefined') return weddingData.defaultGuestName;
@@ -25,89 +36,382 @@ function parseGuestName(): string {
 }
 
 export function App() {
-  const [introMounted, setIntroMounted] = useState(true);
-  const [isRevealed, setIsRevealed] = useState(false);
-  const lenisRef = useRef<Lenis | null>(null);
   const guestName = useMemo(parseGuestName, []);
+  const [coverOpen, setCoverOpen] = useState(true);
+  const [isAutoScrolling, setIsAutoScrolling] = useState(false);
+  const [isPlayingMusic, setIsPlayingMusic] = useState(() => weddingAudio.getIsPlaying());
+  const [isWishesOpen, setIsWishesOpen] = useState(false);
+  const [selectedPhotoSrc, setSelectedPhotoSrc] = useState<string | null>(null);
+  const [floatingHearts, setFloatingHearts] = useState<FloatingHeart[]>([]);
+  const [toast, setToast] = useState<string | null>(null);
+
+  const [wishes, setWishes] = useState<GuestWish[]>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved) as GuestWish[];
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch {
+      // Fallback to default wishes
+    }
+    return [...weddingData.initialWishes];
+  });
+
+  const scrollColRef = useRef<HTMLDivElement>(null);
+  const autoScrollRafRef = useRef<number | null>(null);
 
   useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const lenis = new Lenis({
-      lerp: reduced ? 1 : 0.075,
-      smoothWheel: !reduced,
-    });
-    lenisRef.current = lenis;
-
-    // Lock scrolling while Golden Mist Intro is covering screen
-    lenis.stop();
-    document.body.style.overflow = 'hidden';
-
-    const updateScroll = (time: number) => {
-      lenis.raf(time * 1000);
-    };
-
-    lenis.on('scroll', (e: { progress: number }) => {
-      ScrollTrigger.update();
-      // Subtle scroll-driven metallic foil sheen across headings & borders
-      const shift = Math.round(e.progress * 100 * 10) / 10;
-      document.documentElement.style.setProperty('--foil-shift', `${shift}%`);
-    });
-
-    gsap.ticker.add(updateScroll);
-    gsap.ticker.lagSmoothing(0);
-
-    const handleFirstTap = () => {
-      weddingAudio.unlockAndFadeIn();
-    };
-    window.addEventListener('pointerdown', handleFirstTap, { once: true, passive: true });
-
-    return () => {
-      window.removeEventListener('pointerdown', handleFirstTap);
-      gsap.ticker.remove(updateScroll);
-      lenis.destroy();
-      lenisRef.current = null;
-      document.body.style.overflow = '';
-    };
+    return weddingAudio.subscribe(setIsPlayingMusic);
   }, []);
 
-  const handleRevealStart = () => {
-    setIsRevealed(true);
-    document.body.style.overflow = '';
-    lenisRef.current?.start();
-    window.setTimeout(() => ScrollTrigger.refresh(), 200);
+  // Lock body scroll while cover gate is open
+  useEffect(() => {
+    document.body.style.overflow = coverOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [coverOpen]);
+
+  // Gentle cinema auto-scroll loop (pauses cleanly on user scroll/touch)
+  useEffect(() => {
+    if (!isAutoScrolling || coverOpen) {
+      if (autoScrollRafRef.current !== null) {
+        window.cancelAnimationFrame(autoScrollRafRef.current);
+        autoScrollRafRef.current = null;
+      }
+      return;
+    }
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setIsAutoScrolling(false);
+      return;
+    }
+
+    let lastTime = performance.now();
+    const speedPxPerSec = 42;
+
+    const step = (now: number) => {
+      const dt = (now - lastTime) / 1000;
+      lastTime = now;
+
+      const desktopCol = scrollColRef.current;
+      const isDesktopBoxScroll =
+        desktopCol && desktopCol.scrollHeight > desktopCol.clientHeight + 20;
+
+      if (isDesktopBoxScroll && desktopCol) {
+        if (desktopCol.scrollTop + desktopCol.clientHeight >= desktopCol.scrollHeight - 2) {
+          setIsAutoScrolling(false);
+          return;
+        }
+        desktopCol.scrollTop += speedPxPerSec * dt;
+      } else {
+        const doc = document.documentElement;
+        if (window.scrollY + window.innerHeight >= doc.scrollHeight - 2) {
+          setIsAutoScrolling(false);
+          return;
+        }
+        window.scrollBy(0, speedPxPerSec * dt);
+      }
+
+      autoScrollRafRef.current = window.requestAnimationFrame(step);
+    };
+
+    autoScrollRafRef.current = window.requestAnimationFrame(step);
+
+    const stopOnUserInput = () => {
+      setIsAutoScrolling(false);
+    };
+
+    window.addEventListener('wheel', stopOnUserInput, { passive: true });
+    window.addEventListener('touchstart', stopOnUserInput, { passive: true });
+
+    return () => {
+      window.removeEventListener('wheel', stopOnUserInput);
+      window.removeEventListener('touchstart', stopOnUserInput);
+      if (autoScrollRafRef.current !== null) {
+        window.cancelAnimationFrame(autoScrollRafRef.current);
+        autoScrollRafRef.current = null;
+      }
+    };
+  }, [isAutoScrolling, coverOpen]);
+
+  const showToast = useCallback((msg: string) => {
+    setToast(msg);
+    window.setTimeout(() => {
+      setToast((prev) => (prev === msg ? null : prev));
+    }, 2800);
+  }, []);
+
+  const handleOpenInvitation = () => {
+    weddingAudio.unlockAndFadeIn();
+    setCoverOpen(false);
+    setIsAutoScrolling(true);
   };
 
-  const handleRevealComplete = () => {
-    setIntroMounted(false);
-    ScrollTrigger.refresh();
+  const handleBurstHearts = useCallback(() => {
+    const baseId = Date.now();
+    const batch: FloatingHeart[] = Array.from({ length: 10 }, (_, idx) => ({
+      id: baseId + idx,
+      left: 14 + Math.random() * 72,
+      delay: idx * 70,
+      size: 18 + Math.round(Math.random() * 14),
+    }));
+    setFloatingHearts((prev) => [...prev.slice(-18), ...batch]);
+    window.setTimeout(() => {
+      setFloatingHearts((prev) => prev.filter((h) => h.id < baseId));
+    }, 2600);
+  }, []);
+
+  const handleSubmitWish = useCallback(
+    (newWishInput: Omit<GuestWish, 'id' | 'timestamp'>) => {
+      const wish: GuestWish = {
+        ...newWishInput,
+        id: `wish-${Date.now()}`,
+        timestamp: 'Vừa xong',
+      };
+      const updated = [wish, ...wishes];
+      setWishes(updated);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(updated.slice(0, 40)));
+      } catch {
+        // Ignore storage limits
+      }
+
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        void confetti({
+          particleCount: 36,
+          spread: 75,
+          origin: { y: 0.65 },
+          colors: ['#525530', '#C43449', '#D4AF37', '#F5EFE4'],
+        });
+      }
+      handleBurstHearts();
+      showToast('Cảm ơn bạn đã gửi lời chúc phúc tới Minh Tiến & Lan Hương!');
+    },
+    [handleBurstHearts, showToast, wishes]
+  );
+
+  const handleCopyShareLink = async () => {
+    const url = window.location.href;
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast('Đã sao chép đường link thiệp cưới!');
+    } catch {
+      showToast('Hãy sao chép đường link trên thanh địa chỉ trình duyệt.');
+    }
+  };
+
+  const scrollDesktopColumn = (delta: number) => {
+    setIsAutoScrolling(false);
+    if (scrollColRef.current && scrollColRef.current.scrollHeight > scrollColRef.current.clientHeight) {
+      scrollColRef.current.scrollBy({ top: delta, behavior: 'smooth' });
+    } else {
+      window.scrollBy({ top: delta, behavior: 'smooth' });
+    }
   };
 
   return (
-    <div className="relative min-h-screen w-full selection:bg-[#C59B27]/25">
-      {/* Subtle archival paper grain across entire app */}
-      <div className="paper-grain-overlay" aria-hidden="true" />
+    <div className="min-h-screen w-full overflow-x-clip bg-[#F4F1EA] text-[#000624]">
+      {/* Splash Cover Gate */}
+      {coverOpen && <CoverGate guestName={guestName} onOpen={handleOpenInvitation} />}
 
-      {/* Interactive Golden Mist Wipe overlaid directly on live HeroSection */}
-      {introMounted && (
-        <GoldenMistIntro
-          guestName={guestName}
-          onRevealStart={handleRevealStart}
-          onRevealComplete={handleRevealComplete}
+      {/* Floating Heart Burst Overlay */}
+      <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden" aria-hidden="true">
+        {floatingHearts.map((h) => (
+          <Heart
+            key={h.id}
+            className="animate-float-heart absolute bottom-16 fill-[#C43449] text-[#C43449] drop-shadow-sm"
+            style={{
+              left: `${h.left}%`,
+              width: `${h.size}px`,
+              height: `${h.size}px`,
+              animationDelay: `${h.delay}ms`,
+            }}
+          />
+        ))}
+      </div>
+
+      {/* Responsive Desktop 3-Zone Editorial Shell / Mobile Single Column */}
+      <div className="mx-auto flex min-h-screen max-w-[1320px] items-stretch justify-center lg:gap-6 lg:px-6 lg:py-5">
+        {/* Left Subtle Event Summary Panel (Desktop Only, Zero Ads) */}
+        <aside className="hidden w-[225px] shrink-0 flex-col justify-between py-4 xl:flex">
+          <div className="rounded-2xl border border-[#525530]/15 bg-white/85 p-5 shadow-xs backdrop-blur-xs">
+            <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.22em] text-[#525530]">
+              Thiệp Cưới Online
+            </p>
+            <p className="mt-2 font-display text-[1.45rem] font-semibold leading-snug text-[#000624]">
+              <span className="block">{weddingData.groom.shortName}</span>
+              <span className="block">
+                <span className="font-script-fine mr-1.5 text-xl text-[#7A2230]">&amp;</span>
+                {weddingData.bride.shortName}
+              </span>
+            </p>
+            <p className="mt-2 font-serif text-xs text-[#2B3045]">
+              Lễ Thành Hôn · 12:00
+              <br />
+              Thứ Hai, 28.12.2026
+            </p>
+            <div className="mt-4 border-t border-[#525530]/15 pt-3">
+              <p className="font-sans text-[11px] font-medium text-[#525530]">
+                Tư Gia Nhà Trai
+              </p>
+              <p className="mt-0.5 font-serif text-[11px] leading-relaxed text-[#2B3045]">
+                Thôn Hòa Bình, Xã Yên Khánh, Tỉnh Ninh Bình
+              </p>
+            </div>
+          </div>
+
+          <p className="px-2 font-serif text-xs italic text-[#525530]/75">
+            {weddingData.monogram} · 28.12.2026
+          </p>
+        </aside>
+
+        {/* Center Wedding Invitation Card Column */}
+        <main
+          ref={scrollColRef}
+          className="relative w-full max-w-[500px] bg-white shadow-[0_22px_60px_-20px_rgba(32,34,15,0.22)] lg:h-[calc(100dvh-2.5rem)] lg:overflow-y-auto lg:rounded-[26px]"
+        >
+          <HeroEnvelopeSection onOpenPhoto={setSelectedPhotoSrc} />
+          <CountdownSection />
+          <CouplePortraitsSection onOpenPhoto={setSelectedPhotoSrc} />
+          <JustMarriedBanner onOpenPhoto={setSelectedPhotoSrc} />
+          <FormalInvitationSection />
+          <ScheduleCardsSection />
+          <OurLoveGallerySection onOpenPhoto={setSelectedPhotoSrc} />
+          <CalendarSaveDateSection />
+          <ThankYouClosingSection
+            wishes={wishes}
+            onOpenWishes={() => setIsWishesOpen(true)}
+            onOpenPhoto={setSelectedPhotoSrc}
+          />
+        </main>
+
+        {/* Desktop Quick Controls Rail */}
+        <div className="hidden flex-col items-center justify-center gap-3 py-4 lg:flex">
+          <button
+            type="button"
+            onClick={() => weddingAudio.togglePlayback()}
+            aria-label={isPlayingMusic ? 'Tạm dừng nhạc nền' : 'Phát nhạc nền'}
+            title={isPlayingMusic ? 'Tạm dừng nhạc nền' : 'Phát nhạc nền'}
+            className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#525530]/20 bg-[#1C1B18] text-[#F5E7B8] shadow-sm transition-transform hover:scale-105"
+          >
+            {isPlayingMusic ? (
+              <Disc3 className="disc-spinning h-5 w-5" aria-hidden="true" />
+            ) : (
+              <VolumeX className="h-4 w-4" aria-hidden="true" />
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setIsAutoScrolling((v) => !v)}
+            aria-label={isAutoScrolling ? 'Tạm dừng cuộn tự động' : 'Bật cuộn tự động'}
+            title={isAutoScrolling ? 'Tạm dừng cuộn tự động' : 'Tự động cuộn thiệp'}
+            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#525530]/20 bg-white text-[#7A2230] shadow-xs hover:bg-[#F3F3EC]"
+          >
+            {isAutoScrolling ? (
+              <Pause className="h-4 w-4 fill-current" aria-hidden="true" />
+            ) : (
+              <Play className="ml-0.5 h-4 w-4 fill-current" aria-hidden="true" />
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => scrollDesktopColumn(-340)}
+            aria-label="Cuộn lên"
+            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#525530]/20 bg-white text-[#525530] shadow-xs hover:bg-[#F3F3EC]"
+          >
+            <ChevronUp className="h-4 w-4" aria-hidden="true" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => scrollDesktopColumn(340)}
+            aria-label="Cuộn xuống"
+            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#525530]/20 bg-white text-[#525530] shadow-xs hover:bg-[#F3F3EC]"
+          >
+            <ChevronDown className="h-4 w-4" aria-hidden="true" />
+          </button>
+
+          <button
+            type="button"
+            onClick={handleBurstHearts}
+            aria-label="Thả tim chúc mừng"
+            className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#7A2230]/25 bg-white text-[#7A2230] shadow-sm transition-transform hover:scale-105"
+          >
+            <Heart className="h-4 w-4 fill-current" aria-hidden="true" />
+          </button>
+
+          <button
+            type="button"
+            onClick={handleCopyShareLink}
+            aria-label="Sao chép link thiệp"
+            className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#525530]/20 bg-white text-[#525530] shadow-sm transition-transform hover:scale-105"
+          >
+            <Share2 className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+
+        {/* Right Desktop Guestbook & RSVP Sidebar */}
+        <aside className="hidden h-[calc(100dvh-2.5rem)] w-[350px] shrink-0 flex-col rounded-[26px] border border-[#525530]/15 bg-[#FCF9F2] p-5 shadow-[0_18px_45px_-20px_rgba(32,34,15,0.16)] lg:flex">
+          <div className="mb-4 flex items-center justify-between border-b border-[#525530]/15 pb-3">
+            <div>
+              <h2 className="font-display text-2xl font-semibold text-[#000624]">
+                Lời Chúc &amp; Tham Dự
+              </h2>
+              <p className="font-sans text-[11px] text-[#525530]">
+                {wishes.length} lời chúc đã gửi
+              </p>
+            </div>
+            <Heart className="h-4 w-4 fill-[#7A2230] text-[#7A2230]" aria-hidden="true" />
+          </div>
+
+          <div className="min-h-0 flex-1 overflow-hidden">
+            <WishesFormContent
+              defaultName={guestName !== weddingData.defaultGuestName ? guestName : ''}
+              wishes={wishes}
+              onSubmitWish={handleSubmitWish}
+              compact
+            />
+          </div>
+        </aside>
+      </div>
+
+      {/* Floating Auto-Scroll, Music Disc & Mobile Bottom Action Bar */}
+      {!coverOpen && (
+        <FloatingActionControls
+          isAutoScrolling={isAutoScrolling}
+          onToggleAutoScroll={() => setIsAutoScrolling((v) => !v)}
+          onOpenWishes={() => setIsWishesOpen(true)}
+          onBurstHearts={handleBurstHearts}
+          wishesCount={wishes.length}
         />
       )}
 
-      {/* Main 6-Scene Editorial Wedding Experience */}
-      <main>
-        <HeroSection guestName={guestName} isRevealed={isRevealed} />
-        <CoupleAndLoveStorySection />
-        <DarkVelvetCountdownSection />
-        <EditorialGallerySection />
-        <EventsAndDressCodeSection />
-        <RsvpAndGiftSection guestName={guestName} />
-      </main>
+      {/* Mobile Wishes & RSVP Sheet */}
+      <WishesSheetModal
+        isOpen={isWishesOpen}
+        onClose={() => setIsWishesOpen(false)}
+        defaultName={guestName !== weddingData.defaultGuestName ? guestName : ''}
+        wishes={wishes}
+        onSubmitWish={handleSubmitWish}
+      />
 
-      {/* Persistent Spinning Golden Vinyl Music Controller */}
-      <MusicVinylDisc />
+      {/* Fullscreen Photo Gallery Lightbox */}
+      <PhotoLightbox selectedSrc={selectedPhotoSrc} onSelectSrc={setSelectedPhotoSrc} />
+
+      {/* Notification Toast */}
+      {toast && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed left-1/2 top-5 z-50 max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-full bg-[#000624]/92 px-5 py-2.5 text-center font-sans text-xs font-medium text-white shadow-xl"
+        >
+          {toast}
+        </div>
+      )}
     </div>
   );
 }

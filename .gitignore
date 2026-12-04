@@ -21,5 +21,6 @@ dist-ssr/
 .DS_Store
 Thumbs.db
 
-# Local design skill toolkit (not part of app bundle)
-ui-ux-pro-max-skill-main/
+# Local design skill toolkit & raw source archive (assets live in public/images)
+/ui-ux-pro-max-skill-main/
+/images/

@@ -41,8 +41,10 @@ export const GROOM_MAP_URL =
 export const GROOM_MAP_EMBED_URL =
   'https://maps.google.com/maps?q=20.192535,106.055371&t=&z=14&ie=UTF8&iwloc=&output=embed';
 
-export const BRIDE_MAP_URL =
-  'https://www.google.com/maps/search/?api=1&query=20.186699,106.046738';
+export const BRIDE_MAP_URL = 'https://maps.app.goo.gl/8XG3Hzo63iDpc97G7';
+
+export const BRIDE_MAP_EMBED_URL =
+  'https://maps.google.com/maps?q=20.1866989,106.0467377&t=&z=14&ie=UTF8&iwloc=&output=embed';
 
 export const weddingData = {
   monogram: 'T & H',
@@ -70,6 +72,7 @@ export const weddingData = {
     motherName: 'Bà: Tống Thị Thìn',
     address: 'Thôn Khánh Vân, Xã Yên Khánh, Tỉnh Ninh Bình',
     mapUrl: BRIDE_MAP_URL,
+    mapEmbedUrl: BRIDE_MAP_EMBED_URL,
   },
 
   cover: {

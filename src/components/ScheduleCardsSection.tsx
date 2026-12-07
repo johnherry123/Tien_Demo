@@ -8,9 +8,9 @@ export const ScheduleCardsSection: React.FC = () => {
 
   return (
     <section
-      aria-label="Lịch trình tiệc chung vui và lễ thành hôn"
+      aria-label="Lịch trình tiệc chung vui, lễ thành hôn và địa chỉ hai gia đình"
       className="relative w-full bg-white text-white"
-      style={{ height: 'calc(659.6 * var(--u))' }}
+      style={{ height: 'calc(890.6 * var(--u))' }}
     >
       {/* CARD 1: BỮA TIỆC CHUNG VUI (y: 2223.1 -> local top: 0) */}
       <div
@@ -314,6 +314,89 @@ export const ScheduleCardsSection: React.FC = () => {
           zIndex: 98,
         }}
       />
+
+      {/* CARD 3: ĐỊA CHỈ TƯ GIA NHÀ GÁI (top: 646.0, keeping 27.0u card gap & 40.6u bottom gap) */}
+      <div
+        className="absolute flex flex-col items-center bg-[#525530] text-center text-white"
+        style={{
+          top: 'calc(646 * var(--u))',
+          left: 'calc(18.5 * var(--u))',
+          width: 'calc(353.3 * var(--u))',
+          height: 'calc(204 * var(--u))',
+          borderRadius: 'calc(18.1395 * var(--u))',
+          paddingTop: 'calc(16 * var(--u))',
+          paddingBottom: 'calc(16 * var(--u))',
+          paddingLeft: 'calc(14 * var(--u))',
+          paddingRight: 'calc(14 * var(--u))',
+          zIndex: 10,
+        }}
+      >
+        <motion.h3
+          initial={{ opacity: 0, scale: 0.96 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="font-bold uppercase text-white"
+          style={{
+            fontFamily: '"Lora Regular", "Lora", Georgia, serif',
+            fontSize: 'calc(14.82 * var(--u))',
+            lineHeight: 'calc(22.23 * var(--u))',
+          }}
+        >
+          TƯ GIA NHÀ GÁI
+        </motion.h3>
+
+        <motion.p
+          initial={{ opacity: 0, y: 8 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+          className="text-white"
+          style={{
+            marginTop: 'calc(5 * var(--u))',
+            fontFamily: '"Lora Regular", "Lora", Georgia, serif',
+            fontSize: 'calc(12.48 * var(--u))',
+            lineHeight: 'calc(18.72 * var(--u))',
+            fontWeight: 400,
+          }}
+        >
+          {weddingData.bride.address.replace(/,\s*/g, ' - ')}
+        </motion.p>
+
+        <div
+          className="overflow-hidden bg-[#E5EFE0]"
+          style={{
+            marginTop: 'calc(10 * var(--u))',
+            width: 'calc(172.4 * var(--u))',
+            height: 'calc(80.8 * var(--u))',
+            borderRadius: 'calc(4 * var(--u))',
+          }}
+        >
+          <iframe
+            title="Bản đồ Tư Gia Nhà Gái"
+            src={weddingData.bride.mapEmbedUrl}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="h-full w-full border-0"
+          />
+        </div>
+
+        <a
+          href={weddingData.bride.mapUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center rounded-full border border-white/50 bg-white/10 text-white transition hover:bg-white/20"
+          style={{
+            marginTop: 'calc(10 * var(--u))',
+            padding: 'calc(3.5 * var(--u)) calc(12 * var(--u))',
+            fontFamily: '"Lora Regular", "Lora", Georgia, serif',
+            fontSize: 'calc(10.5 * var(--u))',
+            lineHeight: 'calc(15 * var(--u))',
+          }}
+        >
+          Mở Google Maps Nhà Gái ↗
+        </a>
+      </div>
     </section>
   );
 };

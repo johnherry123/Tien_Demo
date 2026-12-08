@@ -60,6 +60,7 @@ export const weddingData = {
     motherName: 'Bà: Bùi Thị Nhung',
     address: 'Thôn Hòa Bình, Xã Yên Khánh, Tỉnh Ninh Bình',
     mapUrl: GROOM_MAP_URL,
+    mapEmbedUrl: GROOM_MAP_EMBED_URL,
   },
 
   bride: {

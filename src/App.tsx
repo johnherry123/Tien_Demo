@@ -11,7 +11,12 @@ import {
   Share2,
   VolumeX,
 } from 'lucide-react';
-import { GuestWish, weddingData } from './data/weddingData';
+import {
+  BrideTimeVariant,
+  getBrideTimeSlot,
+  GuestWish,
+  weddingData,
+} from './data/weddingData';
 import { weddingAudio } from './utils/audioEngine';
 import {
   fetchRemoteWishes,
@@ -51,8 +56,32 @@ function parseGuestName(): string {
   return cleaned.length > 0 ? cleaned : weddingData.defaultGuestName;
 }
 
+function parseBrideTimeVariant(): BrideTimeVariant {
+  if (typeof window === 'undefined') return '1';
+  const checkSegments = (queryStr: string | undefined): BrideTimeVariant | null => {
+    if (!queryStr) return null;
+    for (const rawPart of queryStr.split('&')) {
+      const part = decodeURIComponent(rawPart).trim().toLowerCase();
+      if (part === '=2' || part === '2' || part === 'bride=2' || part === 'nhagai=2') {
+        return '2';
+      }
+      if (part === '=1' || part === '1' || part === 'bride=1' || part === 'nhagai=1') {
+        return '1';
+      }
+    }
+    return null;
+  };
+
+  const fromSearch = checkSegments(window.location.search.replace(/^\?/, ''));
+  if (fromSearch) return fromSearch;
+  const fromHash = checkSegments(window.location.hash.split('?')[1]);
+  return fromHash ?? '1';
+}
+
 export function App() {
   const guestName = useMemo(parseGuestName, []);
+  const [brideVariant, setBrideVariant] = useState<BrideTimeVariant>(parseBrideTimeVariant);
+  const brideTime = useMemo(() => getBrideTimeSlot(brideVariant), [brideVariant]);
   const [coverOpen, setCoverOpen] = useState(true);
   const [isAutoScrolling, setIsAutoScrolling] = useState(false);
   const [isPlayingMusic, setIsPlayingMusic] = useState(() => weddingAudio.getIsPlaying());
@@ -70,6 +99,16 @@ export function App() {
 
   useEffect(() => {
     return weddingAudio.subscribe(setIsPlayingMusic);
+  }, []);
+
+  useEffect(() => {
+    const syncVariantFromUrl = () => setBrideVariant(parseBrideTimeVariant());
+    window.addEventListener('popstate', syncVariantFromUrl);
+    window.addEventListener('hashchange', syncVariantFromUrl);
+    return () => {
+      window.removeEventListener('popstate', syncVariantFromUrl);
+      window.removeEventListener('hashchange', syncVariantFromUrl);
+    };
   }, []);
 
   // Lock body scroll while cover gate is open
@@ -282,7 +321,7 @@ export function App() {
             </p>
             <div className="mt-3 border-t border-[#EBEDED] pt-2.5">
               <p className="font-sans text-[11px] font-medium text-[#525530]">
-                Tư Gia Nhà Gái · Tiệc 10:00 (27.12)
+                Tư Gia Nhà Gái · Tiệc {brideTime.shortLabel} (27.12)
               </p>
               <p className="mt-0.5 font-serif text-[11px] leading-relaxed text-[#2B3045]">
                 {weddingData.bride.address}
@@ -330,7 +369,7 @@ export function App() {
             <CouplePortraitsSection onOpenPhoto={setSelectedPhotoSrc} />
             <JustMarriedBanner onOpenPhoto={setSelectedPhotoSrc} />
             <FormalInvitationSection />
-            <ScheduleCardsSection />
+            <ScheduleCardsSection brideVariant={brideVariant} />
             <OurLoveGallerySection onOpenPhoto={setSelectedPhotoSrc} />
             <CalendarSaveDateSection />
             <ThankYouClosingSection onOpenPhoto={setSelectedPhotoSrc} />

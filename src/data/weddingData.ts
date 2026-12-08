@@ -6,6 +6,8 @@ export interface WeddingPhoto {
   focalPoint: string;
 }
 
+export type BrideTimeVariant = '1' | '2';
+
 export interface WeddingEventItem {
   id: string;
   sectionHeader: string;
@@ -19,6 +21,15 @@ export interface WeddingEventItem {
   address: string;
   mapLinkUrl: string;
   showSongHy?: boolean;
+}
+
+export function getBrideTimeSlot(variant: BrideTimeVariant): {
+  shortLabel: string;
+  upperTimeLine: string;
+} {
+  return variant === '2'
+    ? { shortLabel: '18:00', upperTimeLine: 'VÀO LÚC 18 GIỜ 00' }
+    : { shortLabel: '10:00', upperTimeLine: 'VÀO LÚC 10 GIỜ 00' };
 }
 
 export interface GuestWish {
@@ -314,3 +325,10 @@ export const weddingData = {
    */
   wishesScriptUrl: (import.meta.env.VITE_WISHES_SCRIPT_URL as string | undefined)?.trim() || '',
 } as const;
+
+export function getWeddingEvents(brideVariant: BrideTimeVariant): WeddingEventItem[] {
+  const { upperTimeLine } = getBrideTimeSlot(brideVariant);
+  return weddingData.events.map((eventItem) =>
+    eventItem.id === 'tiec-nha-gai' ? { ...eventItem, timeLine: upperTimeLine } : eventItem
+  );
+}

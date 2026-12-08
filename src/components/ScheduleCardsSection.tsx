@@ -1,7 +1,12 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { MapPin } from 'lucide-react';
-import { weddingData, WeddingEventItem } from '../data/weddingData';
+import {
+  BrideTimeVariant,
+  getWeddingEvents,
+  weddingData,
+  WeddingEventItem,
+} from '../data/weddingData';
 
 const HEADER_ALIGN_CLASS: Record<WeddingEventItem['headerAlign'], string> = {
   right: 'justify-end',
@@ -24,7 +29,15 @@ const HEADER_BORDER_STYLE: Record<WeddingEventItem['headerAlign'], React.CSSProp
   },
 };
 
-export const ScheduleCardsSection: React.FC = () => {
+interface ScheduleCardsSectionProps {
+  brideVariant?: BrideTimeVariant;
+}
+
+export const ScheduleCardsSection: React.FC<ScheduleCardsSectionProps> = ({
+  brideVariant = '1',
+}) => {
+  const events = useMemo(() => getWeddingEvents(brideVariant), [brideVariant]);
+
   return (
     <section
       aria-label="Lịch trình tiệc thân mật nhà gái, nhà trai và lễ thành hôn"
@@ -34,7 +47,7 @@ export const ScheduleCardsSection: React.FC = () => {
         paddingBottom: 'calc(40.6 * var(--u))',
       }}
     >
-      {weddingData.events.map((item) => (
+      {events.map((item) => (
         <div key={item.id} className="flex w-full flex-col items-center">
           {/* Staggered Underlined Family / Ceremony Header */}
           <motion.div

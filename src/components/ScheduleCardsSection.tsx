@@ -24,7 +24,7 @@ export const ScheduleCardsSection: React.FC = () => {
         className="relative bg-[#525530]"
         style={{
           width: 'calc(353.3 * var(--u))',
-          height: 'calc(230 * var(--u))',
+          height: 'calc(166 * var(--u))',
           borderRadius: 'calc(18.1395 * var(--u))',
         }}
       >
@@ -107,45 +107,6 @@ export const ScheduleCardsSection: React.FC = () => {
           }}
         >
           {card1.lunarDate}
-        </motion.p>
-
-        <motion.p
-          initial={{ opacity: 0, y: 8 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute text-center font-bold uppercase text-white"
-          style={{
-            top: 'calc(164.7 * var(--u))',
-            left: 'calc(0.5 * var(--u))',
-            width: 'calc(353.1 * var(--u))',
-            zIndex: 44,
-            fontFamily: '"Lora Regular", "Lora", Georgia, serif',
-            fontSize: 'calc(14.82 * var(--u))',
-            lineHeight: 'calc(22.23 * var(--u))',
-          }}
-        >
-          {card1.venueHeading}
-        </motion.p>
-
-        <motion.p
-          initial={{ opacity: 0, y: 8 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute text-center text-white"
-          style={{
-            top: 'calc(191.6 * var(--u))',
-            left: 'calc(0.5 * var(--u))',
-            width: 'calc(352.5 * var(--u))',
-            zIndex: 6,
-            fontFamily: '"Lora Regular", "Lora", Georgia, serif',
-            fontSize: 'calc(12.48 * var(--u))',
-            lineHeight: 'calc(18.72 * var(--u))',
-            fontWeight: 400,
-          }}
-        >
-          {card1.address}
         </motion.p>
       </div>
 

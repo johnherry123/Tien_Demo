@@ -37,27 +37,61 @@ export const OurLoveGallerySection: React.FC<OurLoveGallerySectionProps> = ({ on
           loading="lazy"
           className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
         />
+        {/* Feathered White-Mist Bottom Gradient So Dress Blends Cleanly Under Editorial Title */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0"
+          style={{
+            height: '32%',
+            background:
+              'linear-gradient(to top, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.68) 46%, rgba(255, 255, 255, 0) 100%)',
+          }}
+        />
       </motion.button>
 
-      {/* "OUR LOVE" Display Heading (y: 3206.3 -> local top: 323.6) */}
-      <motion.p
-        initial={{ opacity: 0, scale: 0.95 }}
+      {/* "OUR LOVE" Editorial Heading */}
+      <motion.div
+        initial={{ opacity: 0, scale: 0.96 }}
         whileInView={{ opacity: 1, scale: 1 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-        className="pointer-events-none absolute inset-x-0 text-center text-[#000624]"
+        className="pointer-events-none absolute inset-x-0 flex flex-col items-center text-center"
         style={{
-          top: 'calc(323.6 * var(--u))',
-          height: 'calc(65.5 * var(--u))',
+          top: 'calc(336 * var(--u))',
           zIndex: 25,
-          fontFamily: '"Brygada", Georgia, serif',
-          fontSize: 'calc(43.68 * var(--u))',
-          lineHeight: 'calc(65.52 * var(--u))',
-          fontWeight: 400,
         }}
       >
-        OUR LOVE
-      </motion.p>
+        <p
+          className="uppercase text-[#525530]"
+          style={{
+            fontFamily: '"Binerka", "Ebgaramond Regular", Georgia, serif',
+            fontSize: 'calc(38 * var(--u))',
+            lineHeight: 'calc(44 * var(--u))',
+            letterSpacing: '0.18em',
+            fontWeight: 400,
+          }}
+        >
+          OUR LOVE
+        </p>
+        <div
+          aria-hidden="true"
+          className="flex items-center justify-center"
+          style={{ marginTop: 'calc(6 * var(--u))', gap: 'calc(8 * var(--u))' }}
+        >
+          <span
+            className="block bg-[#B79367]/65"
+            style={{ width: 'calc(42 * var(--u))', height: '1px' }}
+          />
+          <span
+            className="block rotate-45 bg-[#B79367]"
+            style={{ width: 'calc(4 * var(--u))', height: 'calc(4 * var(--u))' }}
+          />
+          <span
+            className="block bg-[#B79367]/65"
+            style={{ width: 'calc(42 * var(--u))', height: '1px' }}
+          />
+        </div>
+      </motion.div>
 
       {/* Triptych Center Raised Photo (y: 3316 -> local top: 433.3) */}
       <motion.button

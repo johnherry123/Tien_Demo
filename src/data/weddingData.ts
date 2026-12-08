@@ -323,7 +323,9 @@ export const weddingData = {
    * Google Apps Script Web App URL (/exec) dùng để lưu & đồng bộ lời chúc giữa mọi khách mời.
    * Có thể gán qua biến môi trường VITE_WISHES_SCRIPT_URL hoặc dán trực tiếp URL tại đây.
    */
-  wishesScriptUrl: (import.meta.env.VITE_WISHES_SCRIPT_URL as string | undefined)?.trim() || '',
+  wishesScriptUrl:
+    (import.meta.env.VITE_WISHES_SCRIPT_URL as string | undefined)?.trim() ||
+    'https://script.google.com/macros/s/AKfycby5D2ox82R17Rl22eh-7nPiIeZ6Ri3VE3-_Y0_Z2nYagxTn4EUhFmt3ayS5XOlMQXxE/exec',
 } as const;
 
 export function getWeddingEvents(brideVariant: BrideTimeVariant): WeddingEventItem[] {

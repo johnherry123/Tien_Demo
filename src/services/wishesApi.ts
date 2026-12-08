@@ -12,6 +12,39 @@ export function isRemoteWishesConfigured(): boolean {
   return Boolean(weddingData.wishesScriptUrl);
 }
 
+function formatDisplayTimestamp(raw: unknown): string {
+  if (typeof raw !== 'string' || !raw.trim()) return 'Vừa gửi';
+  const trimmed = raw.trim();
+
+  // Google Sheets stores dd/MM/yyyy HH:mm as Date objects whose String(cell) includes GMT/ISO
+  if (trimmed.includes('GMT') || /^\d{4}-\d{2}-\d{2}T/.test(trimmed)) {
+    const cleaned = trimmed.replace(/\s*\([^)]*\)\s*$/, '').trim();
+    const parsed = new Date(cleaned);
+    if (!Number.isNaN(parsed.getTime())) {
+      const parts = new Intl.DateTimeFormat('vi-VN', {
+        timeZone: 'Asia/Ho_Chi_Minh',
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false,
+      }).formatToParts(parsed);
+      const get = (type: string) => parts.find((p) => p.type === type)?.value ?? '';
+      const d = get('day');
+      const m = get('month');
+      const y = get('year');
+      const hh = get('hour');
+      const mm = get('minute');
+      if (d && m && y && hh && mm) {
+        return `${d}/${m}/${y} · ${hh}:${mm}`;
+      }
+    }
+  }
+
+  return trimmed;
+}
+
 function normalizeWish(raw: unknown, fallbackIndex: number): GuestWish | null {
   if (!raw || typeof raw !== 'object') return null;
   const record = raw as Record<string, unknown>;
@@ -34,10 +67,7 @@ function normalizeWish(raw: unknown, fallbackIndex: number): GuestWish | null {
     attendance,
     guestsCount,
     message,
-    timestamp:
-      typeof record.timestamp === 'string' && record.timestamp.trim()
-        ? record.timestamp.trim()
-        : 'Vừa gửi',
+    timestamp: formatDisplayTimestamp(record.timestamp),
   };
 }
 
@@ -145,7 +175,15 @@ export async function submitWishWithSync(
   }
 
   try {
-    const result = (await response.json()) as { wish?: unknown; wishes?: unknown[] };
+    const result = (await response.json()) as {
+      status?: string;
+      message?: string;
+      wish?: unknown;
+      wishes?: unknown[];
+    };
+    if (result && result.status === 'error') {
+      throw new Error(result.message || 'Apps Script error');
+    }
     const savedWish = normalizeWish(result.wish, 0) ?? optimisticWish;
     if (Array.isArray(result.wishes)) {
       const serverList = result.wishes

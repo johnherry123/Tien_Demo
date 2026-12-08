@@ -445,17 +445,17 @@ export function App() {
 
         {/* Right Desktop Guestbook & RSVP Sidebar */}
         <aside className="hidden h-[calc(100dvh-2.5rem)] w-[350px] shrink-0 flex-col rounded-[26px] border border-[#525530]/15 bg-[#FCF9F2] p-5 shadow-[0_18px_45px_-20px_rgba(32,34,15,0.16)] lg:flex">
-          <div className="mb-4 flex items-center justify-between border-b border-[#525530]/15 pb-3">
-            <div>
-              <h2 className="font-display text-[1.65rem] font-medium text-[#000624]">
+          <div className="mb-4 flex items-center justify-between gap-2 border-b border-[#525530]/15 pb-3">
+            <div className="min-w-0">
+              <h2 className="font-display text-[1.45rem] font-medium leading-tight text-[#000624]">
                 Lời Chúc &amp; Tham Dự
               </h2>
-              <p className="font-sans text-[11px] text-[#525530]">
+              <p className="mt-0.5 font-sans text-[11px] text-[#525530]">
                 {wishes.length} lời chúc đã gửi
                 {remoteConfigured ? ' · Đồng bộ Google Sheets' : ''}
               </p>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex shrink-0 items-center gap-2">
               {remoteConfigured && (
                 <button
                   type="button"

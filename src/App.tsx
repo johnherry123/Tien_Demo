@@ -282,23 +282,7 @@ export function App() {
             </p>
             <div className="mt-3 border-t border-[#EBEDED] pt-2.5">
               <p className="font-sans text-[11px] font-medium text-[#525530]">
-                Tư Gia Nhà Trai
-              </p>
-              <p className="mt-0.5 font-serif text-[11px] leading-relaxed text-[#2B3045]">
-                {weddingData.groom.address}
-              </p>
-              <a
-                href={weddingData.groom.mapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-1 inline-block font-sans text-[11px] font-medium text-[#525530] underline underline-offset-2 transition hover:text-[#684C29]"
-              >
-                Xem bản đồ Nhà Trai ↗
-              </a>
-            </div>
-            <div className="mt-3 border-t border-[#EBEDED] pt-2.5">
-              <p className="font-sans text-[11px] font-medium text-[#525530]">
-                Tư Gia Nhà Gái
+                Tư Gia Nhà Gái · Tiệc 10:00 (27.12)
               </p>
               <p className="mt-0.5 font-serif text-[11px] leading-relaxed text-[#2B3045]">
                 {weddingData.bride.address}
@@ -310,6 +294,22 @@ export function App() {
                 className="mt-1 inline-block font-sans text-[11px] font-medium text-[#525530] underline underline-offset-2 transition hover:text-[#684C29]"
               >
                 Xem bản đồ Nhà Gái ↗
+              </a>
+            </div>
+            <div className="mt-3 border-t border-[#EBEDED] pt-2.5">
+              <p className="font-sans text-[11px] font-medium text-[#525530]">
+                Tư Gia Nhà Trai · Tiệc 18:00 (27.12)
+              </p>
+              <p className="mt-0.5 font-serif text-[11px] leading-relaxed text-[#2B3045]">
+                {weddingData.groom.address}
+              </p>
+              <a
+                href={weddingData.groom.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 inline-block font-sans text-[11px] font-medium text-[#525530] underline underline-offset-2 transition hover:text-[#684C29]"
+              >
+                Xem bản đồ Nhà Trai ↗
               </a>
             </div>
           </div>

@@ -1,321 +1,231 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { weddingData } from '../data/weddingData';
+import { MapPin } from 'lucide-react';
+import { weddingData, WeddingEventItem } from '../data/weddingData';
+
+const HEADER_ALIGN_CLASS: Record<WeddingEventItem['headerAlign'], string> = {
+  right: 'justify-end',
+  left: 'justify-start',
+  center: 'justify-center',
+};
+
+const HEADER_BORDER_STYLE: Record<WeddingEventItem['headerAlign'], React.CSSProperties> = {
+  right: {
+    paddingLeft: 'calc(28 * var(--u))',
+    paddingRight: 'calc(18.5 * var(--u))',
+  },
+  left: {
+    paddingLeft: 'calc(18.5 * var(--u))',
+    paddingRight: 'calc(28 * var(--u))',
+  },
+  center: {
+    paddingLeft: 'calc(28 * var(--u))',
+    paddingRight: 'calc(28 * var(--u))',
+  },
+};
 
 export const ScheduleCardsSection: React.FC = () => {
-  const card1 = weddingData.events[0];
-  const card2 = weddingData.events[1];
-  const venueColumns = [
-    { heading: 'TƯ GIA NHÀ TRAI', side: weddingData.groom },
-    { heading: 'TƯ GIA NHÀ GÁI', side: weddingData.bride },
-  ];
-
   return (
     <section
-      aria-label="Lịch trình tiệc chung vui, lễ thành hôn và địa chỉ hai gia đình"
-      className="relative flex w-full flex-col items-center bg-white text-white"
+      aria-label="Lịch trình tiệc thân mật nhà gái, nhà trai và lễ thành hôn"
+      className="relative flex w-full flex-col items-center bg-white"
       style={{
-        gap: 'calc(27 * var(--u))',
+        gap: 'calc(26 * var(--u))',
         paddingBottom: 'calc(40.6 * var(--u))',
       }}
     >
-      {/* CARD 1: BỮA TIỆC CHUNG VUI */}
-      <div
-        className="relative bg-[#525530]"
-        style={{
-          width: 'calc(353.3 * var(--u))',
-          height: 'calc(166 * var(--u))',
-          borderRadius: 'calc(18.1395 * var(--u))',
-        }}
-      >
-        <motion.h3
-          initial={{ opacity: 0, scale: 0.96 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute text-center font-bold uppercase text-white"
-          style={{
-            top: 'calc(17.6 * var(--u))',
-            left: 'calc(-0.4 * var(--u))',
-            width: 'calc(352.3 * var(--u))',
-            zIndex: 14,
-            fontFamily: '"Lora Regular", "Lora", Georgia, serif',
-            fontSize: 'calc(14.82 * var(--u))',
-            lineHeight: 'calc(22.23 * var(--u))',
-          }}
-        >
-          {card1.title}
-        </motion.h3>
-
-        <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7, delay: 0.05, ease: 'easeOut' }}
-          className="absolute text-center uppercase text-white"
-          style={{
-            top: 'calc(43.8 * var(--u))',
-            left: 'calc(0.5 * var(--u))',
-            width: 'calc(352.2 * var(--u))',
-            zIndex: 4,
-            fontFamily: '"Lora Regular", "Lora", Georgia, serif',
-            fontSize: 'calc(12.48 * var(--u))',
-            lineHeight: 'calc(18.72 * var(--u))',
-            fontWeight: 400,
-          }}
-        >
-          {card1.timeLine}
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute flex items-center justify-center text-center font-bold uppercase text-white"
-          style={{
-            top: 'calc(81.8 * var(--u))',
-            left: 'calc(101.2 * var(--u))',
-            width: 'calc(150.2 * var(--u))',
-            height: 'calc(37.1 * var(--u))',
-            zIndex: 38,
-            borderTop: '1px solid #ffffff',
-            borderBottom: '1px solid #ffffff',
-            fontFamily: '"Lora Regular", "Lora", Georgia, serif',
-            fontSize: 'calc(23.4 * var(--u))',
-            lineHeight: 'calc(35.1 * var(--u))',
-          }}
-        >
-          {card1.dateDisplay}
-        </motion.div>
-
-        <motion.p
-          initial={{ opacity: 0, y: 8 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute text-center text-white"
-          style={{
-            top: 'calc(126 * var(--u))',
-            left: 'calc(-0.1 * var(--u))',
-            width: 'calc(352 * var(--u))',
-            zIndex: 29,
-            fontFamily: '"Lora Regular", "Lora", Georgia, serif',
-            fontSize: 'calc(12.48 * var(--u))',
-            lineHeight: 'calc(18.72 * var(--u))',
-            fontWeight: 400,
-          }}
-        >
-          {card1.lunarDate}
-        </motion.p>
-      </div>
-
-      {/* CARD 2: LỄ THÀNH HÔN */}
-      <div
-        className="relative bg-[#525530]"
-        style={{
-          width: 'calc(353.3 * var(--u))',
-          height: 'calc(230 * var(--u))',
-          borderRadius: 'calc(18.1395 * var(--u))',
-        }}
-      >
-        <motion.h3
-          initial={{ opacity: 0, scale: 0.96 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute text-center font-bold uppercase text-white"
-          style={{
-            top: 'calc(20.1 * var(--u))',
-            left: 'calc(-0.2 * var(--u))',
-            width: 'calc(353.3 * var(--u))',
-            zIndex: 23,
-            fontFamily: '"Lora Regular", "Lora", Georgia, serif',
-            fontSize: 'calc(14.82 * var(--u))',
-            lineHeight: 'calc(22.23 * var(--u))',
-          }}
-        >
-          {card2.title}
-        </motion.h3>
-
-        <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7, delay: 0.05, ease: 'easeOut' }}
-          className="absolute text-center uppercase text-white"
-          style={{
-            top: 'calc(48.4 * var(--u))',
-            left: 'calc(-0.2 * var(--u))',
-            width: 'calc(353.1 * var(--u))',
-            zIndex: 21,
-            fontFamily: '"Lora Regular", "Lora", Georgia, serif',
-            fontSize: 'calc(12.48 * var(--u))',
-            lineHeight: 'calc(18.72 * var(--u))',
-            fontWeight: 400,
-          }}
-        >
-          {card2.timeLine}
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute flex items-center justify-center text-center font-bold uppercase text-white"
-          style={{
-            top: 'calc(85.1 * var(--u))',
-            left: 'calc(101.7 * var(--u))',
-            width: 'calc(149.8 * var(--u))',
-            height: 'calc(37.1 * var(--u))',
-            zIndex: 41,
-            borderTop: '1px solid #ffffff',
-            borderBottom: '1px solid #ffffff',
-            fontFamily: '"Lora Regular", "Lora", Georgia, serif',
-            fontSize: 'calc(23.4 * var(--u))',
-            lineHeight: 'calc(35.1 * var(--u))',
-          }}
-        >
-          {card2.dateDisplay}
-        </motion.div>
-
-        <motion.p
-          initial={{ opacity: 0, y: 8 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute text-center text-white"
-          style={{
-            top: 'calc(132.8 * var(--u))',
-            left: 'calc(-0.4 * var(--u))',
-            width: 'calc(353.1 * var(--u))',
-            zIndex: 31,
-            fontFamily: '"Lora Regular", "Lora", Georgia, serif',
-            fontSize: 'calc(12.48 * var(--u))',
-            lineHeight: 'calc(18.72 * var(--u))',
-            fontWeight: 400,
-          }}
-        >
-          {card2.lunarDate}
-        </motion.p>
-
-        <img
-          src={weddingData.ornaments.songHy}
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute select-none object-contain"
-          style={{
-            top: 'calc(165 * var(--u))',
-            left: 'calc(133.5 * var(--u))',
-            width: 'calc(86 * var(--u))',
-            height: 'calc(48.6 * var(--u))',
-            zIndex: 98,
-          }}
-        />
-      </div>
-
-      {/* CARD 3: ĐỊA ĐIỂM & BẢN ĐỒ HAI GIA ĐÌNH (NHÀ TRAI & NHÀ GÁI CHUNG 1 THẺ) */}
-      <div
-        className="relative bg-[#525530] text-center text-white"
-        style={{
-          width: 'calc(353.3 * var(--u))',
-          borderRadius: 'calc(18.1395 * var(--u))',
-          paddingTop: 'calc(18 * var(--u))',
-          paddingBottom: 'calc(18 * var(--u))',
-          paddingLeft: 'calc(8 * var(--u))',
-          paddingRight: 'calc(8 * var(--u))',
-        }}
-      >
-        <motion.h3
-          initial={{ opacity: 0, scale: 0.96 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="font-bold uppercase text-white"
-          style={{
-            marginBottom: 'calc(12 * var(--u))',
-            fontFamily: '"Lora Regular", "Lora", Georgia, serif',
-            fontSize: 'calc(14.82 * var(--u))',
-            lineHeight: 'calc(22.23 * var(--u))',
-          }}
-        >
-          ĐỊA ĐIỂM HAI GIA ĐÌNH
-        </motion.h3>
-
-        <div className="grid grid-cols-2 items-stretch divide-x divide-white/20">
-          {venueColumns.map(({ heading, side }) => (
-            <div
-              key={heading}
-              className="flex flex-col items-center justify-between text-center"
+      {weddingData.events.map((item) => (
+        <div key={item.id} className="flex w-full flex-col items-center">
+          {/* Staggered Underlined Family / Ceremony Header */}
+          <motion.div
+            initial={{
+              opacity: 0,
+              x: item.headerAlign === 'right' ? 14 : item.headerAlign === 'left' ? -14 : 0,
+            }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            className={`flex w-full ${HEADER_ALIGN_CLASS[item.headerAlign]}`}
+          >
+            <h3
+              className="border-b-[1.5px] border-[#525530]/65 font-bold uppercase text-[#525530]"
               style={{
-                paddingLeft: 'calc(8 * var(--u))',
-                paddingRight: 'calc(8 * var(--u))',
+                ...HEADER_BORDER_STYLE[item.headerAlign],
+                paddingBottom: 'calc(4 * var(--u))',
+                fontFamily: '"Lora Regular", "Lora", Georgia, serif',
+                fontSize: 'calc(15.2 * var(--u))',
+                lineHeight: 'calc(22 * var(--u))',
+                letterSpacing: '0.03em',
               }}
             >
-              <div className="w-full">
-                <p
-                  className="font-bold uppercase text-white"
-                  style={{
-                    fontFamily: '"Lora Regular", "Lora", Georgia, serif',
-                    fontSize: 'calc(12 * var(--u))',
-                    lineHeight: 'calc(17 * var(--u))',
-                  }}
-                >
-                  {heading}
-                </p>
+              {item.sectionHeader}
+            </h3>
+          </motion.div>
 
-                <p
-                  className="flex items-center justify-center whitespace-pre-line text-white/95"
-                  style={{
-                    marginTop: 'calc(4 * var(--u))',
-                    minHeight: 'calc(30 * var(--u))',
-                    fontFamily: '"Lora Regular", "Lora", Georgia, serif',
-                    fontSize: 'calc(10 * var(--u))',
-                    lineHeight: 'calc(14 * var(--u))',
-                    fontWeight: 400,
-                  }}
-                >
-                  {side.address.replace(', Tỉnh ', ',\nTỉnh ')}
-                </p>
-              </div>
+          {/* Olive-Cream Card with Delicate Inner Dashed Border */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="relative overflow-hidden bg-[#525530] text-center text-white shadow-xs"
+            style={{
+              marginTop: 'calc(10 * var(--u))',
+              width: 'calc(353.3 * var(--u))',
+              borderRadius: 'calc(18.1395 * var(--u))',
+              paddingTop: 'calc(20 * var(--u))',
+              paddingBottom: 'calc(20 * var(--u))',
+              paddingLeft: 'calc(18 * var(--u))',
+              paddingRight: 'calc(18 * var(--u))',
+            }}
+          >
+            {/* Subtle Inner Champagne-Cream Dashed Frame */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute border border-dashed border-[#F5E7B8]/40"
+              style={{
+                inset: 'calc(7 * var(--u))',
+                borderRadius: 'calc(13 * var(--u))',
+              }}
+            />
 
-              <div
-                className="w-full overflow-hidden bg-[#E5EFE0]"
+            <div className="relative z-10 flex flex-col items-center">
+              <p
+                className="uppercase tracking-[0.08em] text-[#F5E7B8]"
                 style={{
-                  marginTop: 'calc(8 * var(--u))',
-                  height: 'calc(86 * var(--u))',
-                  borderRadius: 'calc(4 * var(--u))',
+                  fontFamily: '"Lora Regular", "Lora", Georgia, serif',
+                  fontSize: 'calc(12.2 * var(--u))',
+                  lineHeight: 'calc(18 * var(--u))',
                 }}
               >
-                <iframe
-                  title={`Bản đồ ${heading}`}
-                  src={side.mapEmbedUrl}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  className="h-full w-full border-0"
-                />
+                {item.timeLine}
+              </p>
+
+              {/* 3-Part Split Date Row: Day of Week | Large Day Numeral | Month - Year */}
+              <div
+                className="flex w-full items-center justify-center"
+                style={{
+                  marginTop: 'calc(10 * var(--u))',
+                  gap: 'calc(14 * var(--u))',
+                }}
+              >
+                <div
+                  className="border-y border-white/45 font-medium text-white"
+                  style={{
+                    width: 'calc(88 * var(--u))',
+                    paddingTop: 'calc(4 * var(--u))',
+                    paddingBottom: 'calc(4 * var(--u))',
+                    fontFamily: '"Lora Regular", "Lora", Georgia, serif',
+                    fontSize: 'calc(13 * var(--u))',
+                    lineHeight: 'calc(18 * var(--u))',
+                  }}
+                >
+                  {item.dayOfWeek}
+                </div>
+
+                <div
+                  className="font-bold text-[#FCF9F2]"
+                  style={{
+                    fontFamily: '"Lora Regular", "Lora", Georgia, serif',
+                    fontSize: 'calc(38 * var(--u))',
+                    lineHeight: 'calc(40 * var(--u))',
+                  }}
+                >
+                  {item.dayNumber}
+                </div>
+
+                <div
+                  className="border-y border-white/45 font-medium text-white"
+                  style={{
+                    width: 'calc(88 * var(--u))',
+                    paddingTop: 'calc(4 * var(--u))',
+                    paddingBottom: 'calc(4 * var(--u))',
+                    fontFamily: '"Lora Regular", "Lora", Georgia, serif',
+                    fontSize: 'calc(13 * var(--u))',
+                    lineHeight: 'calc(18 * var(--u))',
+                  }}
+                >
+                  {item.monthYear}
+                </div>
               </div>
+
+              <p
+                className="text-white/90"
+                style={{
+                  marginTop: 'calc(10 * var(--u))',
+                  fontFamily: '"Lora Regular", "Lora", Georgia, serif',
+                  fontSize: 'calc(11.8 * var(--u))',
+                  lineHeight: 'calc(18 * var(--u))',
+                }}
+              >
+                {item.lunarDate}
+              </p>
+
+              <p
+                className="font-bold uppercase text-[#F5E7B8]"
+                style={{
+                  marginTop: 'calc(12 * var(--u))',
+                  fontFamily: '"Lora Regular", "Lora", Georgia, serif',
+                  fontSize: 'calc(13.8 * var(--u))',
+                  lineHeight: 'calc(20 * var(--u))',
+                }}
+              >
+                {item.venueHeading}
+              </p>
+
+              <p
+                className="text-white/95"
+                style={{
+                  marginTop: 'calc(3 * var(--u))',
+                  fontFamily: '"Lora Regular", "Lora", Georgia, serif',
+                  fontSize: 'calc(11.4 * var(--u))',
+                  lineHeight: 'calc(17 * var(--u))',
+                }}
+              >
+                {item.address}
+              </p>
 
               <a
-                href={side.mapUrl}
+                href={item.mapLinkUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center rounded-full border border-white/50 bg-white/10 text-white transition hover:bg-white/20"
+                className="inline-flex items-center justify-center rounded-full bg-[#FCF9F2] font-semibold text-[#525530] shadow-xs transition hover:bg-[#F5E7B8]"
                 style={{
-                  marginTop: 'calc(9 * var(--u))',
-                  padding: 'calc(3.5 * var(--u)) calc(10 * var(--u))',
+                  marginTop: 'calc(14 * var(--u))',
+                  gap: 'calc(5 * var(--u))',
+                  paddingTop: 'calc(6 * var(--u))',
+                  paddingBottom: 'calc(6 * var(--u))',
+                  paddingLeft: 'calc(16 * var(--u))',
+                  paddingRight: 'calc(16 * var(--u))',
                   fontFamily: '"Lora Regular", "Lora", Georgia, serif',
-                  fontSize: 'calc(10 * var(--u))',
-                  lineHeight: 'calc(14 * var(--u))',
+                  fontSize: 'calc(11.5 * var(--u))',
+                  lineHeight: 'calc(16 * var(--u))',
                 }}
               >
-                Mở bản đồ ↗
+                <MapPin
+                  aria-hidden="true"
+                  style={{ width: 'calc(12 * var(--u))', height: 'calc(12 * var(--u))' }}
+                />
+                <span>Xem chỉ đường</span>
               </a>
+
+              {item.showSongHy && (
+                <img
+                  src={weddingData.ornaments.songHy}
+                  alt=""
+                  aria-hidden="true"
+                  className="pointer-events-none select-none object-contain"
+                  style={{
+                    marginTop: 'calc(14 * var(--u))',
+                    width: 'calc(76 * var(--u))',
+                    height: 'calc(43 * var(--u))',
+                  }}
+                />
+              )}
             </div>
-          ))}
+          </motion.div>
         </div>
-      </div>
+      ))}
     </section>
   );
 };

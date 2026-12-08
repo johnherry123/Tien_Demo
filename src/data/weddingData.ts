@@ -8,13 +8,15 @@ export interface WeddingPhoto {
 
 export interface WeddingEventItem {
   id: string;
-  title: string;
+  sectionHeader: string;
+  headerAlign: 'left' | 'right' | 'center';
   timeLine: string;
-  dateDisplay: string;
+  dayOfWeek: string;
+  dayNumber: string;
+  monthYear: string;
   lunarDate: string;
   venueHeading: string;
   address: string;
-  mapEmbedUrl?: string;
   mapLinkUrl: string;
   showSongHy?: boolean;
 }
@@ -131,21 +133,39 @@ export const weddingData = {
 
   events: [
     {
-      id: 'bua-tiec-chung-vui',
-      title: 'BỮA TIỆC CHUNG VUI',
-      timeLine: 'ĐƯỢC TỔ CHỨC VÀO LÚC 10:30 - CHỦ NHẬT',
-      dateDisplay: '27.12.2026',
+      id: 'tiec-nha-gai',
+      sectionHeader: 'TIỆC THÂN MẬT NHÀ GÁI',
+      headerAlign: 'right',
+      timeLine: 'VÀO LÚC 10 GIỜ 00',
+      dayOfWeek: 'Chủ Nhật',
+      dayNumber: '27',
+      monthYear: '12 - 2026',
+      lunarDate: '(Tức ngày 19 tháng 11 năm Bính Ngọ)',
+      venueHeading: 'TẠI TƯ GIA NHÀ GÁI',
+      address: 'Thôn Khánh Vân - Xã Yên Khánh - Tỉnh Ninh Bình',
+      mapLinkUrl: BRIDE_MAP_URL,
+    },
+    {
+      id: 'tiec-nha-trai',
+      sectionHeader: 'TIỆC THÂN MẬT NHÀ TRAI',
+      headerAlign: 'left',
+      timeLine: 'VÀO LÚC 18 GIỜ 00',
+      dayOfWeek: 'Chủ Nhật',
+      dayNumber: '27',
+      monthYear: '12 - 2026',
       lunarDate: '(Tức ngày 19 tháng 11 năm Bính Ngọ)',
       venueHeading: 'TẠI TƯ GIA NHÀ TRAI',
       address: 'Thôn Hòa Bình - Xã Yên Khánh - Tỉnh Ninh Bình',
-      mapEmbedUrl: GROOM_MAP_EMBED_URL,
       mapLinkUrl: GROOM_MAP_URL,
     },
     {
       id: 'le-thanh-hon',
-      title: 'LỄ THÀNH HÔN',
-      timeLine: 'ĐƯỢC TỔ CHỨC VÀO LÚC 12:00 - THỨ HAI',
-      dateDisplay: '28.12.2026',
+      sectionHeader: 'LỄ THÀNH HÔN',
+      headerAlign: 'center',
+      timeLine: 'VÀO LÚC 12 GIỜ 00',
+      dayOfWeek: 'Thứ Hai',
+      dayNumber: '28',
+      monthYear: '12 - 2026',
       lunarDate: '(Tức ngày 20 tháng 11 năm Bính Ngọ)',
       venueHeading: 'TẠI TƯ GIA NHÀ TRAI',
       address: 'Thôn Hòa Bình - Xã Yên Khánh - Tỉnh Ninh Bình',

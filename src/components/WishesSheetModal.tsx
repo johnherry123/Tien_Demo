@@ -1,13 +1,14 @@
-import React, { useEffect, useId, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Send, X } from 'lucide-react';
+import { CheckCircle2, Loader2, RefreshCw, Send, X } from 'lucide-react';
 import { GuestWish } from '../data/weddingData';
 
 interface WishesFormContentProps {
   defaultName: string;
   wishes: GuestWish[];
-  onSubmitWish: (wish: Omit<GuestWish, 'id' | 'timestamp'>) => void;
+  onSubmitWish: (wish: Omit<GuestWish, 'id' | 'timestamp'>) => Promise<boolean> | boolean | void;
   compact?: boolean;
+  isLoadingWishes?: boolean;
 }
 
 export const WishesFormContent: React.FC<WishesFormContentProps> = ({
@@ -15,39 +16,59 @@ export const WishesFormContent: React.FC<WishesFormContentProps> = ({
   wishes,
   onSubmitWish,
   compact = false,
+  isLoadingWishes = false,
 }) => {
   const uid = useId();
+  const listRef = useRef<HTMLDivElement>(null);
   const [name, setName] = useState(defaultName);
   const [attendance, setAttendance] = useState<'attending' | 'unable'>('attending');
   const [guestsCount, setGuestsCount] = useState<number>(2);
   const [message, setMessage] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [justSubmitted, setJustSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
     const cleanName = name.trim();
     const cleanMessage = message.trim();
     if (!cleanName) {
       setError('Vui lòng nhập tên của bạn.');
+      setJustSubmitted(false);
       return;
     }
     if (!cleanMessage) {
       setError('Vui lòng nhập lời chúc gửi đến cô dâu chú rể.');
+      setJustSubmitted(false);
       return;
     }
+
     setError(null);
-    onSubmitWish({
-      name: cleanName,
-      attendance,
-      guestsCount: attendance === 'attending' ? guestsCount : 0,
-      message: cleanMessage,
-    });
-    setMessage('');
+    setIsSubmitting(true);
+    try {
+      const ok = await onSubmitWish({
+        name: cleanName,
+        attendance,
+        guestsCount: attendance === 'attending' ? guestsCount : 0,
+        message: cleanMessage,
+      });
+      if (ok !== false) {
+        setMessage('');
+        setJustSubmitted(true);
+        listRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    } catch {
+      setError('Không gửi được lời chúc lúc này, vui lòng thử lại.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
-    <div className="flex h-full flex-col">
-      <form onSubmit={handleSubmit} noValidate className="space-y-3">
+    <div className={compact ? 'flex h-full min-h-0 flex-col' : 'flex flex-col'}>
+      <form onSubmit={handleSubmit} noValidate className="shrink-0 space-y-3">
         <input
           id={`${uid}-name`}
           name="guestName"
@@ -56,6 +77,7 @@ export const WishesFormContent: React.FC<WishesFormContentProps> = ({
           onChange={(e) => {
             setName(e.target.value);
             if (error) setError(null);
+            if (justSubmitted) setJustSubmitted(false);
           }}
           placeholder="Tên của bạn"
           aria-label="Tên của bạn"
@@ -111,6 +133,7 @@ export const WishesFormContent: React.FC<WishesFormContentProps> = ({
           onChange={(e) => {
             setMessage(e.target.value);
             if (error) setError(null);
+            if (justSubmitted) setJustSubmitted(false);
           }}
           placeholder="Lời chúc của bạn dành tặng Minh Tiến & Lan Hương..."
           aria-label="Lời chúc của bạn"
@@ -123,32 +146,58 @@ export const WishesFormContent: React.FC<WishesFormContentProps> = ({
           </p>
         )}
 
+        {justSubmitted && !error && (
+          <p
+            role="status"
+            className="flex items-center gap-1.5 rounded-xl bg-[#525530]/10 px-3 py-2 font-sans text-xs font-medium text-[#525530]"
+          >
+            <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>Đã ghi nhận lời chúc của bạn!</span>
+          </p>
+        )}
+
         <button
           type="submit"
-          className="flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#7A2230] px-5 py-2.5 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-white shadow-sm transition-colors hover:bg-[#8E2839]"
+          disabled={isSubmitting}
+          className="flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#7A2230] px-5 py-2.5 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-white shadow-sm transition-colors hover:bg-[#8E2839] disabled:cursor-wait disabled:opacity-75"
         >
-          <Send className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Gửi Lời Chúc</span>
+          {isSubmitting ? (
+            <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+          ) : (
+            <Send className="h-3.5 w-3.5" aria-hidden="true" />
+          )}
+          <span>{isSubmitting ? 'Đang gửi...' : 'Gửi Lời Chúc'}</span>
         </button>
       </form>
 
       {/* Wishes Feed */}
-      <div className="mt-5 flex-1 space-y-2.5 overflow-y-auto pr-0.5">
-        {wishes.map((w) => (
-          <div
-            key={w.id}
-            className="rounded-xl border border-[#525530]/15 bg-[#F8F5EE] px-3.5 py-2.5"
-          >
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-serif text-xs font-semibold text-[#000624]">{w.name}</span>
-              <span className="shrink-0 rounded-full bg-[#525530]/10 px-2 py-0.5 font-sans text-[10px] font-medium text-[#525530]">
-                {w.attendance === 'attending' ? `Tham dự · ${w.guestsCount}` : 'Chúc từ xa'}
-              </span>
+      <div
+        ref={listRef}
+        className={
+          compact
+            ? 'mt-4 min-h-0 flex-1 space-y-2.5 overflow-y-auto pr-0.5'
+            : 'mt-5 space-y-2.5 pb-2'
+        }
+      >
+        {isLoadingWishes && wishes.length === 0 ? (
+          <p className="py-4 text-center font-sans text-xs text-[#7B7D68]">Đang tải lời chúc...</p>
+        ) : (
+          wishes.map((w) => (
+            <div
+              key={w.id}
+              className="rounded-xl border border-[#525530]/15 bg-[#F8F5EE] px-3.5 py-2.5"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-serif text-xs font-semibold text-[#000624]">{w.name}</span>
+                <span className="shrink-0 rounded-full bg-[#525530]/10 px-2 py-0.5 font-sans text-[10px] font-medium text-[#525530]">
+                  {w.attendance === 'attending' ? `Tham dự · ${w.guestsCount}` : 'Chúc từ xa'}
+                </span>
+              </div>
+              <p className="mt-1 font-serif text-xs leading-relaxed text-[#2B3045]">{w.message}</p>
+              <p className="mt-1 font-sans text-[10px] text-[#7B7D68]">{w.timestamp}</p>
             </div>
-            <p className="mt-1 font-serif text-xs leading-relaxed text-[#2B3045]">{w.message}</p>
-            <p className="mt-1 font-sans text-[10px] text-[#7B7D68]">{w.timestamp}</p>
-          </div>
-        ))}
+          ))
+        )}
       </div>
     </div>
   );
@@ -159,7 +208,10 @@ interface WishesSheetModalProps {
   onClose: () => void;
   defaultName: string;
   wishes: GuestWish[];
-  onSubmitWish: (wish: Omit<GuestWish, 'id' | 'timestamp'>) => void;
+  onSubmitWish: (wish: Omit<GuestWish, 'id' | 'timestamp'>) => Promise<boolean> | boolean | void;
+  isLoadingWishes?: boolean;
+  remoteConnected?: boolean;
+  onRefreshWishes?: () => void;
 }
 
 export const WishesSheetModal: React.FC<WishesSheetModalProps> = ({
@@ -168,6 +220,9 @@ export const WishesSheetModal: React.FC<WishesSheetModalProps> = ({
   defaultName,
   wishes,
   onSubmitWish,
+  isLoadingWishes = false,
+  remoteConnected = false,
+  onRefreshWishes,
 }) => {
   useEffect(() => {
     if (!isOpen) return;
@@ -206,17 +261,33 @@ export const WishesSheetModal: React.FC<WishesSheetModalProps> = ({
                   Lời Chúc &amp; Tham Dự
                 </h3>
                 <p className="font-sans text-[11px] text-[#525530]">
-                  Minh Tiến &amp; Lan Hương · 28.12.2026
+                  {wishes.length} lời chúc đã gửi · Minh Tiến &amp; Lan Hương
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="Đóng hộp lời chúc"
-                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#525530]/20 bg-white text-[#000624] hover:bg-[#F3F3EC]"
-              >
-                <X className="h-4 w-4" aria-hidden="true" />
-              </button>
+              <div className="flex items-center gap-2">
+                {remoteConnected && onRefreshWishes && (
+                  <button
+                    type="button"
+                    onClick={onRefreshWishes}
+                    disabled={isLoadingWishes}
+                    aria-label="Tải lại lời chúc"
+                    className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#525530]/20 bg-white text-[#525530] hover:bg-[#F3F3EC] disabled:opacity-60"
+                  >
+                    <RefreshCw
+                      className={`h-3.5 w-3.5 ${isLoadingWishes ? 'animate-spin' : ''}`}
+                      aria-hidden="true"
+                    />
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={onClose}
+                  aria-label="Đóng hộp lời chúc"
+                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#525530]/20 bg-white text-[#000624] hover:bg-[#F3F3EC]"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
             </div>
 
             <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-5 sm:px-6 sm:pb-6">
@@ -224,6 +295,7 @@ export const WishesSheetModal: React.FC<WishesSheetModalProps> = ({
                 defaultName={defaultName}
                 wishes={wishes}
                 onSubmitWish={onSubmitWish}
+                isLoadingWishes={isLoadingWishes}
               />
             </div>
           </motion.div>

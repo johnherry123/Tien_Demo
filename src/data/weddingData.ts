@@ -268,7 +268,7 @@ export const weddingData = {
       attendance: 'attending',
       guestsCount: 4,
       message:
-        'Hẹn ngày 27–28/12 về Thôn Hòa Bình nâng ly chúc mừng cặp đôi đẹp nhất cuối năm nay!',
+        'Hẹn ngày 27–28/12 cùng nâng ly chúc mừng cặp đôi đẹp nhất cuối năm nay tại Ninh Bình!',
       timestamp: '1 ngày trước',
     },
     {
@@ -287,4 +287,10 @@ export const weddingData = {
     artist: 'Minh Tiến & Lan Hương',
     src: withBase('audio/wedding-bgm.mp3'),
   },
+
+  /**
+   * Google Apps Script Web App URL (/exec) dùng để lưu & đồng bộ lời chúc giữa mọi khách mời.
+   * Có thể gán qua biến môi trường VITE_WISHES_SCRIPT_URL hoặc dán trực tiếp URL tại đây.
+   */
+  wishesScriptUrl: (import.meta.env.VITE_WISHES_SCRIPT_URL as string | undefined)?.trim() || '',
 } as const;

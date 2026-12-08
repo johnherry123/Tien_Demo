@@ -115,7 +115,7 @@ export const ScheduleCardsSection: React.FC = () => {
         className="relative bg-[#525530]"
         style={{
           width: 'calc(353.3 * var(--u))',
-          height: 'calc(284.7 * var(--u))',
+          height: 'calc(230 * var(--u))',
           borderRadius: 'calc(18.1395 * var(--u))',
         }}
       >
@@ -200,52 +200,13 @@ export const ScheduleCardsSection: React.FC = () => {
           {card2.lunarDate}
         </motion.p>
 
-        <motion.p
-          initial={{ opacity: 0, y: 8 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute text-center font-bold uppercase text-white"
-          style={{
-            top: 'calc(164.2 * var(--u))',
-            left: 'calc(-0.4 * var(--u))',
-            width: 'calc(353.3 * var(--u))',
-            zIndex: 36,
-            fontFamily: '"Lora Regular", "Lora", Georgia, serif',
-            fontSize: 'calc(14.82 * var(--u))',
-            lineHeight: 'calc(22.23 * var(--u))',
-          }}
-        >
-          {card2.venueHeading}
-        </motion.p>
-
-        <motion.p
-          initial={{ opacity: 0, y: 8 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute text-center text-white"
-          style={{
-            top: 'calc(193.7 * var(--u))',
-            left: 'calc(-0.2 * var(--u))',
-            width: 'calc(352.2 * var(--u))',
-            zIndex: 34,
-            fontFamily: '"Lora Regular", "Lora", Georgia, serif',
-            fontSize: 'calc(10.92 * var(--u))',
-            lineHeight: 'calc(16.38 * var(--u))',
-            fontWeight: 400,
-          }}
-        >
-          {card2.address}
-        </motion.p>
-
         <img
           src={weddingData.ornaments.songHy}
           alt=""
           aria-hidden="true"
           className="pointer-events-none absolute select-none object-contain"
           style={{
-            top: 'calc(229.1 * var(--u))',
+            top: 'calc(165 * var(--u))',
             left: 'calc(133.5 * var(--u))',
             width: 'calc(86 * var(--u))',
             height: 'calc(48.6 * var(--u))',

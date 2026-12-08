@@ -1,8 +1,24 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import confetti from 'canvas-confetti';
-import { ChevronDown, ChevronUp, Disc3, Heart, Pause, Play, Share2, VolumeX } from 'lucide-react';
+import {
+  ChevronDown,
+  ChevronUp,
+  Disc3,
+  Heart,
+  Pause,
+  Play,
+  RefreshCw,
+  Share2,
+  VolumeX,
+} from 'lucide-react';
 import { GuestWish, weddingData } from './data/weddingData';
 import { weddingAudio } from './utils/audioEngine';
+import {
+  fetchRemoteWishes,
+  isRemoteWishesConfigured,
+  readLocalWishes,
+  submitWishWithSync,
+} from './services/wishesApi';
 import { CoverGate } from './components/CoverGate';
 import { HeroEnvelopeSection } from './components/HeroEnvelopeSection';
 import { CountdownSection } from './components/CountdownSection';
@@ -17,7 +33,7 @@ import { FloatingActionControls } from './components/FloatingActionControls';
 import { WishesFormContent, WishesSheetModal } from './components/WishesSheetModal';
 import { PhotoLightbox } from './components/PhotoLightbox';
 
-const STORAGE_KEY = 'tienhuong_wedding_wishes_v1';
+const MIN_WISH_CHARS = 1;
 
 interface FloatingHeart {
   id: number;
@@ -45,18 +61,9 @@ export function App() {
   const [floatingHearts, setFloatingHearts] = useState<FloatingHeart[]>([]);
   const [toast, setToast] = useState<string | null>(null);
 
-  const [wishes, setWishes] = useState<GuestWish[]>(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved) as GuestWish[];
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-      }
-    } catch {
-      // Fallback to default wishes
-    }
-    return [...weddingData.initialWishes];
-  });
+  const remoteConfigured = isRemoteWishesConfigured();
+  const [wishes, setWishes] = useState<GuestWish[]>(readLocalWishes);
+  const [isLoadingWishes, setIsLoadingWishes] = useState(remoteConfigured);
 
   const scrollColRef = useRef<HTMLDivElement>(null);
   const autoScrollRafRef = useRef<number | null>(null);
@@ -136,6 +143,25 @@ export function App() {
     };
   }, [isAutoScrolling, coverOpen]);
 
+  const refreshWishes = useCallback(async () => {
+    if (!isRemoteWishesConfigured()) return;
+    setIsLoadingWishes(true);
+    try {
+      const remoteList = await fetchRemoteWishes();
+      if (remoteList) {
+        setWishes(remoteList);
+      }
+    } catch {
+      // Keep cached wishes silently if offline
+    } finally {
+      setIsLoadingWishes(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void refreshWishes();
+  }, [refreshWishes]);
+
   const showToast = useCallback((msg: string) => {
     setToast(msg);
     window.setTimeout(() => {
@@ -164,18 +190,17 @@ export function App() {
   }, []);
 
   const handleSubmitWish = useCallback(
-    (newWishInput: Omit<GuestWish, 'id' | 'timestamp'>) => {
-      const wish: GuestWish = {
-        ...newWishInput,
-        id: `wish-${Date.now()}`,
-        timestamp: 'Vừa xong',
-      };
-      const updated = [wish, ...wishes];
-      setWishes(updated);
+    async (newWishInput: Omit<GuestWish, 'id' | 'timestamp'>): Promise<boolean> => {
+      if (newWishInput.message.trim().length < MIN_WISH_CHARS) return false;
+
+      let syncedRemote = false;
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(updated.slice(0, 40)));
+        const result = await submitWishWithSync(newWishInput, wishes);
+        setWishes(result.wishes);
+        syncedRemote = result.syncedRemote;
       } catch {
-        // Ignore storage limits
+        // Optimistic wish was already persisted locally in submitWishWithSync; reload local
+        setWishes(readLocalWishes());
       }
 
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -187,7 +212,12 @@ export function App() {
         });
       }
       handleBurstHearts();
-      showToast('Cảm ơn bạn đã gửi lời chúc phúc tới Minh Tiến & Lan Hương!');
+      showToast(
+        syncedRemote
+          ? 'Đã gửi lời chúc lên sổ cưới trực tuyến của Minh Tiến & Lan Hương!'
+          : 'Cảm ơn bạn đã gửi lời chúc phúc tới Minh Tiến & Lan Hương!'
+      );
+      return true;
     },
     [handleBurstHearts, showToast, wishes]
   );
@@ -383,9 +413,27 @@ export function App() {
               </h2>
               <p className="font-sans text-[11px] text-[#525530]">
                 {wishes.length} lời chúc đã gửi
+                {remoteConfigured ? ' · Đồng bộ Google Sheets' : ''}
               </p>
             </div>
-            <Heart className="h-4 w-4 fill-[#7A2230] text-[#7A2230]" aria-hidden="true" />
+            <div className="flex items-center gap-2">
+              {remoteConfigured && (
+                <button
+                  type="button"
+                  onClick={() => void refreshWishes()}
+                  disabled={isLoadingWishes}
+                  aria-label="Làm mới lời chúc"
+                  title="Làm mới lời chúc"
+                  className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-[#525530]/20 bg-white text-[#525530] hover:bg-[#F3F3EC] disabled:opacity-60"
+                >
+                  <RefreshCw
+                    className={`h-3.5 w-3.5 ${isLoadingWishes ? 'animate-spin' : ''}`}
+                    aria-hidden="true"
+                  />
+                </button>
+              )}
+              <Heart className="h-4 w-4 fill-[#7A2230] text-[#7A2230]" aria-hidden="true" />
+            </div>
           </div>
 
           <div className="min-h-0 flex-1 overflow-hidden">
@@ -393,6 +441,7 @@ export function App() {
               defaultName={guestName !== weddingData.defaultGuestName ? guestName : ''}
               wishes={wishes}
               onSubmitWish={handleSubmitWish}
+              isLoadingWishes={isLoadingWishes}
               compact
             />
           </div>
@@ -418,6 +467,9 @@ export function App() {
         defaultName={guestName !== weddingData.defaultGuestName ? guestName : ''}
         wishes={wishes}
         onSubmitWish={handleSubmitWish}
+        isLoadingWishes={isLoadingWishes}
+        remoteConnected={remoteConfigured}
+        onRefreshWishes={() => void refreshWishes()}
       />
 
       {/* Fullscreen Photo Gallery Lightbox */}
